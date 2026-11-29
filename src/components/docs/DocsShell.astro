@@ -49,8 +49,6 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
   { href: '/docs', label: 'Docs' },
   { label: currentLabel },
 ];
-const editHref = 'https://github.com/alexandevs2309/alexandevs2309.github.io/edit/main' +
-  (actual === '/docs' ? '/src/pages/docs/index.astro' : `/src/pages${actual}.astro`);
 ---
 <Base titulo={titulo} descripcion={descripcion}>
   <div class="docs-page-head">
@@ -161,13 +159,10 @@ const editHref = 'https://github.com/alexandevs2309/alexandevs2309.github.io/edi
 </Base>
 
 <style>
-  .docs-tools { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
   .docs-version { display: none; align-items: center; gap: .5rem; margin-bottom: .6rem; }
   @media (max-width: 639px) { .docs-version { display: flex; } }
   .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .35rem .6rem; font: 500 .85rem 'Inter', sans-serif; }
   .doc-select:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
-  .doc-edit { color: var(--muted); font-size: .85rem; text-decoration: none; }
-  .doc-edit:hover { color: var(--accent-light); text-decoration: underline; }
   .docs-content { position: relative; }
   .docs-content > *:not(.docs-mascot-bg) { position: relative; z-index: 1; }
   .docs-mascot-bg {
