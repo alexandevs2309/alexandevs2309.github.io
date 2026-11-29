@@ -92,11 +92,11 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
 
   <style is:global>
     .nav-search { position: relative; }
-    .corner-tools { position: fixed; right: 1rem; top: 4.6rem; z-index: 140; display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh-lg); padding: .35rem .45rem; }
+    .corner-tools { position: fixed; right: 1rem; top: 3.9rem; z-index: 140; display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh-lg); padding: .35rem .45rem; }
     .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; font: 500 .82rem 'Inter', sans-serif; }
     .doc-edit { color: var(--muted); font-size: .82rem; text-decoration: none; padding: .3rem .4rem; border-radius: var(--r-sm); white-space: nowrap; }
     .doc-edit:hover { color: var(--accent-light); background: rgba(128,128,128,.12); text-decoration: none; }
-    @media (max-width: 640px) { .corner-tools { right: .6rem; top: 6.2rem; } .corner-tools .doc-select { display: none; } }
+    @media (max-width: 640px) { .corner-tools { right: .6rem; top: 5.8rem; } .corner-tools .doc-select { display: none; } }
     .nav-search-form { display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; width: clamp(6.5rem, 18vw, 12rem); }
     .nav-search-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .nav-search-form svg { width: 15px; height: 15px; fill: none; stroke: var(--muted-2); stroke-width: 2; flex: 0 0 auto; }
