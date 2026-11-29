@@ -154,9 +154,7 @@ const jsonld = {
     .nav-search { position: relative; }
     .lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .4rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--muted); font: 600 .78rem 'JetBrains Mono', monospace; text-decoration: none; }
     .lang-switch:hover { color: var(--accent-light); border-color: var(--accent); }
-    .corner-tools { position: fixed; right: 1rem; top: 3.4rem; z-index: 140; display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh-lg); padding: .35rem .45rem; }
     .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; font: 500 .82rem 'Inter', sans-serif; }
-    @media (max-width: 640px) { .corner-tools { display: none; } }
     .nav-search-form { display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; width: clamp(6.5rem, 18vw, 12rem); }
     .nav-search-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .nav-search-form svg { width: 15px; height: 15px; fill: none; stroke: var(--muted-2); stroke-width: 2; flex: 0 0 auto; }
@@ -261,16 +259,9 @@ const jsonld = {
     </div>
   </footer>
 
-  <div class="corner-tools">
-    <select id="doc-version-nav" class="doc-select" aria-label={en ? 'Documentation version' : 'Versión de la documentación'}>
-      <option value="0.7.0">v0.7.0</option>
-      <option value="0.6.0">v0.6.0</option>
-    </select>
-  </div>
-
   <script is:inline>
     (function () {
-      ['doc-version-nav', 'doc-version-side'].forEach(function (id) {
+      ['doc-version-side'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener('change', function () { if (el.value !== '0.7.0') window.location.href = document.documentElement.lang === 'en' ? '/en/versiones' : '/versiones'; });
       });
