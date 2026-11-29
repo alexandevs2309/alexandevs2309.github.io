@@ -61,6 +61,15 @@ const empezar = [
   { href: '/aprender', titulo: 'Tutorial guiado', texto: 'Aprende el perfil garantizado con ejemplos anotados y resultados esperados.', meta: 'Aprender →' },
   { href: '/docs/referencia-lenguaje', titulo: 'Referencia', texto: 'Consulta la referencia del lenguaje, la CLI y las preguntas frecuentes.', meta: 'Abrir docs →' },
 ];
+
+const ecosistema = [
+  { href: '/ecosistema', nombre: 'crates.io', icono: '<path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9"/>' },
+  { href: 'https://github.com/alexandevs2309/nexo', nombre: 'GitHub', icono: '<circle cx="12" cy="12" r="9"/><path d="M8 21v-3.5c0-1 .4-1.8 1-2.3-2.3-.3-4.5-1.1-4.5-5A3.9 3.9 0 0 1 5.6 7 3.6 3.6 0 0 1 5.7 4S6.8 3.7 9 5a9.3 9.3 0 0 1 6 0c2.2-1.3 3.3-1 3.3-1a3.6 3.6 0 0 1 .1 3A3.9 3.9 0 0 1 19.5 10c0 3.9-2.2 4.7-4.5 5 .6.5 1 1.3 1 2.3V21"/>' },
+  { href: '/cli', nombre: 'VS Code', icono: '<path d="M14 3 5 8v8l9 5 5-3V6l-5-3Z"/><path d="m5 8 9 5-9 3"/>' },
+  { href: '/docs/proyectos-y-paquetes', nombre: 'BPK', icono: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>' },
+  { href: '/docs/interoperabilidad-ffi', nombre: 'ABI C', icono: '<path d="M8 4 4 12l4 8M16 4l4 8-4 8M14 3l-4 18"/>' },
+  { href: '/docs/cli-y-herramientas', nombre: 'LSP / DAP', icono: '<path d="m8 6 6 6-6 6M14 12h6"/>' },
+];
 ---
 <Base
   titulo="Basilisco"
@@ -144,14 +153,14 @@ const empezar = [
       <h2>Ecosistema</h2>
       <p>Herramientas, distribución y extensibilidad del lenguaje.</p>
     </div>
-    <ul class="pill-list">
-      <li class="pill"><a class="text-link" href="/ecosistema">Ecosistema</a></li>
-      <li class="pill"><a class="text-link" href="/descargar">crates.io</a></li>
-      <li class="pill"><a class="text-link" href="/cli">CLI</a></li>
-      <li class="pill"><a class="text-link" href="/docs/interoperabilidad-ffi">FFI / ABI C</a></li>
-      <li class="pill"><a class="text-link" href="/docs/proyectos-y-paquetes">Paquetes BPK</a></li>
-      <li class="pill"><a class="text-link" href="/docs/registro-remoto">Registro remoto</a></li>
-    </ul>
+    <div class="eco-row">
+      {ecosistema.map((e) => (
+        <a class="eco-logo" href={e.href} rel={e.href.startsWith('http') ? 'noopener' : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" set:html={e.icono}></svg>
+          <span>{e.nombre}</span>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section>
@@ -174,3 +183,11 @@ const empezar = [
     </ul>
   </section>
 </Base>
+
+<style>
+  .eco-row { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin-top: 1rem; }
+  .eco-logo { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; font: 600 .9rem 'Sora', sans-serif; padding: .35rem .2rem; border-radius: var(--r-sm); transition: color .15s; }
+  .eco-logo svg { color: var(--muted-2); flex: 0 0 auto; transition: color .15s; }
+  .eco-logo:hover { color: var(--text); }
+  .eco-logo:hover svg { color: var(--accent-light); }
+</style>
