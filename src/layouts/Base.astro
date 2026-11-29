@@ -11,26 +11,26 @@ const en = lang === 'en';
 const t = en
   ? {
       home: 'Home', docs: 'Docs', learn: 'Learn', playground: 'Playground', reference: 'Reference',
-      skip: 'Skip to content', search: 'Search…', searchLabel: 'Search the site', theme: 'Switch theme',
+      skip: 'Skip to content', search: 'Searchâ€¦', searchLabel: 'Search the site', theme: 'Switch theme',
       explore: 'Explore', resources: 'Resources', project: 'Project',
       footerDesc: 'Programming language with Spanish syntax, written in Rust and open source (Apache-2.0). Prototype 0.7.0 with transparent architecture and status.',
-      footerBottom: 'Prototype 0.7.0 · Open source (Apache-2.0) · Technical content based on verifiable evidence',
+      footerBottom: 'Prototype 0.7.0 Â· Open source (Apache-2.0) Â· Technical content based on verifiable evidence',
       edit: 'Edit this page',
       fExplore: [['/lenguaje', 'The language'], ['/arquitectura', 'Architecture'], ['/estado', 'Status'], ['/roadmap', 'Roadmap']] as [string, string][],
       fLearn: [['/docs', 'Documentation'], ['/buscar', 'Search docs'], ['/ejemplos', 'Examples'], ['/playground', 'Playground'], ['/aprender', 'Guided tutorial']] as [string, string][],
       fRes: [['/descargar', 'Install & downloads'], ['/cli', 'CLI & tools'], ['/biblioteca', 'Standard library'], ['/ecosistema', 'Ecosystem'], ['/glosario', 'Glossary']] as [string, string][],
-      fProj: [['/novedades', 'What’s new'], ['/contribuir', 'Contribute'], ['/licencia', 'License'], ['/nosotros', 'About'], ['/contacto', 'Contact']] as [string, string][],
+      fProj: [['/novedades', 'Whatâ€™s new'], ['/contribuir', 'Contribute'], ['/licencia', 'License'], ['/nosotros', 'About'], ['/contacto', 'Contact']] as [string, string][],
     }
   : {
       home: 'Inicio', docs: 'Docs', learn: 'Aprender', playground: 'Playground', reference: 'Referencia',
-      skip: 'Saltar al contenido', search: 'Buscar…', searchLabel: 'Buscar en el sitio', theme: 'Cambiar tema',
+      skip: 'Saltar al contenido', search: 'Buscarâ€¦', searchLabel: 'Buscar en el sitio', theme: 'Cambiar tema',
       explore: 'Explorar', resources: 'Recursos', project: 'Proyecto',
-      footerDesc: 'Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.',
-      footerBottom: 'Prototipo 0.7.0 · Código abierto (Apache-2.0) · Contenido técnico basado en evidencia verificable',
-      edit: 'Editar esta página',
+      footerDesc: 'Lenguaje de programaciÃ³n en espaÃ±ol, desarrollado en Rust y de cÃ³digo abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.',
+      footerBottom: 'Prototipo 0.7.0 Â· CÃ³digo abierto (Apache-2.0) Â· Contenido tÃ©cnico basado en evidencia verificable',
+      edit: 'Editar esta pÃ¡gina',
       fExplore: [['/lenguaje', 'El lenguaje'], ['/arquitectura', 'Arquitectura'], ['/estado', 'Estado'], ['/roadmap', 'Hoja de ruta']] as [string, string][],
-      fLearn: [['/docs', 'Documentación'], ['/buscar', 'Buscar en docs'], ['/ejemplos', 'Ejemplos'], ['/playground', 'Playground'], ['/aprender', 'Tutorial guiado']] as [string, string][],
-      fRes: [['/descargar', 'Instalación y descargas'], ['/cli', 'CLI y herramientas'], ['/biblioteca', 'Biblioteca estándar'], ['/ecosistema', 'Ecosistema'], ['/glosario', 'Glosario']] as [string, string][],
+      fLearn: [['/docs', 'DocumentaciÃ³n'], ['/buscar', 'Buscar en docs'], ['/ejemplos', 'Ejemplos'], ['/playground', 'Playground'], ['/aprender', 'Tutorial guiado']] as [string, string][],
+      fRes: [['/descargar', 'InstalaciÃ³n y descargas'], ['/cli', 'CLI y herramientas'], ['/biblioteca', 'Biblioteca estÃ¡ndar'], ['/ecosistema', 'Ecosistema'], ['/glosario', 'Glosario']] as [string, string][],
       fProj: [['/novedades', 'Novedades'], ['/contribuir', 'Contribuir'], ['/licencia', 'Licencia'], ['/nosotros', 'Acerca de'], ['/contacto', 'Contacto']] as [string, string][],
     };
 const p = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -46,8 +46,8 @@ const activo = (href: string) => {
   return norm(p) === target || (href === '/docs' && norm(p).startsWith(target + '/') && norm(p) !== norm(L('/docs/referencia-lenguaje')));
 };
 const full = titulo === 'Basilisco'
-  ? (en ? 'Basilisco — Programming language with Spanish syntax, written in Rust' : 'Basilisco — Lenguaje de programación en español, desarrollado en Rust')
-  : `${titulo} · Basilisco`;
+  ? (en ? 'Basilisco â€” Programming language with Spanish syntax, written in Rust' : 'Basilisco â€” Lenguaje de programaciÃ³n en espaÃ±ol, desarrollado en Rust')
+  : `${titulo} Â· Basilisco`;
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 const altLang = en ? 'es' : 'en';
 const altHref = en
@@ -69,7 +69,7 @@ const jsonld = {
       '@type': 'SoftwareSourceCode',
       name: 'BASILISCO',
       alternateName: 'Basilisco',
-      description: en ? 'Programming language with Spanish syntax, developed in Rust.' : 'Lenguaje de programación con sintaxis en español, desarrollado en Rust.',
+      description: en ? 'Programming language with Spanish syntax, developed in Rust.' : 'Lenguaje de programaciÃ³n con sintaxis en espaÃ±ol, desarrollado en Rust.',
       version: '0.7.0',
       license: 'https://opensource.org/licenses/Apache-2.0',
       programmingLanguage: 'Rust',
@@ -119,7 +119,7 @@ const jsonld = {
   <a class="skip" href="#c">{t.skip}</a>
 
   <div class="aviso" role="status">
-    {en ? 'BASILISCO · Prototype 0.7.0 · Open source (Apache-2.0)' : 'BASILISCO · Prototipo 0.7.0 · Código abierto (Apache-2.0)'}
+    {en ? 'BASILISCO Â· Prototype 0.7.0 Â· Open source (Apache-2.0)' : 'BASILISCO Â· Prototipo 0.7.0 Â· CÃ³digo abierto (Apache-2.0)'}
   </div>
 
   <header>
@@ -142,12 +142,12 @@ const jsonld = {
           </form>
           <div class="nav-search-results" id="nav-search-results" role="status" aria-live="polite" hidden></div>
         </div>
-        <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={`${altLang.toUpperCase()} — ${en ? 'Español' : 'English'}`}>{altLang.toUpperCase()}</a>
+        <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={`${altLang.toUpperCase()} â€” ${en ? 'EspaÃ±ol' : 'English'}`}>{altLang.toUpperCase()}</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false" title={t.theme}>
           <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <select id="doc-version-nav" class="doc-select doc-select--nav" aria-label={en ? 'Documentation version' : 'Versión de la documentación'}>
+        <select id="doc-version-nav" class="doc-select doc-select--nav" aria-label={en ? 'Documentation version' : 'VersiÃ³n de la documentaciÃ³n'}>
           <option value="0.7.0">v0.7.0</option>
           <option value="0.6.0">v0.6.0</option>
         </select>
@@ -187,16 +187,16 @@ const jsonld = {
       var data = null, loading = false;
       var EN = document.documentElement.lang === 'en';
       var L = function (h) { if (!EN || !h || h.indexOf('/en') === 0 || h.indexOf('http') === 0) return h; return '/en' + h; };
-      var T = EN ? { loading: 'Loading…', empty: 'No results', head: 'Results', site: 'Site' } : { loading: 'Cargando…', empty: 'Sin resultados', head: 'Resultados', site: 'Sitio' };
+      var T = EN ? { loading: 'Loadingâ€¦', empty: 'No results', head: 'Results', site: 'Site' } : { loading: 'Cargandoâ€¦', empty: 'Sin resultados', head: 'Resultados', site: 'Sitio' };
       var norm = function (s) { return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
       var esc = function (s) { return (s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
       var snippet = function (text, term) {
         var raw = (text || '');
-        if (!term) return esc(raw.slice(0, 90)) + (raw.length > 90 ? '…' : '');
+        if (!term) return esc(raw.slice(0, 90)) + (raw.length > 90 ? 'â€¦' : '');
         var i = norm(raw).indexOf(term);
-        if (i < 0) return esc(raw.slice(0, 90)) + (raw.length > 90 ? '…' : '');
+        if (i < 0) return esc(raw.slice(0, 90)) + (raw.length > 90 ? 'â€¦' : '');
         var start = Math.max(0, i - 30), end = Math.min(raw.length, i + term.length + 50);
-        return (start > 0 ? '…' : '') + esc(raw.slice(start, end)) + (end < raw.length ? '…' : '');
+        return (start > 0 ? 'â€¦' : '') + esc(raw.slice(start, end)) + (end < raw.length ? 'â€¦' : '');
       };
       var load = function () {
         if (data || loading) return;
@@ -290,19 +290,19 @@ const jsonld = {
 
     if (document.documentElement.lang === 'en') {
       document.querySelectorAll('.anot-copy').forEach(function (b) {
-        if ((b.getAttribute('aria-label') || '') === 'Copiar código') b.setAttribute('aria-label', 'Copy code');
+        if ((b.getAttribute('aria-label') || '') === 'Copiar cÃ³digo') b.setAttribute('aria-label', 'Copy code');
         if (b.textContent.trim() === 'Copiar') b.textContent = 'Copy';
       });
       document.querySelectorAll('.code-window[role="region"]').forEach(function (w) {
         var l = w.getAttribute('aria-label') || '';
-        if (l.indexOf('Código:') === 0) w.setAttribute('aria-label', 'Code: ' + l.slice(7));
+        if (l.indexOf('CÃ³digo:') === 0) w.setAttribute('aria-label', 'Code: ' + l.slice(7));
       });
       document.querySelectorAll('.anot[role="region"]').forEach(function (a) {
-        if ((a.getAttribute('aria-label') || '') === 'Bloque de código con anotaciones') a.setAttribute('aria-label', 'Annotated code block');
+        if ((a.getAttribute('aria-label') || '') === 'Bloque de cÃ³digo con anotaciones') a.setAttribute('aria-label', 'Annotated code block');
         var cap = a.querySelector('caption');
-        if (cap && cap.textContent.indexOf('Código Basilisco') === 0) cap.textContent = 'Basilisco code with line-by-line explanation';
+        if (cap && cap.textContent.indexOf('CÃ³digo Basilisco') === 0) cap.textContent = 'Basilisco code with line-by-line explanation';
         var ths = a.querySelectorAll('thead th');
-        var map = { 'Línea': 'Line', 'Código': 'Code', 'Explicación': 'Explanation' };
+        var map = { 'LÃ­nea': 'Line', 'CÃ³digo': 'Code', 'ExplicaciÃ³n': 'Explanation' };
         ths.forEach(function (th) { var k = th.textContent.trim(); if (map[k]) th.textContent = map[k]; });
       });
     }
@@ -313,7 +313,7 @@ const jsonld = {
         if (!navigator.clipboard || !navigator.clipboard.writeText) return;
         navigator.clipboard.writeText(code).then(() => {
           const orig = btn.textContent;
-          btn.textContent = document.documentElement.lang === 'en' ? '✓ Copied' : '✓ Copiado';
+          btn.textContent = document.documentElement.lang === 'en' ? 'âœ“ Copied' : 'âœ“ Copiado';
           setTimeout(() => (btn.textContent = orig), 1600);
         }).catch(() => {});
       });
