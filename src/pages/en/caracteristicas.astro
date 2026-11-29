@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Features" descripcion="Technical capabilities of BASILISCO with verifiable status: guaranteed, experimental or pending.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Technical features</div>
+    <h1>Real language capabilities</h1>
+    <p class="docs-lead">Technical summary of the capabilities documented in the prototype. Each area shows its status to avoid ambiguity between the guaranteed profile and experimental extensions.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card"><h3>Type system</h3><p>Base types (<code>entero</code>, <code>decimal</code>, <code>real</code>, <code>logico</code>, <code>texto</code>, <code>nulo</code>) and collections (<code>arreglo</code>, <code>lista</code>). Static typing with inference, unification and conversions.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Generics and monomorphization</h3><p>User generics with inference by unification, substitution and monomorphization (sub-stages G2–G6).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Data and ADTs</h3><p>Nominal structs, enums/ADTs with payload, traits/methods and <code>coincidir</code> (pattern matching with exhaustiveness).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Functions</h3><p>Declaration, parameters, return, recursion and optional typing. First-class functions, closures and lambdas.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Control flow</h3><p><code>si/sino</code>, <code>mientras</code>, <code>para cada</code> iteration, ranges, <code>romper</code>/<code>continuar</code>.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Error management</h3><p>Diagnostics with file, line, column and cause. Capture with <code>intentar/rescatar</code> and normalized typed errors.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Runtime and interpreter</h3><p>VM (MIR) by default with verifiers and optimizer; Tree-Walk fallback (<code>--motor=arbol</code>). <code>basilisco</code>/<code>bsk</code> CLI.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Standard library</h3><p>Text, conversions, collections, files, I/O, math, date/time, environment and higher-order, with a per-engine parity matrix.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Concurrency</h3><p>Tasks (<code>iniciar_tarea</code>, <code>esperar_tarea</code>) and FIFO channels (<code>crear_canal</code>, <code>enviar</code>, <code>recibir</code>, <code>cerrar_canal</code>). No cancellation/timeout.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Interoperability (FFI)</h3><p>C ABI/FFI bridge (<code>cargar_ffi</code>, <code>llamar_ffi</code>, <code>descargar_ffi</code>) verified on TW/VM (subset).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Packages and registry</h3><p>BPK with Ed25519 signature and SHA-256, reproducible <code>basilisco.lock</code> and remote registry (Axum/SQLx server).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Tools</h3><p>LSP (<code>basilisco lsp</code>), DAP/VM debugger (<code>basilisco dap</code>), REPL, formatter and VS Code extension.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Native/WASM backends</h3><p>Experimental backends supporting a subset; unsupported capabilities are explicitly rejected (BAS-7124).</p><p><span class="tag exp">Experimental</span></p></div>
+  </div>
+
+  <div class="callout"><span class="callout-icon">◆</span><p>Status based on the open source repository (Apache-2.0). Experimental capabilities (native/WASM backends, advanced FFI) are declared with their limits.</p></div>
+</Base>

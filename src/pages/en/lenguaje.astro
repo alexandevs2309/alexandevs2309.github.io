@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Codigo from '../../components/Codigo.astro';
+
+const snippet = `funcion clasificar(n) {
+  si n >= 0 {
+    retornar "positivo o cero"
+  }
+  retornar "negativo"
+}
+
+sea valores = [3, -1, 0]
+para cada v en valores {
+  mostrar clasificar(v)
+}`;
+---
+<Base lang="en" titulo="Language" descripcion="BASILISCO philosophy, syntax, types, functions and language model with a clear split between v0.4 profile guarantees and experimental extensions.">
+  <div class="page-head">
+    <div class="hero-eyebrow">The language</div>
+    <h1>BASILISCO: design, syntax and guarantees</h1>
+    <p class="docs-lead">A programming language with Spanish syntax aimed at lowering the language barrier while keeping technical rigour. Here is a summary of its mental model and the real status of its capabilities.</p>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon" aria-hidden="true">◆</span>
+    <p><strong>Status:</strong> Open source prototype 0.7.0 (Apache-2.0). The v0.4 conformance profile is still a bounded reference subset, but the implemented language goes well beyond (advanced types, generics, ADTs/traits, concurrency, FFI and tooling).</p>
+  </div>
+
+  <section class="section-head">
+    <h2>Design philosophy</h2>
+    <p>Decisions visible in the language experience and its documentation.</p>
+  </section>
+  <div class="grid-3">
+    <div class="panel"><h3>Readability in Spanish</h3><p>Keywords and structures designed for direct reading by Spanish speakers.</p></div>
+    <div class="panel"><h3>Rigour and predictability</h3><p>Static typing, explicit rules and errors with location/cause instead of silent failures.</p></div>
+    <div class="panel"><h3>Maturity transparency</h3><p>Clear distinction between what the profile guarantees, what is experimental and what is unavailable.</p></div>
+  </div>
+
+  <section class="split" style="margin-top:2rem;">
+    <div>
+      <h2>Representative example</h2>
+      <p style="color:var(--muted); margin-bottom:1rem;">Includes <code>para cada</code> over a collection.</p>
+      <Codigo codigo={snippet} titulo="clasificar" />
+    </div>
+    <div class="panel">
+      <div class="mono-label">Mental model</div>
+      <ul class="list-clean" style="margin-top:.6rem;">
+        <li><strong>Programs:</strong> sequences of statements and expressions in <code>.bsk</code> files.</li>
+        <li><strong>Blocks:</strong> scopes with braces <code>{'{ }'}</code> and visibility rules.</li>
+        <li><strong>Data:</strong> primitive types, text, <code>nulo</code>, arrays and lists.</li>
+        <li><strong>Execution:</strong> via the interpreter CLI, with localized diagnostics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-head">
+    <h2>Language areas</h2>
+    <p>Known functional coverage and its status.</p>
+  </section>
+  <div class="grid-2">
+    <div class="panel"><h3>Variables and types <span class="tag ok">Implemented</span></h3><p><code>sea</code> (inference, mutable), <code>var</code> (typed mutable), <code>dato</code> (immutable typed), <code>const</code>. Types: <code>entero</code>, <code>decimal</code>, <code>real</code>, <code>logico</code>, <code>texto</code>, <code>nulo</code>, <code>arreglo</code>, <code>lista</code>, plus structs/enums.</p></div>
+    <div class="panel"><h3>Functions <span class="tag ok">Implemented</span></h3><p>Declaration, parameters, return, recursion and typed/optional signatures. First-class functions, closures and lambdas.</p></div>
+    <div class="panel"><h3>Control flow <span class="tag ok">Implemented</span></h3><p><code>si/sino</code>, <code>mientras</code>, <code>para cada</code>, ranges, <code>romper</code>/<code>continuar</code>.</p></div>
+    <div class="panel"><h3>Errors and robustness <span class="tag ok">Implemented</span></h3><p>Diagnostics with file/line/column and cause. Capture with <code>intentar/rescatar</code> and typed errors.</p></div>
+    <div class="panel"><h3>Standard library <span class="tag ok">Implemented</span></h3><p>Text, conversions, collections, files, I/O, math, date/time, environment and higher-order, with a parity matrix.</p></div>
+    <div class="panel"><h3>Modules and ecosystem <span class="tag ok">Implemented</span></h3><p><code>usar</code>, <code>publico</code>, <code>basilisco.toml</code> manifest, signed BPK packages and remote registry; C ABI/FFI.</p></div>
+  </div>
+
+  <section class="section-head">
+    <h2>Status matrix</h2>
+  </section>
+  <div class="fila"><h3>Implemented and verified <span class="tag ok">Core</span></h3><p>Expressions, variables and scopes, functions (incl. first-class/closures/lambdas), <code>si</code>/<code>mientras</code>/<code>para cada</code>, ranges, <code>intentar/rescatar</code>, text, <code>nulo</code>, arrays and lists, generics + monomorphization, structs, enums/ADTs, traits and <code>coincidir</code>.</p></div>
+  <div class="fila"><h3>Platform <span class="tag ok">Verified</span></h3><p>VM (MIR) by default and Tree-Walk fallback; stdlib with parity matrix; concurrency (tasks and FIFO channels); C ABI/FFI (subset); signed BPK packages and remote registry.</p></div>
+  <div class="fila"><h3>Experimental / limited <span class="tag exp">With limits</span></h3><p>Native/WASM backends (subset, BAS-7124 rejections); FFI without callbacks/C structs/varargs or sandbox; concurrency without cancellation/timeout; <code>bsk publish</code> local (no remote HTTP).</p></div>
+
+  <div class="cta-band">
+    <h2>Continue with the technical reference</h2>
+    <p>See detailed documentation, annotated examples and the project's known architecture.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn" href="/en/docs">Documentation</a>
+      <a class="btn s" href="/ejemplos">Examples</a>
+      <a class="btn ghost" href="/arquitectura">Architecture</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Best practices" descripcion="Recommendations for writing clear and maintainable BASILISCO programs.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Reference</div>
+    <h1>Best practices</h1>
+    <p class="docs-lead">A short guide to leverage the language's guaranteed profile and keep code readable, predictable and easy to evolve.</p>
+  </div>
+
+  <h2>Use the guaranteed profile</h2>
+  <p>For production code, stay within the v0.4 profile (guaranteed) capabilities. Reserve experimental extensions (native/WASM, remote registry) for contexts where the risk is acceptable.</p>
+
+  <h2>Types and small functions</h2>
+  <p>Prefer short, single-purpose functions and let type inference work. Add annotations when intent is not obvious.</p>
+
+  <h2>Handle errors close to the origin</h2>
+  <p>Use the language's error handling and preserve location and cause. Compiler messages include context; use it to locate the problem before propagating.</p>
+
+  <h2>Format and review</h2>
+  <p>Run the formatter before committing changes and keep annotated examples as a reference of expected behaviour.</p>
+
+  <h2>Test with examples</h2>
+  <p>Run the documentation examples and verify the expected result. To debug, use DAP or the REPL instead of printing loose values.</p>
+
+  <p class="docs-foot" style="margin-top:1.4rem;"><strong>Related:</strong> <a href="/en/docs/depuracion">Debugging</a> · <a href="/en/docs/manejo-de-errores">Error handling</a> · <a href="/estado">Status</a></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/buenas-practicas">Ver en español →</a></p>
+</Base>
