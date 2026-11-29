@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Codigo from '../../components/Codigo.astro';
+import nexo from '../../data/nexo.json';
+const comandos = nexo.cli.filter((c) => !c.startsWith(':'));
+---
+<Base lang="en" titulo="CLI and tools" descripcion="BASILISCO CLI reference: commands, tools and distribution status.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Resources</div>
+    <h1>CLI and tools</h1>
+    <p class="docs-lead">Reference of the BASILISCO command-line interface. Commands are generated from the public source.</p>
+  </div>
+
+  <div class="panel">
+    <div class="mono-label">Status</div>
+    <h2 style="margin-top:.4rem;">CLI {nexo.version} · open source</h2>
+    <p>The code is public (<a href={nexo.sourceUrl}>{nexo.sourceUrl}</a>) and version {nexo.version} is on crates.io. Install with <code>cargo install basilisco</code> (requires Rust). No official installer binaries yet.</p>
+  </div>
+
+  <section class="section-head"><h2>Commands</h2></section>
+  <ul class="pill-list">
+    {comandos.map((c) => <li><code class="pill">{c}</code></li>)}
+  </ul>
+  <p style="color:var(--muted);font-size:.88rem;">Generated from <code>prototipo/src/cli.rs</code>. Includes aliases and Spanish variants.</p>
+
+  <section class="section-head"><h2>Examples</h2></section>
+  <Codigo codigo={`basilisco nuevo proyecto app   # creates a project
+basilisco run programa.bsk     # runs
+basilisco build                # compiles to native binary
+basilisco check / analizar     # verifies without running
+basilisco fmt / formatear      # formats
+basilisco test / probar        # project tests
+basilisco instalar             # local dependencies
+basilisco paquetes             # lists local packages
+bsk run programa.bsk           # alias`} titulo="cli" />
+
+  <section class="section-head"><h2>Extensions and exit codes</h2></section>
+  <div class="grid-3">
+    <div class="panel"><h3>Files</h3><p><code>.bsk</code> canonical, <code>.nexo</code> accepted legacy, <code>.nx</code> unsupported.</p></div>
+    <div class="panel"><h3>Output</h3><p><code>0</code> success · <code>1</code> read/syntax/execution error · <code>2</code> usage/extension error.</p></div>
+    <div class="panel"><h3>Tools</h3><p>VS Code extension (.vsix) available for editing. Interpreter installation in <a href="/en/docs/instalacion">Installation</a>.</p></div>
+  </div>
+
+  <section class="section-head"><h2>Related resources</h2></section>
+  <div class="grid-3">
+    <a class="link-card" href="/en/docs/cli-y-herramientas"><h3>Docs chapter: CLI</h3><p>Reference within the multi-page documentation.</p><div class="meta">Open →</div></a>
+    <a class="link-card" href="/descargar"><h3>Installation and downloads</h3><p>Distribution status and planned channels.</p><div class="meta">View status →</div></a>
+    <a class="link-card" href="/ecosistema"><h3>Ecosystem</h3><p>Overview of tools and integrations.</p><div class="meta">Explore →</div></a>
+  </div>
+</Base>

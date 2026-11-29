@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Install BASILISCO" descripcion="Download and install BASILISCO: binaries, package managers and building from source.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Installation</div>
+    <h1>Install BASILISCO</h1>
+    <p class="docs-lead">Installation options to start using the language in your environment. Some distribution channels are in preparation and clearly marked as coming soon.</p>
+  </div>
+
+  <div class="panel" style="border-left:3px solid var(--accent); margin-bottom:1.5rem;">
+    <div style="display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:space-between;">
+      <div>
+        <div class="mono-label">Prototype version</div>
+        <h2 style="margin:.2rem 0 .3rem;">BASILISCO 0.7.0 <span class="tag ok">Open source</span></h2>
+        <p style="margin:0; color:var(--muted);">Install with <code>cargo install basilisco</code> (crates.io) or build from the public repository. Requires Rust. Per-platform binaries not yet published.</p>
+      </div>
+      <a class="btn" href="/en/docs/instalacion">Installation guide</a>
+    </div>
+  </div>
+
+  <section class="section-head"><h2>Download by platform</h2><p>Official binaries per OS and architecture (publishing pending).</p></section>
+  <div class="grid-3">
+    <div class="panel"><h3>Linux</h3><p>x86_64 / ARM64 · .tar.gz</p><p><span class="tag pl">Coming soon</span></p><p style="color:var(--muted-2); font-size:.9rem;">Includes <code>basilisco</code> and <code>bsk</code>.</p></div>
+    <div class="panel"><h3>macOS</h3><p>Intel / Apple Silicon · .tar.gz / .pkg</p><p><span class="tag pl">Coming soon</span></p><p style="color:var(--muted-2); font-size:.9rem;">Homebrew planned.</p></div>
+    <div class="panel"><h3>Windows</h3><p>x86_64 / ARM64 · .zip / .msi</p><p><span class="tag pl">Coming soon</span></p><p style="color:var(--muted-2); font-size:.9rem;">Winget/Scoop planned.</p></div>
+  </div>
+
+  <section class="section-head"><h2>Package managers</h2><p>Install via standard ecosystems once packages are published.</p></section>
+  <div class="grid-2">
+    <div class="panel"><h3>macOS / Linux</h3><pre class="plain small"><code># Coming soon
+brew install basilisco
+# or official install script
+curl -fsSL https://basilisco.dev/install.sh | sh</code></pre><p><span class="tag pl">Not available yet</span></p></div>
+    <div class="panel"><h3>Windows</h3><pre class="plain small"><code># Coming soon
+winget install Basilisco.Basilisco
+scoop install basilisco</code></pre><p><span class="tag pl">Not available yet</span></p></div>
+  </div>
+
+  <section class="section-head"><h2>From source</h2><p>For contributors or environments with access to the project source.</p></section>
+  <div class="panel">
+    <pre class="plain"><code># Requires Rust toolchain (edition 2024)
+git clone https://github.com/alexandevs2309/nexo
+cd nexo/prototipo
+cargo build --release
+# binary: target/release/basilisco</code></pre>
+    <p style="margin-top:.8rem; color:var(--muted);">Open source (Apache-2.0). <a href="/en/docs/instalacion">See installation details</a>.</p>
+  </div>
+
+  <section class="section-head"><h2>After installing</h2></section>
+  <div class="grid-3">
+    <a class="link-card" href="/en/docs/primer-programa"><h3>First program</h3><p>Create and run your first .bsk file.</p><div class="meta">Start →</div></a>
+    <a class="link-card" href="/en/docs"><h3>Documentation</h3><p>Guides, reference and architecture.</p><div class="meta">Open docs →</div></a>
+    <a class="link-card" href="/ejemplos"><h3>Examples</h3><p>Ready-to-explore programs.</p><div class="meta">View examples →</div></a>
+  </div>
+
+  <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">◆</span><p><strong>Note:</strong> commands and distribution links marked "Coming soon" are part of the publishing plan. They will be enabled when official artifacts are available.</p></div>
+</Base>

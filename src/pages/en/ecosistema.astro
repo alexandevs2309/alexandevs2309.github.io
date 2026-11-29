@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Ecosystem" descripcion="Tools, formats and known integrations of the BASILISCO ecosystem and their current status.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Ecosystem</div>
+    <h1>Tools, formats and integrations</h1>
+    <p class="docs-lead">View of the known BASILISCO ecosystem: CLI, files, modules, editor extension, FFI and real availability status. Everything unconfirmed is explicitly marked.</p>
+  </div>
+  <div class="kpi-row" aria-label="Ecosystem summary">
+    <div class="kpi"><strong>CLI</strong><span><code>basilisco</code> / <code>bsk</code></span></div>
+    <div class="kpi"><strong>.bsk</strong><span>Canonical format</span></div>
+    <div class="kpi"><strong>VS Code</strong><span>.vsix extension available</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Open source</span></div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card"><h3>CLI <code>basilisco</code> / <code>bsk</code></h3><p>Run, analyze, format, debug (DAP), lsp, REPL, projects/modules and package management.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3><code>.bsk</code> files</h3><p>Canonical language extension. <code>.nexo</code> accepted as legacy; <code>.nx</code> unsupported. Migration to <code>.bs</code> approved, not implemented.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Projects and modules</h3><p><code>basilisco.toml</code> manifest, modules with <code>usar</code> and <code>publico</code>, local package resolution.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Packages and remote registry</h3><p>BPK with Ed25519 signature + SHA-256 + SemVer, reproducible <code>basilisco.lock</code> and <code>instalar-remoto</code> from a remote registry (Axum/SQLx server).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>VS Code extension</h3><p><code>.vsix</code> package available for download on this site (highlighting and editing); local version not published to the marketplace.</p><p><span class="tag ok">Available (editor)</span></p></div>
+    <div class="feature-card"><h3>FFI / C ABI</h3><p>Interoperability with shared libraries (<code>cargar_ffi</code>, <code>llamar_ffi</code>, <code>descargar_ffi</code>) verified on TW/VM (subset).</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="feature-card"><h3>Interpreter distribution</h3><p>Open source (Apache-2.0) on GitHub. Install with <code>cargo install</code>; no official system installers yet.</p><p><span class="tag ok">Open source</span></p></div>
+    <div class="feature-card"><h3>Additional backends</h3><p>Native (Rust) and WASM experimental backends for a subset; the rest is explicitly rejected (BAS-7124).</p><p><span class="tag exp">Experimental</span></p></div>
+  </div>
+
+  <h2>Site resources</h2>
+  <ul class="next-steps">
+    <li><a href="https://github.com/alexandevs2309/nexo" rel="noopener">GitHub repository</a></li>
+    <li><a href="/en/docs/cli-y-herramientas">CLI reference</a></li>
+    <li><a href="/en/docs/instalacion">Availability and installation</a></li>
+    <li><a href="/basilisco-0.1.1.vsix" download>Download VS Code extension</a></li>
+  </ul>
+</Base>
