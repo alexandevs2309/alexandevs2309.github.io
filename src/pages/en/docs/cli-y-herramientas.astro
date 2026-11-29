@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+import nexo from '../../../data/nexo.json';
+const comandos = nexo.cli.filter((c) => !c.startsWith(':'));
+---
+<Base lang="en" titulo="CLI and tools" descripcion="Command-line interface and tools available for BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Ecosystem</div>
+    <h1>CLI and tools</h1>
+    <p class="docs-lead">Commands of the <code>basilisco</code> / <code>bsk</code> CLI (generated from source) and supporting tools.</p>
+  </div>
+
+  <h2>CLI <code>basilisco</code> / <code>bsk</code> <span class="tag exp">Prototype {nexo.version}</span></h2>
+  <ul class="pill-list">
+    {comandos.map((c) => <li><code class="pill">{c}</code></li>)}
+  </ul>
+  <p style="color:var(--muted);font-size:.88rem;">List generated automatically from <code>prototipo/src/cli.rs</code>. Includes aliases and Spanish variants.</p>
+
+  <h2>Examples</h2>
+  <Codigo codigo={`basilisco nuevo proyecto app   # creates a project
+basilisco run programa.bsk     # runs
+basilisco build                # compiles to native binary
+basilisco check / analizar     # verifies without running
+basilisco fmt / formatear      # formats
+basilisco test / probar        # project tests
+basilisco instalar             # local dependencies
+basilisco paquetes             # lists local packages`} titulo="cli" />
+
+  <h2>Development tools <span class="tag exp">Prototype 0.7.0</span></h2>
+  <div class="grid-2">
+    <div class="panel"><h3>LSP</h3><p>Language server with diagnostics (incl. HIR/MIR), navigation and editing utilities for <code>.bsk</code>.</p></div>
+    <div class="panel"><h3>DAP and REPL</h3><p>Debugging via the DAP protocol (breakpoints, trace, variables) and a REPL for interactive evaluation.</p></div>
+    <div class="panel"><h3>Formatter</h3><p><code>basilisco formatear</code> with verified canonical style.</p></div>
+    <div class="panel"><h3>VS Code extension</h3><p>Highlighting and local capabilities; extension publishing is independent of the CLI.</p></div>
+  </div>
+
+  <h2>Extensions and exit codes</h2>
+  <ul>
+    <li><code>.bsk</code> canonical, <code>.nexo</code> legacy, <code>.nx</code> unsupported.</li>
+    <li>Codes: <code>0</code> success, <code>1</code> read/syntax/execution, <code>2</code> usage or unsupported extension.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>VS Code extension <span class="tag ok">Available</span></h3><p>Syntax highlighting and basic support for <code>.bsk</code>/<code>.nexo</code>. Does not include the interpreter.</p><p><a class="text-link" href="/basilisco-0.1.1.vsix" download>Download .vsix</a></p></div>
+    <div class="panel"><h3>Installation <span class="tag ok">Open source</span></h3><p>Install from crates.io or build from the public repository. Requires Rust. See <a href="/en/docs/instalacion">Installation</a>.</p></div>
+  </div>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/cli-y-herramientas">Ver en español →</a></p>
+</Base>

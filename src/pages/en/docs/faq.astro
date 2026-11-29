@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Frequently asked questions" descripcion="Answers to common questions about BASILISCO, its status and scope.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Reference</div>
+    <h1>Frequently asked questions</h1>
+    <p class="docs-lead">Common questions about version, availability, guarantees and language use.</p>
+  </div>
+
+  <h2>What version is BASILISCO?</h2>
+  <p>The prototype is declared as <strong>0.7.0</strong> (open source, Apache-2.0). The <strong>v0.4</strong> conformance profile is a bounded reference subset; the implemented language goes well beyond.</p>
+
+  <h2>Can I install the interpreter now?</h2>
+  <p>Yes. The source is open on GitHub (Apache-2.0) and installs with <code>cargo install</code> from <code>prototipo/</code>. The VS Code extension adds editing support. See <a href="/en/docs/instalacion">Installation</a>.</p>
+
+  <h2>Which file extension should I use?</h2>
+  <p><code>.bsk</code> is the canonical extension. <code>.nexo</code> is accepted as legacy; <code>.nx</code> is unsupported.</p>
+
+  <h2>What is the difference between sea, var, dato and const?</h2>
+  <p><code>sea</code> infers the type and is mutable; <code>var</code> is mutable with a required type; <code>dato</code> is immutable with a required type; <code>const</code> is a prototype extension outside the v0.4 profile.</p>
+
+  <h2>Is there a playground with real execution?</h2>
+  <p>Not yet. The <a href="/playground">Playground</a> page shows a "Coming soon" state and does not simulate execution.</p>
+
+  <h2>Where do I see the full technical status?</h2>
+  <p>See <a href="/estado">Status</a>, <a href="/roadmap">Roadmap</a> and the <a href="/en/docs/ejecucion-y-motores">Execution and engines</a> chapter. Details not backed by public evidence are marked as unconfirmed.</p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/faq">Ver en español →</a></p>
+</Base>
