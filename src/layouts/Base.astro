@@ -20,6 +20,24 @@ const full = titulo === 'Basilisco'
   ? 'Basilisco — Lenguaje de programación en español, desarrollado en Rust'
   : `${titulo} · Basilisco`;
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'BASILISCO', alternateName: 'Basilisco', url: site, inLanguage: 'es' },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: 'BASILISCO',
+      alternateName: 'Basilisco',
+      description: 'Lenguaje de programación con sintaxis en español, desarrollado en Rust.',
+      version: '0.7.0',
+      license: 'https://opensource.org/licenses/Apache-2.0',
+      programmingLanguage: 'Rust',
+      codeRepository: 'https://github.com/alexandevs2309/nexo',
+      author: { '@type': 'Person', name: 'alexandevs2309' },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -39,6 +57,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
   <meta name="twitter:description" content={descripcion}>
   <meta name="theme-color" content="#080C0B">
   <meta name="color-scheme" content="dark light">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
   <link rel="icon" type="image/jpeg" href="/basil.jpeg">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,7 +97,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
             <input id="nav-q" name="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el sitio" />
             <kbd aria-hidden="true">/</kbd>
           </form>
-          <div class="nav-search-results" id="nav-search-results" hidden></div>
+          <div class="nav-search-results" id="nav-search-results" role="status" aria-live="polite" hidden></div>
         </div>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar tema">
           <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
