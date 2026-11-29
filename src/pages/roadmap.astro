@@ -9,65 +9,65 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <div class="kpi-row" aria-label="Resumen de estados">
-    <div class="kpi"><strong>v0.4</strong><span>Perfil aprobado y acotado</span></div>
-    <div class="kpi"><strong>0.6.0</strong><span>Prototipo declarado</span></div>
-    <div class="kpi"><strong>Mixto</strong><span>Base garantizada + extensiones</span></div>
-    <div class="kpi"><strong>Público</strong><span>Evidencia limitada a lo documentado</span></div>
+    <div class="kpi"><strong>0.7.0</strong><span>Prototipo actual</span></div>
+    <div class="kpi"><strong>00–13</strong><span>Fases cerradas</span></div>
+    <div class="kpi"><strong>14</strong><span>Auditoría integral (hecha)</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Código abierto</span></div>
   </div>
 
   <section class="section-head"><h2>Tablero por estado</h2><p>Clasificación de capacidades y áreas del proyecto.</p></section>
   <div class="grid-2">
     <div class="panel">
-      <div class="mono-label">Implementado / garantizado</div>
-      <h3>Perfil v0.4</h3>
+      <div class="mono-label">Implementado y verificado</div>
+      <h3>Lenguaje y ejecución</h3>
       <ul class="list-clean">
-        <li><strong>Core:</strong> expresiones, variables y ámbitos.</li>
-        <li><strong>Funciones:</strong> declaradas con tipos opcionales según reglas.</li>
-        <li><strong>Control:</strong> <code>si/sino</code>, <code>mientras</code>.</li>
-        <li><strong>Datos:</strong> texto, <code>nulo</code>, arreglos y listas básicas.</li>
-        <li><strong>Calidad:</strong> errores con ubicación y CLI documentada.</li>
+        <li><strong>Tipos:</strong> base, colecciones, inferencia, unificación y conversiones.</li>
+        <li><strong>Avanzado:</strong> genéricos + monomorfización, structs, enums/ADTs, traits, <code>coincidir</code>.</li>
+        <li><strong>Funciones:</strong> primera clase, cierres/lambdas; control con <code>para cada</code>, rangos, <code>intentar/rescatar</code>.</li>
+        <li><strong>Motores:</strong> VM (MIR) por defecto + Tree-Walk; verificadores y optimizador.</li>
       </ul>
-      <p><span class="tag ok">Garantizado</span></p>
+      <p><span class="tag ok">Verificado</span></p>
     </div>
     <div class="panel">
-      <div class="mono-label">Experimental / en evolución</div>
-      <h3>Extensiones del prototipo</h3>
+      <div class="mono-label">Implementado y verificado</div>
+      <h3>Plataforma y herramientas</h3>
       <ul class="list-clean">
-        <li><strong>Lenguaje:</strong> <code>para cada</code>, rangos, <code>romper</code>/<code>continuar</code>, <code>intentar/rescatar</code>, <code>const</code>.</li>
-        <li><strong>Funciones avanzadas:</strong> valores de función, cierres, lambdas.</li>
-        <li><strong>Plataforma:</strong> biblioteca estándar ampliada, concurrencia básica, módulos/manifiesto en evolución.</li>
-        <li><strong>Integración:</strong> paquetes locales, distribución remota prototipal, FFI/ABI C.</li>
+        <li><strong>Concurrencia:</strong> tareas y canales FIFO (sin cancelación/timeout).</li>
+        <li><strong>FFI/ABI C</strong> (subconjunto) y stdlib con matriz de paridad.</li>
+        <li><strong>Paquetes:</strong> BPK firmado (Ed25519/SHA-256) y registro remoto.</li>
+        <li><strong>Tooling:</strong> LSP, DAP, REPL, formateador y extensión VS Code.</li>
+      </ul>
+      <p><span class="tag ok">Verificado</span></p>
+    </div>
+    <div class="panel">
+      <div class="mono-label">Experimental</div>
+      <h3>Backends y extensiones</h3>
+      <ul class="list-clean">
+        <li><strong>Nativo (Rust):</strong> subconjunto con rechazos explícitos (BAS-7124).</li>
+        <li><strong>WASM:</strong> subconjunto; sensitivo a toolchain/Node.</li>
+        <li><strong>FFI avanzado:</strong> callbacks, structs C, varargs y sandbox no soportados.</li>
+        <li><strong>Migración <code>.bs</code>:</strong> aprobada, aún no implementada.</li>
       </ul>
       <p><span class="tag exp">Experimental</span></p>
     </div>
     <div class="panel">
-      <div class="mono-label">Pendiente / no detallado</div>
-      <h3>Sin hoja de ruta pública detallada</h3>
+      <div class="mono-label">Pendiente</div>
+      <h3>Siguientes pasos</h3>
       <ul class="list-clean">
-        <li><strong>Prioridades futuras:</strong> no publicadas en este sitio con fechas o hitos verificables.</li>
-        <li><strong>Canales oficiales:</strong> seguimiento dependiente de anuncios/fuentes del proyecto.</li>
-        <li><strong>Arquitectura interna:</strong> detalles de frontend/IR/backends no documentados públicamente.</li>
+        <li><strong>Cierre formal Fase 14:</strong> requiere autorización humana explícita.</li>
+        <li><strong>Publicación:</strong> extensión VS Code y release en registro aún no publicados.</li>
+        <li><strong>Playground ejecutable:</strong> sin runtime web integrado.</li>
       </ul>
       <p><span class="tag pl">Pendiente</span></p>
-    </div>
-    <div class="panel">
-      <div class="mono-label">Fuera de alcance actual</div>
-      <h3>No declarado como disponible</h3>
-      <ul class="list-clean">
-        <li>Biblioteca estándar extensa completa.</li>
-        <li>IDE o depurador integrado.</li>
-        <li>Canales de concurrencia, callbacks/structs/varargs FFI.</li>
-        <li>Backends nativo/WASM confirmados.</li>
-      </ul>
-      <p><span class="tag pl">Fuera de alcance</span></p>
     </div>
   </div>
 
   <section class="section-head"><h2>Línea de evolución conocida</h2></section>
   <div class="timeline" aria-label="Línea de evolución">
-    <div class="tl-item active"><div class="tl-dot">v0.4</div><div class="tl-body"><h3>Perfil de conformidad <span class="tag ok">Aprobado</span></h3><p>Subconjunto acotado que define garantías base documentadas del lenguaje.</p></div></div>
-    <div class="tl-item active"><div class="tl-dot">0.6.0</div><div class="tl-body"><h3>Prototipo actual <span class="tag exp">En evolución</span></h3><p>Versión declarada con capacidades experimentales fuera del perfil y mejoras continuas.</p></div></div>
-    <div class="tl-item"><div class="tl-dot">→</div><div class="tl-body"><h3>Siguientes hitos <span class="tag pl">No publicados</span></h3><p>Requieren fuente oficial verificable (repositorio, releases o roadmap público del core).</p></div></div>
+    <div class="tl-item active"><div class="tl-dot">v0.4</div><div class="tl-body"><h3>Perfil de conformidad <span class="tag ok">Aprobado</span></h3><p>Subconjunto acotado que define garantías base del lenguaje.</p></div></div>
+    <div class="tl-item active"><div class="tl-dot">0.7.0</div><div class="tl-body"><h3>Prototipo actual <span class="tag ok">Fases 00–13 cerradas</span></h3><p>Tipos avanzados, genéricos, ADTs/traits, concurrencia, FFI, paquetes/registro remoto y tooling.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">0.8.0</div><div class="tl-body"><h3>En preparación <span class="tag pl">No publicada</span></h3><p>Línea en desarrollo; aún no es una versión instalable. No anunciada como release.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">14</div><div class="tl-body"><h3>Auditoría integral <span class="tag exp">Hecha · cierre pendiente</span></h3><p>Estabilización y certificación técnica; falta aprobación humana para el cierre formal.</p></div></div>
   </div>
 
   <div class="callout"><span class="callout-icon">📌</span><p>Este roadmap evita promesas no verificadas. Para precisión adicional, debe alimentarse de fuentes oficiales del proyecto.</p></div>

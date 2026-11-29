@@ -15,13 +15,17 @@ const capitulos = [
     ['/docs/variables-y-tipos', 'Variables y tipos'],
     ['/docs/operadores-y-control', 'Operadores y control'],
     ['/docs/funciones', 'Funciones'],
+    ['/docs/tipos-avanzados', 'Tipos avanzados y genéricos'],
+    ['/docs/structs-enums-traits', 'Structs, enums y traits'],
     ['/docs/colecciones-y-modulos', 'Colecciones y módulos'],
     ['/docs/manejo-de-errores', 'Manejo de errores'],
+    ['/docs/concurrencia', 'Concurrencia (tareas y canales)'],
   ]],
   ['Herramientas y ecosistema', [
     ['/docs/cli-y-herramientas', 'CLI y herramientas'],
     ['/docs/biblioteca-estandar', 'Biblioteca estándar'],
     ['/docs/proyectos-y-paquetes', 'Proyectos y paquetes'],
+    ['/docs/registro-remoto', 'Registro remoto y BPK'],
     ['/docs/interoperabilidad-ffi', 'Interoperabilidad y FFI'],
   ]],
   ['Arquitectura', [
@@ -47,11 +51,6 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
   <div class="docs-page-head">
     <div class="hero-eyebrow">Documentación · {seccion}</div>
     <Breadcrumbs items={crumbs} />
-    <div style="display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.4rem;">
-      <span class="tag ok">Perfil v0.4</span>
-      <span class="tag exp">Prototipo 0.6.0</span>
-      <span class="tag pl">Docs en evolución</span>
-    </div>
     <VersionNotice />
     <h1>{titulo}</h1>
     <p class="docs-lead"><slot name="lead" /></p>
@@ -76,6 +75,7 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
     </aside>
 
     <article class="docs-content">
+      <img class="docs-mascot-bg" src="/mascota-espiral.png" alt="" aria-hidden="true" />
       <slot />
       {(prev || next) && (
         <nav class="docs-pagination" aria-label="Navegación entre capítulos">
@@ -143,3 +143,20 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
     })();
   </script>
 </Base>
+
+<style>
+  .docs-content { position: relative; }
+  .docs-content > *:not(.docs-mascot-bg) { position: relative; z-index: 1; }
+  .docs-mascot-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: .07;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+</style>

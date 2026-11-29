@@ -1,12 +1,20 @@
 ---
-const { current = '0.6.0', perfil = 'v0.4' } = Astro.props;
+import nexo from '../../data/nexo.json';
+const current = nexo.version;
+const perfil = nexo.profile;
 ---
-<div class="panel" style="margin: .5rem 0 1rem; padding: .8rem 1rem; display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between;">
-  <div style="display:flex; flex-wrap:wrap; gap:.4rem; align-items:center;">
+<div class="panel docs-version" style="margin: .5rem 0 1rem; padding: .9rem 1.1rem;">
+  <div style="display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin-bottom:.5rem;">
     <span class="mono-label">Versión docs</span>
     <span class="tag exp">Prototipo {current}</span>
     <span class="tag ok">Perfil {perfil}</span>
-    <span class="tag pl">Versionado histórico: en preparación</span>
   </div>
-  <div style="color:var(--muted); font-size:.85rem;">Contenido alineado al estado documentado actual.</div>
+  <p style="margin:0 0 .6rem; color:var(--muted); font-size:.9rem;">
+    <strong>{current}</strong> es el prototipo actual (código abierto, Apache-2.0). <strong>{perfil}</strong> es el perfil garantizado acotado. Cuando una página aplica a ambos, el perfil {perfil} es la garantía mínima; lo que solo existe en {current} se marca como prototipo.
+  </p>
+  <div class="docs-legend" style="display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; font-size:.82rem; color:var(--muted);">
+    <span><span class="tag ok">Garantizado</span> perfil {perfil}</span>
+    <span><span class="tag exp">Prototipo {current}</span> implementado en el prototipo, puede cambiar</span>
+    <span><span class="tag pl">Por confirmar</span> sin evidencia pública suficiente</span>
+  </div>
 </div>

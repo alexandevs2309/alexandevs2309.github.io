@@ -1,23 +1,32 @@
 ---
 import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
+import nexo from '../../data/nexo.json';
 ---
-<DocsShell titulo="Instalación" descripcion="Disponibilidad e instalación de BASILISCO según la información pública actual." seccion="Primeros pasos" actual="/docs/instalacion">
-  <p slot="lead">Estado de disponibilidad del intérprete y pasos aplicables solo cuando se dispone de una copia autorizada del código fuente.</p>
+<DocsShell titulo="Instalación" descripcion="Cómo instalar BASILISCO: código fuente público, crates.io y toolchain Rust." seccion="Primeros pasos" actual="/docs/instalacion">
+  <p slot="lead">BASILISCO es de código abierto. Puedes instalarlo desde crates.io o compilarlo desde el repositorio público. En ambos casos se necesita una toolchain de Rust.</p>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Por confirmar / no disponible públicamente:</strong> el código fuente del intérprete no está disponible para descarga pública actualmente según este sitio. No se publican instaladores oficiales (Homebrew, apt, winget) aquí.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> instalación desde fuente o crates.io requiere Rust (cargo). No se publican binarios instaladores oficiales (Homebrew, apt, winget) por ahora.</p></div>
 
-  <h2>Si tienes una copia autorizada del código fuente</h2>
-  <p>Compilación con una toolchain de Rust reciente (el proyecto usa edición moderna de Rust):</p>
-  <Codigo codigo={`cd ruta/de/la/copia
+  <h2>Desde crates.io (versión publicada {nexo.version})</h2>
+  <Codigo codigo={`cargo install basilisco
+basilisco --version
+bsk --version`} titulo="crates.io" />
+
+  <h2>Desde el código fuente</h2>
+  <p>El repositorio es público: <a href={nexo.sourceUrl}>{nexo.sourceUrl}</a>.</p>
+  <Codigo codigo={`git clone ${nexo.sourceUrl}
+cd nexo/prototipo
 cargo build --release
 # binario: target/release/basilisco`} titulo="compilar" />
 
   <h3>Instalar en el sistema</h3>
-  <Codigo codigo={`cd ruta/de/la/copia
+  <Codigo codigo={`cd nexo/prototipo
 cargo install --path .
-basilisco --version
-bsk --version`} titulo="instalar" />
+basilisco --version`} titulo="instalar" />
+
+  <h2>Plataformas</h2>
+  <p>Certificación inicial documentada en <strong>Linux x86_64</strong>. Windows, macOS y ARM64 no están certificados por una matriz de CI.</p>
 
   <h2>Extensión de editor</h2>
   <p>La extensión VS Code disponible en este sitio proporciona resaltado de sintaxis y soporte básico de edición para <code>.bsk</code>/<code>.nexo</code>. <strong>No instala el intérprete</strong>.</p>
@@ -25,7 +34,7 @@ bsk --version`} titulo="instalar" />
 
   <h2>Verificación</h2>
   <ul>
-    <li><span class="tag pl">Intérprete público</span> — disponibilidad no confirmada.</li>
-    <li><span class="tag ok">Recursos web</span> — documentación, ejemplos y extensión de editor disponibles en este sitio.</li>
+    <li><span class="tag ok">Código abierto</span> — repositorio público y versión {nexo.version} en crates.io.</li>
+    <li><span class="tag pl">Por confirmar</span> — binarios instaladores multiplataforma no publicados.</li>
   </ul>
 </DocsShell>

@@ -22,6 +22,14 @@ import DocsShell from '../../components/docs/DocsShell.astro';
       <li><code>funcion</code>, parámetros, <code>retornar</code>, recursión.</li>
       <li>Firmas tipadas opcionales; funciones como valores/cierres/lambdas experimentales.</li>
     </ul><p><a class="text-link" href="/docs/funciones">Ver funciones →</a></p></div>
+    <div class="panel"><h3>Tipos avanzados y genéricos</h3><ul class="list-clean">
+      <li>Funciones genéricas <code>función&lt;T&gt;(x: T) -&gt; T</code>.</li>
+      <li>Instanciación <code>f::&lt;tipo&gt;(...)</code> o inferida; monomorfización.</li>
+    </ul><p><a class="text-link" href="/docs/tipos-avanzados">Ver tipos avanzados →</a></p></div>
+    <div class="panel"><h3>Structs, enums y traits</h3><ul class="list-clean">
+      <li><code>estructura</code>, <code>enumeracion</code>, <code>coincidir</code>.</li>
+      <li><code>rasgo</code>, <code>implementar</code>, receptor <code>yo</code>.</li>
+    </ul><p><a class="text-link" href="/docs/structs-enums-traits">Ver structs y traits →</a></p></div>
     <div class="panel"><h3>Colecciones y módulos</h3><ul class="list-clean">
       <li><code>arreglo&lt;T,N&gt;</code>, <code>lista&lt;T&gt;</code>, acceso por índice.</li>
       <li><code>usar</code>, <code>publico</code>, <code>basilisco.toml</code> (evolución experimental).</li>
@@ -39,5 +47,5 @@ import DocsShell from '../../components/docs/DocsShell.astro';
     <a class="link-card" href="/docs/biblioteca-estandar"><h3>Biblioteca estándar</h3><p>Funciones integradas conocidas.</p><div class="meta">Abrir →</div></a>
   </div>
 
-  <div class="callout"><span class="callout-icon">◆</span><p>Esta referencia resume el estado documentado del prototipo 0.6.0 y perfil v0.4. Las capacidades no verificadas o experimentales se indican en sus capítulos correspondientes.</p></div>
+  <div class="callout"><span class="callout-icon">◆</span><p>Esta referencia resume el estado documentado del prototipo 0.7.0 (código abierto). Las capacidades experimentales (backends nativo/WASM, FFI avanzado) se indican en sus capítulos correspondientes.</p></div>
 </DocsShell>

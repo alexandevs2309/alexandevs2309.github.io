@@ -1,38 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import Codigo from '../components/Codigo.astro';
+import nexo from '../data/nexo.json';
+const comandos = nexo.cli.filter((c) => !c.startsWith(':'));
 ---
-<Base titulo="CLI y herramientas" descripcion="Referencia preparada de la CLI y herramientas de BASILISCO con información verificable disponible.">
+<Base titulo="CLI y herramientas" descripcion="Referencia de la CLI de BASILISCO: comandos, herramientas y estado de distribución.">
   <div class="page-head">
     <div class="hero-eyebrow">Recursos</div>
     <h1>CLI y herramientas</h1>
-    <p class="docs-lead">Referencia de la interfaz de línea de comandos y herramientas asociadas documentadas públicamente. Los detalles no confirmados se marcan explícitamente.</p>
+    <p class="docs-lead">Referencia de la interfaz de línea de comandos de BASILISCO. Los comandos se generan desde el código fuente público.</p>
   </div>
 
   <div class="panel">
     <div class="mono-label">Estado</div>
-    <h2 style="margin-top:.4rem;">CLI documentada · distribución del intérprete por confirmar</h2>
-    <p>Se conocen comandos y comportamientos descritos en la documentación del prototipo. La disponibilidad pública del binario/intérprete no está confirmada en este sitio.</p>
+    <h2 style="margin-top:.4rem;">CLI {nexo.version} · código abierto</h2>
+    <p>El código es público (<a href={nexo.sourceUrl}>{nexo.sourceUrl}</a>) y la versión {nexo.version} está en crates.io. Instala con <code>cargo install basilisco</code> (requiere Rust). No hay binarios instaladores oficiales por ahora.</p>
   </div>
 
-  <section class="section-head"><h2>Comandos documentados</h2></section>
-  <Codigo codigo={`basilisco nuevo               # crea hola.bsk
-basilisco nuevo proyecto app  # crea un proyecto
-basilisco run programa.bsk    # ejecuta un archivo
-basilisco analizar app.bsk    # analiza sin ejecutar
-basilisco formatear app.bsk   # normaliza formato
-basilisco inicializar         # prepara el proyecto actual
-basilisco probar              # ejecuta pruebas del proyecto
-basilisco instalar            # resuelve dependencias locales
-basilisco paquetes            # lista paquetes locales
-basilisco demo                # demostración integrada
-bsk run programa.bsk          # alias`} titulo="cli" />
+  <section class="section-head"><h2>Comandos</h2></section>
+  <ul class="pill-list">
+    {comandos.map((c) => <li><code class="pill">{c}</code></li>)}
+  </ul>
+  <p style="color:var(--muted);font-size:.88rem;">Generado desde <code>prototipo/src/cli.rs</code>. Incluye alias y variantes en español.</p>
+
+  <section class="section-head"><h2>Ejemplos</h2></section>
+  <Codigo codigo={`basilisco nuevo proyecto app   # crea un proyecto
+basilisco run programa.bsk     # ejecuta
+basilisco build                # compila a binario nativo
+basilisco check / analizar     # verifica sin ejecutar
+basilisco fmt / formatear      # formatea
+basilisco test / probar        # pruebas del proyecto
+basilisco instalar             # dependencias locales
+basilisco paquetes             # lista paquetes locales
+bsk run programa.bsk           # alias`} titulo="cli" />
 
   <section class="section-head"><h2>Extensiones y códigos de salida</h2></section>
   <div class="grid-3">
     <div class="panel"><h3>Archivos</h3><p><code>.bsk</code> canónica, <code>.nexo</code> legado aceptado, <code>.nx</code> no soportada.</p></div>
     <div class="panel"><h3>Salida</h3><p><code>0</code> éxito · <code>1</code> error de lectura/sintaxis/ejecución · <code>2</code> error de uso/extensión.</p></div>
-    <div class="panel"><h3>Herramientas</h3><p>Extensión VS Code (.vsix) disponible para edición. Sin instalador público del intérprete anunciado.</p></div>
+    <div class="panel"><h3>Herramientas</h3><p>Extensión VS Code (.vsix) disponible para edición. Instalación del intérprete en <a href="/docs/instalacion">Instalación</a>.</p></div>
   </div>
 
   <section class="section-head"><h2>Recursos relacionados</h2></section>

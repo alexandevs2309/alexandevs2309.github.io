@@ -1,0 +1,48 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Codigo from '../../components/docs/../../components/Codigo.astro';
+---
+<DocsShell titulo="Registro remoto y paquetes BPK" descripcion="Formato de paquetes .bpk, autenticidad fail-closed, lock reproducible y registro remoto de BASILISCO." seccion="Herramientas y ecosistema" actual="/docs/registro-remoto">
+  <p slot="lead">BASILISCO 0.7.0 define un ecosistema de paquetes con formato <code>.bpk</code>, verificación de integridad y autenticidad, y un registro remoto fail-closed. El protocolo evoluciona por etapas (R1–R8).</p>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> paquetes y registro remoto implementados y verificados (Fase 12, cerrada): autenticidad remota fail-closed y reinstalación reproducible desde <code>basilisco.lock</code>.</p></div>
+
+  <h2>Identidad y versionado</h2>
+  <p>Los paquetes se identifican como <code>namespace/nombre@version</code> y usan Semantic Versioning. Las versiones publicadas son inmutables.</p>
+  <Codigo codigo={`auron/http@1.2.0
+community/json@1.4.3`} titulo="identidad" />
+
+  <h2>Formato .bpk</h2>
+  <p>Un paquete <code>.bpk</code> es un contenedor ZIP con un <code>BPK-MANIFEST.toml</code> en la raíz. El registro lo trata como artefacto binario inmutable y el cliente valida estructura, rutas y tamaño antes de instalar.</p>
+
+  <h2>Integridad y autenticidad</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Integridad</h3><p>SHA-256 del artefacto comparado con el hash esperado de metadatos confiables. Un error de integridad impide instalar.</p></div>
+    <div class="panel"><h3>Autenticidad</h3><p>Firmas Ed25519 con claves públicas de confianza por registro. Sin firma o sin clave confiable el estado es <code>autenticidad_pendiente</code>, nunca autenticidad asumida.</p></div>
+  </div>
+  <p>La verificación es <strong>fail-closed</strong>: la ausencia de autenticidad verificable no se degrada a “confiable”.</p>
+
+  <h2>Lock reproducible</h2>
+  <p>El archivo <code>basilisco.lock</code> registra procedencia, versión exacta, origen, <code>checksum</code> SHA-256 y estado de verificación, permitiendo repetir instalaciones con idénticos contenidos.</p>
+  <Codigo codigo={`# basilisco.toml
+[package]
+name = "mi-aplicacion"
+version = "1.0.0"
+
+[registries]
+default = "official"
+
+[dependencies]
+http = "^1.2.0"`} titulo="manifiesto" />
+
+  <h2>Registro remoto</h2>
+  <p>El protocolo define una API REST sobre HTTPS con endpoints de consulta, descarga y publicación, y soporta múltiples registros independientes. La implementación actual incluye el servidor de registro y la resolución remota fail-closed.</p>
+
+  <h2>Límites conocidos</h2>
+  <ul>
+    <li><code>bsk publish</code> genera un BPK local; la publicación por HTTP remoto no está habilitada en el CLI.</li>
+    <li>No se anuncia un registro público oficial: la URL <code>registry.basilisco.dev</code> es la prevista por el protocolo, no un servicio público confirmado.</li>
+    <li>Distribución/rotación/revocación avanzada de claves y estados formales del lock son residuales.</li>
+  </ul>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Autenticidad fail-closed · <span class="tag pl">Publicación remota por confirmar</span></p>
+</DocsShell>

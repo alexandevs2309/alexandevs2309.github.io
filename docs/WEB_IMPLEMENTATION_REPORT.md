@@ -4,6 +4,14 @@ Fecha: 2026-11-13
 Rama de trabajo: `main` (sin creación de ramas)  
 Tecnología: **Astro** (conservada)
 
+> **Actualización de estado (2026-11-29):** este informe refleja el estado histórico
+> (14 páginas, subdirectorio `web/`, `astro.config.mjs` sin `site`). El estado actual
+> del repositorio es: proyecto en la **raíz**, **44 páginas**, `site` configurado,
+> `sitemap.xml` generado dinámicamente desde las rutas, `robots.txt` con sitemap
+> absoluto, colecciones de contenido tipadas (`novedades`, `glosario`) y workflows
+> `ci.yml`/`deploy.yml` alineados. Build verificado el 2026-11-29 (exit 0, 44 páginas).
+> Las recomendaciones de QA visual, Lighthouse y accesibilidad formal siguen vigentes.
+
 ## 1. Estado inicial
 
 - Proyecto Astro ubicado en `web/` (repo git propio dentro del workspace).

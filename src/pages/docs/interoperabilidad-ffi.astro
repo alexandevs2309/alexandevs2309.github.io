@@ -3,16 +3,22 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
 ---
 <DocsShell titulo="Interoperabilidad y FFI" descripcion="Puente FFI/ABI C de BASILISCO: capacidades prototipales, ejemplo y limitaciones." seccion="Herramientas y ecosistema" actual="/docs/interoperabilidad-ffi">
-  <p slot="lead">Interoperabilidad con bibliotecas compartidas C mediante FFI, disponible como extensión experimental del prototipo.</p>
+  <p slot="lead">Interoperabilidad con bibliotecas compartidas C mediante un puente FFI/ABI C, implementado y verificado en Tree-Walk y VM (Fase 11).</p>
 
-  <div class="callout"><span class="callout-icon">🧪</span><p><strong>Experimental / fuera del perfil v0.4.</strong> API y capacidades sujetas a cambio. Requiere bibliotecas compatibles y comprensión del contrato ABI/memoria.</p></div>
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Implementado (subconjunto ABI C).</strong> Soportado en Tree-Walk y VM con paridad verificada. Backend nativo/WASM: rechazo explícito <code>BAS-7124</code>. Plataforma verificada: Linux x86_64.</p></div>
 
   <h2>Funciones disponibles</h2>
   <ul>
-    <li><code>cargar_ffi(ruta)</code> — carga una biblioteca compartida.</li>
+    <li><code>cargar_ffi(ruta)</code> — carga una biblioteca compartida y devuelve un id.</li>
     <li><code>llamar_ffi(lib, "simbolo", [args], "tipo_retorno")</code> — invoca una función C.</li>
     <li><code>descargar_ffi(lib)</code> — libera la biblioteca cargada.</li>
   </ul>
+
+  <h2>Tipos y conversiones</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Argumentos</h3><p><code>entero</code>→int64, <code>real</code>/<code>decimal</code>→double, <code>texto</code>→const char* (UTF-8).</p></div>
+    <div class="panel"><h3>Retornos</h3><p><code>entero</code>, <code>logico</code>, <code>real</code>, <code>decimal</code>, <code>texto</code>, <code>nulo</code>/vacío.</p></div>
+  </div>
 
   <h2>Ejemplo ilustrativo</h2>
   <Codigo codigo={`sea lib = cargar_ffi("./libejemplo.so")
@@ -27,5 +33,5 @@ descargar_ffi(lib)`} titulo="ffi" />
     <li>Tipos y propiedad de memoria deben respetar el contrato esperado por la función C.</li>
     <li>Disponibilidad y comportamiento dependen de la plataforma/biblioteca utilizada.</li>
   </ul>
-  <p><span class="tag exp">Prototipal</span></p>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Solo Linux x86_64 verificado</span></p>
 </DocsShell>

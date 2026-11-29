@@ -1,0 +1,46 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Codigo from '../../components/docs/../../components/Codigo.astro';
+---
+<DocsShell titulo="Tipos avanzados y genéricos" descripcion="Funciones genéricas, parámetros de tipo, inferencia y monomorfización en BASILISCO." seccion="Lenguaje" actual="/docs/tipos-avanzados">
+  <p slot="lead">BASILISCO 0.7.0 incorpora funciones genéricas con parámetros de tipo, inferencia en el punto de llamada y monomorfización por motor (Tree-Walk y VM).</p>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> genéricos y monomorfización implementados y verificados (Fases 06–07, cerradas). Paridad Tree-Walk↔VM verificada en el subconjunto soportado.</p></div>
+
+  <h2>Funciones genéricas</h2>
+  <p>Los parámetros de tipo se declaran entre <code>&lt; &gt;</code> tras el nombre de la función. El tipo <code>T</code> se comporta como un tipo opaco resuelto por instanciación.</p>
+  <Codigo codigo={`funcion id<T>(x: T) -> T {
+  retornar x
+}
+
+funcion primero<T>(xs: lista<T>) -> T {
+  retornar xs[0]
+}`} titulo="genericas" />
+
+  <h2>Instanciación explícita e inferencia</h2>
+  <p>Puedes fijar los tipos con la sintaxis <code>función::&lt;tipo&gt;(...)</code> o dejar que el compilador los infiera a partir de los argumentos.</p>
+  <Codigo codigo={`funcion par<A, B>(a: A, b: B) -> A {
+  retornar a
+}
+
+funcion main() -> entero {
+  var a: entero = par::<entero, texto>(10, "x")  # explícita
+  var b: entero = id(7)                           # inferida
+  retornar a + b
+}`} titulo="instanciacion" />
+
+  <h2>Monomorfización</h2>
+  <p>Cada combinación de tipos de una función genérica se especializa en una copia concreta durante la compilación. No hay sobrecarga en tiempo de ejecución: el coste se paga al compilar.</p>
+  <div class="grid-2">
+    <div class="panel"><h3>Tipos soportados como argumento</h3><p>Primitivos, <code>lista&lt;T&gt;</code>, <code>arreglo&lt;T, N&gt;</code> y tipos nominales concretos (structs/enums) donde la instanciación los concreta.</p></div>
+    <div class="panel"><h3>Restricciones</h3><p>Tipos nominales genéricos (<code>Caja&lt;T&gt;</code>) y <em>bounds</em>/traits sobre parámetros de tipo están fuera del alcance v1 (diagnóstico <code>BAS-7125</code>).</p></div>
+  </div>
+
+  <h2>Diagnósticos frecuentes</h2>
+  <ul>
+    <li><code>E1048</code> — operación no válida sobre un parámetro de tipo opaco (p. ej. sumar dos <code>T</code> sin restricción).</li>
+    <li><code>BAS-7011</code> / <code>BAS-7012</code> — inferencia ambigua o en conflicto.</li>
+    <li><code>BAS-7018</code> — recursión polimórfica creciente detectada durante la monomorfización.</li>
+  </ul>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
+</DocsShell>

@@ -1,0 +1,69 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Codigo from '../../components/docs/../../components/Codigo.astro';
+---
+<DocsShell titulo="Structs, enums y traits" descripcion="Tipos nominales (estructura, enumeracion), coincidencia de patrones (coincidir), rasgos y métodos en BASILISCO." seccion="Lenguaje" actual="/docs/structs-enums-traits">
+  <p slot="lead">BASILISCO 0.7.0 soporta tipos nominales con identidad estricta: structs, enums/ADTs, coincidencia de patrones y rasgos estáticos con resolución estática.</p>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> structs, enums, pattern matching y traits implementados y verificados (Fase 08, cerrada). Paridad Tree-Walk↔VM verificada; backends nativo/WASM con soporte limitado o rechazo explícito (<code>BAS-7124</code>).</p></div>
+
+  <h2>Structs <code>estructura</code></h2>
+  <p>Los campos son privados por defecto; usa <code>publico</code> para exponerlos. La construcción requiere todos los campos.</p>
+  <Codigo codigo={`estructura Punto {
+    publico x: entero
+    publico y: entero
+}
+
+funcion origen() -> Punto {
+    retornar Punto { x: 0, y: 0 }
+}
+
+funcion mover(p: Punto, dx: entero) -> Punto {
+    var q: Punto = p
+    q.x = q.x + dx
+    retornar q
+}`} titulo="structs" />
+
+  <h2>Enums y ADTs <code>enumeracion</code></h2>
+  <p>Las variantes pueden ser unitarias o llevar carga posicional. Se construyen como <code>Tipo.Variante</code> o <code>Tipo.Variante(...)</code>.</p>
+  <Codigo codigo={`enumeracion Opcion {
+    Ninguno
+    Alguno(entero)
+}`} titulo="enums" />
+
+  <h2>Coincidencia de patrones <code>coincidir</code></h2>
+  <p><code>coincidir</code> es una expresión: su valor es el del brazo seleccionado. La exhaustividad es obligatoria; un patrón inalcanzable es error (<code>BAS-7114</code>) y una coincidencia incompleta también (<code>BAS-7113</code>).</p>
+  <Codigo codigo={`funcion describir(o: Opcion) -> texto {
+    retornar coincidir o {
+        Opcion.Ninguno => "nada"
+        Opcion.Alguno(v) => "valor: " + texto(v)
+    }
+}`} titulo="coincidir" />
+
+  <h2>Rasgos y métodos <code>rasgo</code> / <code>implementar</code></h2>
+  <p>Los rasgos declaran firmas de métodos; <code>implementar</code> los provee para un tipo. La resolución es estática sobre el tipo concreto (sin <em>trait objects</em> ni dispatch dinámico).</p>
+  <Codigo codigo={`rasgo Mostrable {
+    funcion mostrar_texto(yo) -> texto
+}
+
+implementar Punto {
+    publico funcion suma(yo) -> entero {
+        retornar yo.x + yo.y
+    }
+}
+
+implementar Mostrable para Punto {
+    funcion mostrar_texto(yo) -> texto {
+        retornar "Punto(" + texto(yo.x) + ", " + texto(yo.y) + ")"
+    }
+}`} titulo="traits" />
+
+  <h2>Reglas clave</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Identidad nominal</h3><p>Dos tipos son compatibles solo si son el mismo tipo nominal. No hay compatibilidad estructural.</p></div>
+    <div class="panel"><h3>Valores y copia</h3><p>Structs y enums son valores: se copian al asignar, pasar o retornar. <code>yo var</code> muta una copia local.</p></div>
+    <div class="panel"><h3>Igualdad</h3><p><code>==</code>/<code>!=</code> sobre nominales no está soportado en v1 (<code>BAS-7126</code>).</p></div>
+    <div class="panel"><h3>Recursividad</h3><p>Prohibida por valor directo; permitida indirecta a través de <code>lista&lt;T&gt;</code> o <code>arreglo&lt;T, N&gt;</code> (<code>BAS-7130</code>).</p></div>
+  </div>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM limitado</span></p>
+</DocsShell>

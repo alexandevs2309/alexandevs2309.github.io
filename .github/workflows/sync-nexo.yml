@@ -1,0 +1,44 @@
+name: Sync nexo + build
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sitio
+        uses: actions/checkout@v4
+
+      - name: Checkout nexo (fuente de verdad)
+        uses: actions/checkout@v4
+        with:
+          repository: alexandevs2309/nexo
+          path: nexo
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Generar datos desde nexo
+        run: node scripts/sync-nexo.mjs
+        env:
+          NEXO_PATH: nexo
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Resumen
+        run: |
+          echo "nexo.json:"; cat src/data/nexo.json
+          echo "Páginas generadas:"; find dist -name '*.html' | wc -l

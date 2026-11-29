@@ -1,23 +1,32 @@
 ---
 import DocsShell from '../../components/docs/DocsShell.astro';
 ---
-<DocsShell titulo="Ejecución y motores" descripcion="Modelo de ejecución conocido de BASILISCO y estado de evidencia sobre motores/backends." seccion="Arquitectura" actual="/docs/ejecucion-y-motores">
-  <p slot="lead">Cómo se ejecuta BASILISCO según la información pública disponible, y qué partes de la arquitectura interna no están confirmadas.</p>
+<DocsShell titulo="Ejecución y motores" descripcion="Arquitectura de ejecución de BASILISCO: pipeline, HIR/MIR, motores Tree-Walk y VM, y backends nativo/WASM." seccion="Arquitectura" actual="/docs/ejecucion-y-motores">
+  <p slot="lead">Cómo se ejecuta BASILISCO 0.7.0: pipeline de compilación verificado, dos motores con paridad y backends experimentales.</p>
 
-  <h2>Ejecución documentada</h2>
-  <p>Los programas <code>.bsk</code> se ejecutan mediante la CLI del intérprete (<code>basilisco run</code>), produciendo salida o diagnósticos con ubicación. El comportamiento incluye reglas de tipos, errores en tiempo de ejecución y límites propios del prototipo.</p>
-  <p><span class="tag ok">Runtime/CLI documentado</span></p>
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> arquitectura implementada y verificada (Fases 00–13 cerradas). Ejecución por defecto en VM (MIR) y Tree-Walk, con paridad observable verificada en el subconjunto soportado.</p></div>
 
-  <h2>Pipeline interno</h2>
+  <h2>Pipeline de compilación</h2>
+  <p>El código <code>.bsk</code> atraviesa lexer → parser → AST → análisis semántico → HIR → MIR, con verificadores en HIR y MIR que actúan como <em>gate</em> antes de ejecutar o compilar. Los errores de verificación son terminales y no caen a Tree-Walk.</p>
   <div class="grid-2">
-    <div class="panel"><h3>Documentado / parcial</h3><p>Sistema de tipos y validaciones del lenguaje; análisis semántico mencionado con cobertura parcial en áreas avanzadas.</p></div>
-    <div class="panel"><h3>No confirmado públicamente</h3><p>Detalles específicos de lexer, parser, AST, HIR/MIR/IR y estrategia interna (tree-walk/VM) no descritos en este sitio.</p></div>
+    <div class="panel"><h3>Verificación HIR/MIR</h3><p>Comprobaciones de tipos, retornos, CFG/alcanzabilidad y well-formedness. Diagnósticos con códigos <code>HIR0xx</code>/<code>MIR0xx</code>.</p></div>
+    <div class="panel"><h3>Sin fallback de verificación</h3><p>Un fallo de verificación no se degrada a otro motor: se propaga como error con ubicación.</p></div>
   </div>
 
-  <h2>Backends</h2>
+  <h2>Motores</h2>
   <ul>
-    <li><strong>Nativo / WebAssembly:</strong> no confirmados como disponibles en esta web; considerados fuera de alcance actual cuando no hay evidencia.</li>
-    <li><strong>Paridad entre motores:</strong> no se afirma sin fuente verificable.</li>
+    <li><strong>Tree-Walk:</strong> intérprete de referencia sobre el AST.</li>
+    <li><strong>VM (MIR):</strong> máquina virtual por bytecode; motor por defecto para ejecución de programa completo.</li>
+    <li><strong>Paridad TW↔VM:</strong> contrato diferencial verificado en el subconjunto soportado (mismos resultados o mismos diagnósticos normalizados).</li>
   </ul>
-  <div class="callout"><span class="callout-icon">🔎</span><p>Para una descripción interna precisa se requiere documentación técnica oficial del core o código fuente público verificable.</p></div>
+
+  <h2>Backends</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Nativo <span class="tag exp">Prototipo 0.7.0</span></h3><p>Backend nativo con funciones de primera clase y clausuras en subconjunto; paridad nativa↔VM parcial. Capacidades nominales/FFI pueden rechazarse con <code>BAS-7124</code>.</p></div>
+    <div class="panel"><h3>WebAssembly <span class="tag exp">Prototipo 0.7.0</span></h3><p>Backend WASM experimental con soporte por capacidad. Nominales y concurrencia no soportados se rechazan explícitamente (<code>BAS-7124</code>).</p></div>
+  </div>
+
+  <h2>Capas de capacidad</h2>
+  <p>Cada capacidad se clasifica por capa: semántica/tipos, HIR/MIR, codegen y ejecución. Una capacidad puede ser semánticamente válida y aun así no estar soportada en un backend, en cuyo caso se rechaza limpiamente.</p>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
 </DocsShell>

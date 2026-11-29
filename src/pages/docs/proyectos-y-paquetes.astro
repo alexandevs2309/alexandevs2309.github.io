@@ -3,17 +3,17 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
 ---
 <DocsShell titulo="Proyectos y paquetes" descripcion="Estructura de proyectos, manifiesto, módulos y gestión local de paquetes en BASILISCO." seccion="Herramientas y ecosistema" actual="/docs/proyectos-y-paquetes">
-  <p slot="lead">Organización de código en múltiples archivos y resolución local de dependencias, con estado experimental en evolución.</p>
+  <p slot="lead">Organización de código en múltiples archivos, manifiesto de proyecto y resolución local de dependencias con lock reproducible.</p>
 
-  <div class="callout"><span class="callout-icon">🧪</span><p><strong>Estado:</strong> módulos, manifiesto y gestor de paquetes locales son capacidades del prototipo en evolución, fuera de las garantías completas del perfil v0.4.</p></div>
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> módulos, manifiesto y gestor de paquetes locales implementados y verificados (Fase 12, cerrada). La distribución remota y el formato <code>.bpk</code> se tratan en <a href="/docs/registro-remoto">Registro remoto y BPK</a>.</p></div>
 
   <h2>Proyectos y manifiesto</h2>
-  <p>Los proyectos pueden crearse con la CLI y usar un manifiesto <code>basilisco.toml</code> con campos básicos como <code>nombre</code>, <code>version</code> y <code>entrada</code>. La ejecución sin archivo puede usar la entrada del proyecto.</p>
+  <p>Los proyectos se crean con la CLI y usan un manifiesto <code>basilisco.toml</code> con campos como <code>nombre</code>, <code>version</code> y <code>entrada</code>. La ejecución sin archivo puede usar la entrada del proyecto.</p>
   <Codigo codigo={`basilisco nuevo proyecto mi_app
 basilisco run`} titulo="proyecto" />
 
   <h2>Módulos</h2>
-  <p>El código puede dividirse en archivos e importarse con <code>usar</code>. Los símbolos exportados se marcan con <code>publico</code>.</p>
+  <p>El código se divide en archivos e importa con <code>usar</code>. Los símbolos exportados se marcan con <code>publico</code>.</p>
   <Codigo codigo={`# lib.bsk
 publico funcion doble(n) { retornar n * 2 }
 
@@ -24,11 +24,15 @@ mostrar lib.doble(5)`} titulo="modulos" />
   <h2>Paquetes locales</h2>
   <ul>
     <li>Resolución desde rutas configuradas y carpetas locales como <code>paquetes/</code> o <code>vendor/</code>.</li>
-    <li>Generación de <code>basilisco.lock</code> para dependencias locales.</li>
-    <li>Comandos relacionados: <code>basilisco instalar</code>, <code>basilisco paquetes</code>.</li>
+    <li>Generación de <code>basilisco.lock</code> para dependencias locales y remotas, con checksum SHA-256 y estado de verificación.</li>
+    <li>Comandos: <code>basilisco add</code>, <code>basilisco update</code>, <code>basilisco instalar</code>, <code>basilisco paquetes</code>.</li>
   </ul>
 
+  <h2>Registro remoto (superficie real)</h2>
+  <p>La CLI expone comandos de registro y publicación: <code>publish</code>, <code>registry</code>, <code>login</code>, <code>logout</code>, <code>whoami</code>, <code>search</code>, <code>info</code>, <code>instalar-remoto</code>.</p>
+  <div class="callout"><span class="callout-icon">⚠️</span><p><strong>No productivo por defecto:</strong> el registro remoto se ha verificado en aislamiento (PostgreSQL aislado). No hay un servicio público productivo garantizado. <code>publish</code> genera un BPK local; la publicación por HTTP remoto no está habilitada en el CLI.</p></div>
+
   <h2>Distribución remota</h2>
-  <p>Las capacidades de registro/distribución remota se describen como prototipales. No se anuncia un servicio público de registro en este sitio; no debe asumirse disponibilidad.</p>
-  <p><span class="tag exp">Experimental</span> <span class="tag pl">Distribución pública por confirmar</span></p>
+  <p>La autenticidad remota es <strong>fail-closed</strong> y la instalación es reproducible desde el lock. El formato <code>.bpk</code>, las firmas Ed25519 y el protocolo de registro se documentan en <a href="/docs/registro-remoto">Registro remoto y BPK</a>.</p>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Lock reproducible · <span class="tag pl">Publicación remota por confirmar</span></p>
 </DocsShell>

@@ -1,0 +1,54 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+import Codigo from '../../components/docs/../../components/Codigo.astro';
+---
+<DocsShell titulo="Concurrencia (tareas y canales)" descripcion="Modelo de concurrencia de BASILISCO: tareas, canales FIFO, aislamiento por contexto y paridad entre motores." seccion="Lenguaje" actual="/docs/concurrencia">
+  <p slot="lead">BASILISCO 0.7.0 ofrece concurrencia basada en hilos del sistema operativo con primitivas de tarea y canal, expuestas como funciones integradas y verificadas en Tree-Walk y VM.</p>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> concurrencia robusta implementada y verificada (Fase 10, cerrada). Paridad observable Tree-Walk↔VM verificada; cancelación y timeout quedan fuera del contrato.</p></div>
+
+  <h2>Tareas</h2>
+  <ul>
+    <li><code>iniciar_tarea("nombre") -&gt; entero</code> — inicia la función sin argumentos en un hilo nuevo y devuelve un id.</li>
+    <li><code>esperar_tarea(id) -&gt; valor</code> — espera la finalización y devuelve el valor de retorno.</li>
+  </ul>
+
+  <h2>Canales FIFO</h2>
+  <ul>
+    <li><code>crear_canal() -&gt; entero</code> — crea un canal y devuelve su id.</li>
+    <li><code>enviar(id, valor)</code> — encola un valor.</li>
+    <li><code>recibir(id) -&gt; valor</code> — desencola; bloquea si está vacío y abierto.</li>
+    <li><code>cerrar_canal(id)</code> — cierra el canal (idempotente).</li>
+  </ul>
+
+  <h2>Productor / consumidor</h2>
+  <Codigo codigo={`funcion productor() {
+  enviar(0, 10)
+  enviar(0, 20)
+  enviar(0, 30)
+  retornar 0
+}
+
+sea c = crear_canal()
+sea t = iniciar_tarea("productor")
+
+mostrar "Recibido:"
+mostrar recibir(0)
+mostrar recibir(0)
+mostrar recibir(0)
+
+sea _r = esperar_tarea(t)
+mostrar "Fin"`} titulo="concurrencia" />
+
+  <h2>Semántica y aislamiento</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Contexto por ejecución</h3><p>Los registros de tareas y canales pertenecen a un contexto de ejecución aislado por hilo; las tareas hijas heredan el contexto del padre.</p></div>
+    <div class="panel"><h3>Errores normalizados</h3><p><code>tarea_inexistente</code>, <code>tarea_ya_esperada</code>, <code>canal_cerrado</code>, <code>canal_cerrado_vacio</code>, con paridad TW↔VM.</p></div>
+    <div class="panel"><h3>Orden y capacidad</h3><p>Canales FIFO no acotados (sin bloqueo por capacidad). Recepción con buffer vacío y canal abierto bloquea.</p></div>
+    <div class="panel"><h3>Fin de main</h3><p>No hay join global: las tareas activas pueden sobrevivir al retorno de main. Tareas bloqueadas pueden fugar hilos hasta el fin del proceso.</p></div>
+  </div>
+
+  <h2>Límites</h2>
+  <p>No hay <code>select</code>/multiplexación, <em>broadcast</em>, cancelación cooperativa ni timeout. <code>iniciar_tarea</code> ejecuta funciones por nombre sin argumentos.</p>
+  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Sin cancelación/timeout</span></p>
+</DocsShell>

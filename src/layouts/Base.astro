@@ -12,10 +12,44 @@ const nav = [
   ['/lenguaje', 'Lenguaje'],
   ['/arquitectura', 'Arquitectura'],
   ['/docs', 'Documentación'],
-  ['/ejemplos', 'Ejemplos'],
-  ['/estado', 'Estado'],
-  ['/novedades', 'Novedades'],
 ];
+const navMega = [
+  {
+    titulo: 'Aprender',
+    items: [
+      ['/docs', 'Documentación'],
+      ['/aprender', 'Tutorial guiado'],
+      ['/ejemplos', 'Ejemplos'],
+      ['/playground', 'Playground'],
+      ['/buscar', 'Buscar'],
+    ],
+  },
+  {
+    titulo: 'Referencia',
+    items: [
+      ['/descargar', 'Instalación y descargas'],
+      ['/cli', 'CLI y herramientas'],
+      ['/biblioteca', 'Biblioteca estándar'],
+      ['/ecosistema', 'Ecosistema'],
+      ['/glosario', 'Glosario'],
+    ],
+  },
+  {
+    titulo: 'Proyecto',
+    items: [
+      ['/estado', 'Estado'],
+      ['/roadmap', 'Hoja de ruta'],
+      ['/novedades', 'Novedades'],
+      ['/contribuir', 'Contribuir'],
+      ['/comunidad', 'Comunidad'],
+      ['/nosotros', 'Acerca de'],
+      ['/licencia', 'Licencia'],
+      ['/contacto', 'Contacto'],
+    ],
+  },
+];
+const esSeccionMega = (p: string) =>
+  navMega.some((g) => g.items.some(([h]) => h !== '/' && p.startsWith(h)));
 const full = titulo === 'Basilisco'
   ? 'Basilisco — Lenguaje de programación en español, desarrollado en Rust'
   : `${titulo} · Basilisco`;
@@ -57,7 +91,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
   <a class="skip" href="#c">Saltar al contenido</a>
 
   <div class="aviso" role="status">
-    BASILISCO · Prototipo 0.6.0 · Perfil v0.4 acotado · Arquitectura y estado transparentes
+    BASILISCO · Prototipo 0.7.0 · Código abierto (Apache-2.0) · Arquitectura y estado transparentes
   </div>
 
   <header>
@@ -70,6 +104,19 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
         {nav.map(([href, label]) => (
           <a href={href} aria-current={(p === href || (href !== '/' && p.startsWith(href))) ? 'page' : undefined}>{label}</a>
         ))}
+        <div class="nav-more" id="nav-more">
+          <button class="nav-more-btn" type="button" aria-expanded="false" aria-controls="mega-menu" aria-current={esSeccionMega(p) ? 'page' : undefined}>Recursos <span aria-hidden="true">⌄</span></button>
+          <div class="mega" id="mega-menu">
+            {navMega.map((g) => (
+              <div class="mega-col">
+                <h3>{g.titulo}</h3>
+                {g.items.map(([href, label]) => (
+                  <a href={href} aria-current={(p === href || (href !== '/' && p.startsWith(href))) ? 'page' : undefined}>{label}</a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </nav>
       <div style="display:flex; gap:.4rem; align-items:center;">
         <a class="btn ghost" href="/buscar" style="padding:.45rem .7rem; font-size:.85rem;" aria-label="Buscar">Buscar</a>
@@ -82,6 +129,39 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     </div>
   </header>
 
+  <style>
+    .nav-more { position: relative; }
+    .nav-more-btn { color: var(--muted); background: none; border: 0; font: 500 .9rem 'Inter', sans-serif; padding: .45rem .75rem; border-radius: var(--r-sm); cursor: pointer; display: inline-flex; align-items: center; gap: .25rem; }
+    .nav-more-btn:hover, .nav-more-btn[aria-expanded="true"] { color: var(--text); background: rgba(128,128,128,.14); }
+    .nav-more-btn[aria-current] { color: var(--text); background: rgba(128,128,128,.14); font-weight: 600; }
+    .mega { position: absolute; top: calc(100% + .5rem); right: 0; width: min(92vw, 680px); display: none; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--sh); z-index: 120; }
+    .nav-more:hover .mega, .nav-more:focus-within .mega, .nav-more.open .mega { display: grid; }
+    .mega-col h3 { margin: 0 0 .4rem; font: 600 .72rem 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-2); }
+    .mega-col a { display: block; color: var(--text-2); text-decoration: none; font: 500 .88rem 'Inter', sans-serif; padding: .3rem .4rem; border-radius: var(--r-sm); }
+    .mega-col a:hover { color: var(--text); background: rgba(128,128,128,.12); }
+    .mega-col a[aria-current] { color: var(--text); font-weight: 600; }
+    @media (max-width: 720px) {
+      .nav-more { position: static; width: 100%; }
+      .nav-more-btn { width: 100%; justify-content: space-between; }
+      .mega { position: fixed; left: 1rem; right: 1rem; top: 4.6rem; width: auto; grid-template-columns: 1fr 1fr; max-height: 70vh; overflow-y: auto; }
+    }
+  </style>
+  <script is:inline>
+    (function () {
+      var wrap = document.getElementById('nav-more');
+      if (!wrap) return;
+      var btn = wrap.querySelector('.nav-more-btn');
+      var close = function () { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+
   <main id="c"><slot/></main>
 
   <footer>
@@ -91,7 +171,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
           <img src="/mascota.png" alt="" width="30" height="30">
           <span>Basilisco</span>
         </div>
-        <p>Lenguaje de programación en español, desarrollado en Rust. Prototipo en evolución con arquitectura y estado transparentes.</p>
+        <p>Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.</p>
       </div>
       <div class="footer-col">
         <h3>Explorar</h3>
@@ -126,7 +206,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
       </div>
     </div>
     <div class="footer-bottom">
-      Prototipo 0.6.0 · Perfil v0.4 acotado · Construido con Astro · Contenido técnico basado en evidencia disponible
+      Prototipo 0.7.0 · Código abierto (Apache-2.0) · Construido con Astro · Contenido técnico basado en evidencia verificable
     </div>
   </footer>
 

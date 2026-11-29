@@ -3,6 +3,15 @@
 Fecha: 2026-11-13  
 Entorno: Linux, workspace `/home/auron/Descargas/basilisco-web/web`
 
+> **Actualización de estado (2026-11-29):** este reporte describe el estado histórico
+> posterior a las Fases 1-2 (14 páginas, subdirectorio `web/`, sin `site`). El sitio
+> actual ha evolucionado: proyecto en la **raíz** del repositorio, **44 páginas**
+> estáticas, `site` configurado en `astro.config.mjs`, `sitemap.xml` derivado
+> dinámicamente de las rutas, `robots.txt` con sitemap absoluto e integración de
+> despliegue (`.github/workflows/{ci,deploy}.yml`) alineada. Build de producción
+> verificado el 2026-11-29 (`npm run build`, exit 0, 44 páginas). Las limitaciones de
+> QA visual/Lighthouse/a11y siguen pendientes de ejecución con navegador dedicado.
+
 ## 1. Alcance de QA ejecutado
 
 Validación técnica y estructural realizada tras Fase 1-2 (fundación visual + expansión de IA/páginas principales). No se ejecutaron pruebas E2E automatizadas ni auditorías visuales con navegador headful/capturas en este entorno.

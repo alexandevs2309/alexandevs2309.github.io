@@ -6,14 +6,15 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 
   <h2>Palabras clave (documentadas)</h2>
   <ul class="pill-list">
-    {['sea','var','dato','const','si','sino','mientras','funcion','retornar','mostrar','mostrar_sin_salto','verdadero','falso','nulo','y','o','no','para','cada','en','romper','continuar','intentar','rescatar','usar','publico','como'].map(k => <li><code class="pill">{k}</code></li>)}
+    {['sea','var','dato','const','si','sino','mientras','funcion','retornar','mostrar','mostrar_sin_salto','verdadero','falso','nulo','y','o','no','para','cada','en','romper','continuar','intentar','rescatar','usar','publico','como','estructura','enumeracion','coincidir','rasgo','implementar','yo'].map(k => <li><code class="pill">{k}</code></li>)}
   </ul>
-  <p><span class="tag ok">Perfil/base</span> <span class="tag exp">Algunas extensiones</span> — <code>const</code>, <code>para/cada/en/romper/continuar</code>, <code>intentar/rescatar</code> son extensiones experimentales fuera del perfil v0.4.</p>
+  <p><span class="tag ok">Garantizado</span> · <span class="tag exp">Prototipo 0.7.0</span> — <code>const</code>, <code>para/cada/en/romper/continuar</code>, <code>intentar/rescatar</code> son extensiones experimentales; <code>estructura</code>, <code>enumeracion</code>, <code>coincidir</code>, <code>rasgo</code>, <code>implementar</code> y el receptor <code>yo</code> pertenecen a los tipos nominales del prototipo 0.7.0.</p>
 
   <h2>Tipos</h2>
   <ul class="pill-list">
     {['entero','decimal','real','logico','texto','nulo','arreglo','lista'].map(t => <li><code class="pill">{t}</code></li>)}
   </ul>
+  <p>Tipos nominales definidos por el usuario: <code>estructura</code> (structs) y <code>enumeracion</code> (enums/ADTs), con identidad nominal estricta.</p>
 
   <h2>Operadores</h2>
   <div class="grid-3">

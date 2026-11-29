@@ -26,7 +26,7 @@ para cada v en valores {
 
   <div class="callout">
     <span class="callout-icon" aria-hidden="true">◆</span>
-    <p><strong>Estado:</strong> Prototipo 0.6.0 con perfil de conformidad v0.4 aprobado y acotado. Las capacidades fuera del perfil se presentan como experimentales o en evolución.</p>
+    <p><strong>Estado:</strong> Prototipo 0.7.0 de código abierto (Apache-2.0). El perfil de conformidad v0.4 sigue siendo un subconjunto acotado de referencia, pero el lenguaje implementado va mucho más allá (tipos avanzados, genéricos, ADTs/traits, concurrencia, FFI y tooling).</p>
   </div>
 
   <section class="section-head">
@@ -42,7 +42,7 @@ para cada v en valores {
   <section class="split" style="margin-top:2rem;">
     <div>
       <h2>Ejemplo representativo</h2>
-      <p style="color:var(--muted); margin-bottom:1rem;">Incluye <code>para cada</code> sobre colección, una extensión experimental fuera del perfil v0.4.</p>
+      <p style="color:var(--muted); margin-bottom:1rem;">Incluye <code>para cada</code> sobre una colección.</p>
       <Codigo codigo={snippet} titulo="clasificar" />
     </div>
     <div class="panel">
@@ -61,20 +61,20 @@ para cada v en valores {
     <p>Cobertura funcional conocida y su estado.</p>
   </section>
   <div class="grid-2">
-    <div class="panel"><h3>Variables y tipos <span class="tag ok">Base</span></h3><p><code>sea</code> (inferencia, mutable), <code>var</code> (tipada mutable), <code>dato</code> (inmutable tipada), <code>const</code> (extensión). Tipos: <code>entero</code>, <code>decimal</code>, <code>real</code>, <code>logico</code>, <code>texto</code>, <code>nulo</code>, <code>arreglo</code>, <code>lista</code>.</p></div>
-    <div class="panel"><h3>Funciones <span class="tag exp">Mixto</span></h3><p>Declaración, parámetros, retorno, recursión y firmas tipadas/opcionales según reglas. Funciones como valores, cierres y lambdas: experimentales.</p></div>
-    <div class="panel"><h3>Control de flujo <span class="tag exp">Mixto</span></h3><p><code>si/sino</code> y <code>mientras</code> en perfil garantizado. <code>para cada</code>, rangos, <code>romper</code>/<code>continuar</code> como extensiones experimentales.</p></div>
-    <div class="panel"><h3>Errores y robustez <span class="tag exp">Mixto</span></h3><p>Diagnósticos con archivo/línea/columna y causa. Captura con <code>intentar/rescatar</code> experimental fuera de v0.4.</p></div>
-    <div class="panel"><h3>Biblioteca estándar <span class="tag exp">Experimental</span></h3><p>Salida garantizada en v0.4; extensiones para texto, conversiones, colecciones, archivos, E/S, matemática, fecha/hora, entorno y orden superior.</p></div>
-    <div class="panel"><h3>Módulos y ecosistema <span class="tag exp">Experimental</span></h3><p><code>usar</code>, <code>publico</code>, manifiesto <code>basilisco.toml</code>, paquetes locales en evolución; FFI y distribución remota prototipales.</p></div>
+    <div class="panel"><h3>Variables y tipos <span class="tag ok">Implementado</span></h3><p><code>sea</code> (inferencia, mutable), <code>var</code> (tipada mutable), <code>dato</code> (inmutable tipada), <code>const</code>. Tipos: <code>entero</code>, <code>decimal</code>, <code>real</code>, <code>logico</code>, <code>texto</code>, <code>nulo</code>, <code>arreglo</code>, <code>lista</code>, más structs/enums.</p></div>
+    <div class="panel"><h3>Funciones <span class="tag ok">Implementado</span></h3><p>Declaración, parámetros, retorno, recursión y firmas tipadas/opcionales. Funciones de primera clase, cierres y lambdas.</p></div>
+    <div class="panel"><h3>Control de flujo <span class="tag ok">Implementado</span></h3><p><code>si/sino</code>, <code>mientras</code>, <code>para cada</code>, rangos, <code>romper</code>/<code>continuar</code>.</p></div>
+    <div class="panel"><h3>Errores y robustez <span class="tag ok">Implementado</span></h3><p>Diagnósticos con archivo/línea/columna y causa. Captura con <code>intentar/rescatar</code> y errores tipados.</p></div>
+    <div class="panel"><h3>Biblioteca estándar <span class="tag ok">Implementado</span></h3><p>Texto, conversiones, colecciones, archivos, E/S, matemática, fecha/hora, entorno y orden superior, con matriz de paridad.</p></div>
+    <div class="panel"><h3>Módulos y ecosistema <span class="tag ok">Implementado</span></h3><p><code>usar</code>, <code>publico</code>, manifiesto <code>basilisco.toml</code>, paquetes BPK firmados y registro remoto; FFI/ABI C.</p></div>
   </div>
 
   <section class="section-head">
     <h2>Matriz de estado</h2>
   </section>
-  <div class="fila"><h3>Garantizado en v0.4 <span class="tag ok">Perfil aprobado</span></h3><p>Expresiones, variables y ámbitos, funciones declaradas con tipos opcionales, <code>si</code>/<code>mientras</code>, texto, <code>nulo</code>, arreglos y listas básicas, errores con ubicación y CLI.</p></div>
-  <div class="fila"><h3>Extensiones del prototipo <span class="tag exp">Fuera del perfil</span></h3><p><code>para cada</code>, rangos, <code>romper</code>/<code>continuar</code>, <code>intentar</code>/<code>rescatar</code>, <code>const</code>, funciones como valores/cierres/lambdas, biblioteca extendida, concurrencia básica, módulos/paquetes en evolución, FFI C.</p></div>
-  <div class="fila"><h3>Fuera de alcance actual <span class="tag pl">No declarado</span></h3><p>Biblioteca estándar extensa completa, IDE/depurador integrado, canales de concurrencia, callbacks/structs/varargs FFI y backends nativo/WASM confirmados en esta web.</p></div>
+  <div class="fila"><h3>Implementado y verificado <span class="tag ok">Núcleo</span></h3><p>Expresiones, variables y ámbitos, funciones (incl. primera clase/cierres/lambdas), <code>si</code>/<code>mientras</code>/<code>para cada</code>, rangos, <code>intentar/rescatar</code>, texto, <code>nulo</code>, arreglos y listas, genéricos + monomorfización, structs, enums/ADTs, traits y <code>coincidir</code>.</p></div>
+  <div class="fila"><h3>Plataforma <span class="tag ok">Verificado</span></h3><p>VM (MIR) por defecto y Tree-Walk de respaldo; stdlib con matriz de paridad; concurrencia (tareas y canales FIFO); FFI/ABI C (subconjunto); paquetes BPK firmados y registro remoto.</p></div>
+  <div class="fila"><h3>Experimental / limitado <span class="tag exp">Con límites</span></h3><p>Backends nativo/WASM (subconjunto, rechazos BAS-7124); FFI sin callbacks/structs C/varargs ni sandbox; concurrencia sin cancelación/timeout; <code>bsk publish</code> local (sin HTTP remoto).</p></div>
 
   <div class="cta-band">
     <h2>Sigue con la referencia técnica</h2>

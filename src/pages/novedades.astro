@@ -1,7 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-const novedades = (await getCollection('novedades')).sort((a,b) => (b.data.version || '').localeCompare(a.data.version || ''));
+
+// Ordena por versión numérica descendente (0.7.0 > 0.6.0 > v0.4), de forma
+// que la versión más reciente quede primero sin que "v0.4" se desplace arriba.
+const claveVersion = (v?: string): number[] =>
+  (v || '').replace(/[^0-9.]/g, '').split('.').filter(Boolean).map((n) => Number(n) || 0);
+const compararVersion = (a?: string, b?: string): number => {
+  const ka = claveVersion(a);
+  const kb = claveVersion(b);
+  const len = Math.max(ka.length, kb.length);
+  for (let i = 0; i < len; i++) {
+    const d = (ka[i] || 0) - (kb[i] || 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+};
+
+// El changelog lista únicamente releases del prototipo; el perfil de
+// conformidad v0.4 no es un release y se muestra en Versiones/Estado.
+const novedades = (await getCollection('novedades', (item) => item.data.tipo !== 'perfil')).sort(
+  (a, b) => compararVersion(b.data.version, a.data.version),
+);
 const rendered = await Promise.all(novedades.map(async (item) => ({ item, ...(await render(item)) })));
 ---
 <Base titulo="Novedades" descripcion="Blog y changelog de BASILISCO: versiones, mejoras y anuncios del proyecto.">
@@ -20,7 +40,7 @@ const rendered = await Promise.all(novedades.map(async (item) => ({ item, ...(aw
       <article class="panel">
         <div style="display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap;">
           <div class="mono-label">{item.data.tipo}</div>
-          {item.data.version && <span class={`tag ${item.data.tipo === 'perfil' ? 'ok' : 'exp'}`}>{item.data.version}</span>}
+          {item.data.version && <span class={`tag ${(item.data.tipo === 'perfil' || item.data.tipo === 'release') ? 'ok' : 'exp'}`}>{item.data.version}</span>}
         </div>
         <h2 style="margin-top:.4rem;">{item.data.titulo}</h2>
         <p style="color:var(--muted);">{item.data.resumen}</p>
@@ -29,10 +49,10 @@ const rendered = await Promise.all(novedades.map(async (item) => ({ item, ...(aw
     ))}
   </div>
 
-  <section class="section-head"><h2>Próximas publicaciones</h2></section>
+  <section class="section-head"><h2>Estado del historial</h2></section>
   <div class="grid-3">
-    <div class="panel"><h3>Notas de versión</h3><p>Changelog detallado por release con cambios, correcciones y migraciones.</p><p><span class="tag pl">En preparación</span></p></div>
-    <div class="panel"><h3>Anuncios técnicos</h3><p>Publicaciones sobre lenguaje, runtime, herramientas y documentación.</p><p><span class="tag pl">En preparación</span></p></div>
-    <div class="panel"><h3>Hitos del roadmap</h3><p>Actualizaciones vinculadas a objetivos verificados del proyecto.</p><p><span class="tag pl">En preparación</span></p></div>
+    <div class="panel"><h3>Notas de versión</h3><p>Publicadas para el prototipo 0.7.0; la 0.6.0 se conserva como hito histórico. La línea 0.8.0 está en preparación y no publicada.</p><p><span class="tag ok">Publicado</span> <span class="tag pl">0.8.0 en preparación</span></p></div>
+    <div class="panel"><h3>Anuncios técnicos</h3><p>Perfil de conformidad v0.4 y evolución del lenguaje documentados.</p><p><span class="tag ok">Publicado</span></p></div>
+    <div class="panel"><h3>Hitos del roadmap</h3><p>Fases 00–13 cerradas y Fase 14 (auditoría integral) realizada; detalle en <a href="/roadmap">Roadmap</a>.</p><p><span class="tag ok">Verificado</span></p></div>
   </div>
 </Base>
