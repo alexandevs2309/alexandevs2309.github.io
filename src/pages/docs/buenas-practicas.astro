@@ -1,0 +1,28 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+---
+<DocsShell titulo="Buenas prácticas" descripcion="Recomendaciones para escribir programas BASILISCO claros y mantenibles." seccion="Referencia" actual="/docs/buenas-practicas">
+  <p slot="lead">Guía breve para aprovechar el perfil garantizado del lenguaje y mantener el código legible, predecible y fácil de evolucionar.</p>
+
+  <h2>Usa el perfil garantizado</h2>
+  <p>Para código de producción, quédate en las capacidades del perfil v0.4 (garantizado). Reserva las extensiones experimentales (nativo/WASM, registro remoto) para contextos donde el riesgo sea asumible.</p>
+
+  <h2>Tipos y funciones pequeñas</h2>
+  <p>Prefiere funciones cortas con un único propósito y deja que la inferencia de tipos trabaje. Añade anotaciones cuando la intención no sea evidente.</p>
+
+  <h2>Maneja los errores cerca del origen</h2>
+  <p>Usa el manejo de errores del lenguaje y conserva la ubicación y la causa. Los mensajes del compilador incluyen contexto; úsalo para localizar el problema antes de propagar.</p>
+
+  <h2>Formato y revisión</h2>
+  <p>Aplica el formateador antes de confirmar cambios y mantén los ejemplos anotados como referencia de comportamiento esperado.</p>
+
+  <h2>Prueba con ejemplos</h2>
+  <p>Ejecuta los ejemplos de la documentación y verifica el resultado esperado. Para depurar, usa DAP o el REPL en lugar de imprimir valores sueltos.</p>
+
+  <p class="docs-foot"><strong>Relacionado:</strong> <a href="/docs/depuracion">Depuración</a> · <a href="/docs/manejo-de-errores">Manejo de errores</a> · <a href="/estado">Estado</a></p>
+</DocsShell>
+
+<style>
+  .docs-foot { margin-top: 1.4rem; font-size: .92rem; }
+  .docs-foot a { text-decoration: underline; }
+</style>

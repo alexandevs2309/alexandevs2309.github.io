@@ -1,0 +1,33 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+---
+<DocsShell titulo="Referencia de API" descripcion="Referencia de la biblioteca estándar y de los comandos de la CLI de BASILISCO." seccion="Referencia" actual="/docs/api">
+  <p slot="lead">Resumen de la superficie pública: biblioteca estándar y comandos de la CLI. Para el detalle completo, consulta las páginas dedicadas.</p>
+
+  <h2>Biblioteca estándar</h2>
+  <p>La biblioteca estándar cubre colecciones, módulos, utilidades y operaciones de entrada/salida, con una matriz de paridad entre motores. La referencia detallada está en la página dedicada.</p>
+  <p><a class="text-link" href="/docs/biblioteca-estandar">Ver biblioteca estándar →</a></p>
+
+  <h2>Comandos de la CLI</h2>
+  <p>La CLI agrupa los comandos por función. Los grupos principales son:</p>
+  <ul class="list-clean">
+    <li><strong>Ejecución:</strong> ejecutar y evaluar programas.</li>
+    <li><strong>Análisis:</strong> analizar y comprobar tipos.</li>
+    <li><strong>Formato:</strong> formatear código fuente.</li>
+    <li><strong>Depuración:</strong> depurar (DAP) y REPL.</li>
+    <li><strong>Proyectos:</strong> crear, construir y ejecutar proyectos.</li>
+    <li><strong>Paquetes:</strong> publicar, instalar y gestionar el registro remoto.</li>
+  </ul>
+  <p><a class="text-link" href="/docs/cli-y-herramientas">Ver CLI y herramientas →</a></p>
+
+  <h2>Referencia del lenguaje</h2>
+  <p>La referencia del lenguaje describe la sintaxis, los tipos y las construcciones disponibles, con el estado de cada característica.</p>
+  <p><a class="text-link" href="/docs/referencia-lenguaje">Abrir referencia del lenguaje →</a></p>
+
+  <p class="docs-foot"><strong>Relacionado:</strong> <a href="/docs/palabras-clave">Palabras clave</a> · <a href="/docs/proyectos-y-paquetes">Proyectos y paquetes</a> · <a href="/docs/registro-remoto">Registro remoto</a></p>
+</DocsShell>
+
+<style>
+  .docs-foot { margin-top: 1.4rem; font-size: .92rem; }
+  .docs-foot a { text-decoration: underline; }
+</style>

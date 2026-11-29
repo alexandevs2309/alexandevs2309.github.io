@@ -1,0 +1,28 @@
+---
+import DocsShell from '../../components/docs/DocsShell.astro';
+---
+<DocsShell titulo="Depuración" descripcion="Depuración de programas BASILISCO con DAP, REPL y formateador." seccion="Herramientas" actual="/docs/depuracion">
+  <p slot="lead">Herramientas para localizar y corregir errores: depurador con protocolo DAP, REPL para probar expresiones y formateador de código.</p>
+
+  <h2>Depurador (DAP)</h2>
+  <p>El depurador implementa el protocolo <code>DAP</code> (Debug Adapter Protocol), por lo que se integra con la extensión de VS Code y otros editores compatibles. Permite recorrer la ejecución, inspeccionar variables y comprobar el estado en puntos de parada.</p>
+  <pre class="plain small"><code>basilisco depurar programa.bsk</code></pre>
+
+  <h2>REPL</h2>
+  <p>El REPL ejecuta expresiones y sentencias de forma interactiva, útil para probar funciones y tipos sin crear un archivo.</p>
+  <pre class="plain small"><code>basilisco repl</code></pre>
+
+  <h2>Formateador</h2>
+  <p>El formateador aplica un estilo consistente al código fuente, lo que facilita la lectura y las revisiones.</p>
+  <pre class="plain small"><code>basilisco formatear programa.bsk</code></pre>
+
+  <h2>LSP</h2>
+  <p>El servidor de lenguaje (<code>LSP</code>) aporta autocompletado, navegación y diagnósticos en el editor. La extensión oficial de VS Code lo usa para integrar BASILISCO en el entorno de desarrollo.</p>
+
+  <p class="docs-foot"><strong>Relacionado:</strong> <a href="/docs/cli-y-herramientas">CLI y herramientas</a> · <a href="/ecosistema">Ecosistema</a></p>
+</DocsShell>
+
+<style>
+  .docs-foot { margin-top: 1.4rem; font-size: .92rem; }
+  .docs-foot a { text-decoration: underline; }
+</style>
