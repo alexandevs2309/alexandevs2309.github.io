@@ -94,6 +94,7 @@ const ecosistema = [
       </p>
     </div>
     <div class="hero-panel">
+      <img class="hero-mascot" src="/mascota-hero.jpg" alt="" aria-hidden="true" />
       <div class="mono-label" style="margin:0 0 .6rem .2rem;">Código de ejemplo (.bsk)</div>
       <Anotado lineas={ejemplo} titulo="promedio" />
     </div>
@@ -101,10 +102,11 @@ const ecosistema = [
 
   <section class="kpi-row" aria-label="Resumen del proyecto">
     <div class="kpi"><strong>0.7.0</strong><span>Versión del prototipo (Cargo.toml)</span></div>
-    <div class="kpi"><strong>Rust</strong><span>Implementación de código abierto</span></div>
+    <div class="kpi"><strong>42</strong><span>Descargas en crates.io (datos reales)</span></div>
     <div class="kpi"><strong>VM + TW</strong><span>Motor por defecto (MIR) y Tree-Walk</span></div>
     <div class="kpi"><strong>Apache-2.0</strong><span>Licencia del código</span></div>
   </section>
+  <p class="built-with"><span class="mono-label">Construido con</span> <strong>Rust</strong> · <strong>Astro</strong> · <span class="muted-note">Datos a 2026-11-29</span></p>
 
   <section>
     <div class="section-head">
@@ -185,6 +187,12 @@ const ecosistema = [
 </Base>
 
 <style>
+  .hero-panel { position: relative; }
+  .hero-mascot { position: absolute; top: -2.2rem; right: -1.4rem; width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--glow), var(--sh-lg); }
+  .built-with { margin: -.4rem 0 1.5rem; color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .built-with strong { color: var(--text-2); font-weight: 600; }
+  .muted-note { color: var(--muted-2); font-size: .82rem; }
+  @media (max-width: 900px) { .hero-mascot { width: 72px; height: 72px; top: -1.4rem; right: -.4rem; } }
   .eco-row { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin-top: 1rem; }
   .eco-logo { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; font: 600 .9rem 'Sora', sans-serif; padding: .35rem .2rem; border-radius: var(--r-sm); transition: color .15s; }
   .eco-logo svg { color: var(--muted-2); flex: 0 0 auto; transition: color .15s; }

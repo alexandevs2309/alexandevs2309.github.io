@@ -33,13 +33,13 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
   <meta property="og:description" content={descripcion}>
   <meta property="og:locale" content="es_ES">
   <meta property="og:type" content="website">
-  <meta property="og:image" content={new URL('/mascota.png', Astro.site).toString()}>
+  <meta property="og:image" content={new URL('/basil.jpeg', Astro.site).toString()}>
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content={full}>
   <meta name="twitter:description" content={descripcion}>
   <meta name="theme-color" content="#080C0B">
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" type="image/png" href="/mascota.png">
+  <link rel="icon" type="image/jpeg" href="/basil.jpeg">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script is:inline>
@@ -63,7 +63,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
   <header>
     <div class="header-inner">
       <a class="logo" href="/" aria-label="Basilisco, inicio">
-        <img src="/mascota.png" alt="" width="34" height="34">
+        <img src="/basil.jpeg" alt="" width="34" height="34">
         <span>Basilisco</span>
       </a>
       <nav aria-label="Principal">
@@ -164,7 +164,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     <div class="footer-inner">
       <div>
         <div class="footer-brand">
-          <img src="/mascota.png" alt="" width="30" height="30">
+          <img src="/basil.jpeg" alt="" width="30" height="30">
           <span>Basilisco</span>
         </div>
         <p>Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.</p>

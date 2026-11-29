@@ -75,7 +75,7 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
     </aside>
 
     <article class="docs-content">
-      <img class="docs-mascot-bg" src="/mascota-espiral.png" alt="" aria-hidden="true" />
+      <img class="docs-mascot-bg" src="/mascota-espiral-sm.jpg" alt="" aria-hidden="true" />
       <slot />
       {(prev || next) && (
         <nav class="docs-pagination" aria-label="Navegación entre capítulos">
@@ -159,6 +159,7 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
     object-fit: cover;
     object-position: center;
     opacity: .07;
+    mix-blend-mode: screen;
     pointer-events: none;
     user-select: none;
     z-index: 0;
