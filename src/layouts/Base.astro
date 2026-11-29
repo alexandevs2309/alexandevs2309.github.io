@@ -21,6 +21,8 @@ const full = titulo === 'Basilisco'
   : `${titulo} · Basilisco`;
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC as string | undefined;
+const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -57,6 +59,7 @@ const jsonld = {
   <meta name="twitter:description" content={descripcion}>
   <meta name="theme-color" content="#080C0B">
   <meta name="color-scheme" content="dark light">
+  {umamiSrc && umamiId && <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
   <link rel="icon" type="image/jpeg" href="/basil.jpeg">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>

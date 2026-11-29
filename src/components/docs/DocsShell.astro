@@ -49,6 +49,9 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
   { href: '/docs', label: 'Docs' },
   { label: currentLabel },
 ];
+const editBase = 'https://github.com/alexandevs2309/alexandevs2309.github.io/edit/main';
+const editPath = actual === '/docs' ? '/src/pages/docs/index.astro' : `/src/pages${actual}.astro`;
+const editUrl = editBase + editPath;
 ---
 <Base titulo={titulo} descripcion={descripcion}>
   <div class="docs-page-head">
@@ -57,6 +60,7 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
     <VersionNotice />
     <h1>{titulo}</h1>
     <p class="docs-lead"><slot name="lead" /></p>
+    <a class="docs-edit-link" href={editUrl} target="_blank" rel="noopener">Editar esta página</a>
   </div>
   <div class="docs-layout docs-layout--with-toc">
     <aside class="docs-sidebar" aria-label="Capítulos de documentación">
@@ -164,6 +168,9 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
   .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .35rem .6rem; font: 500 .85rem 'Inter', sans-serif; }
   .doc-select:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
   .docs-content { position: relative; }
+  .docs-edit-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: .6rem; font-size: .82rem; color: var(--muted); text-decoration: none; }
+  .docs-edit-link:hover { color: var(--accent-light); }
+  .docs-edit-link::before { content: '✎'; color: var(--accent); }
   .docs-content > *:not(.docs-mascot-bg) { position: relative; z-index: 1; }
   .docs-mascot-bg {
     position: absolute;
