@@ -19,7 +19,7 @@ import Base from '../../layouts/Base.astro';
     <div class="feature-card"><h3><code>.bsk</code> files</h3><p>Canonical language extension. <code>.nexo</code> accepted as legacy; <code>.nx</code> unsupported. Migration to <code>.bs</code> approved, not implemented.</p><p><span class="tag ok">Implemented</span></p></div>
     <div class="feature-card"><h3>Projects and modules</h3><p><code>basilisco.toml</code> manifest, modules with <code>usar</code> and <code>publico</code>, local package resolution.</p><p><span class="tag ok">Implemented</span></p></div>
     <div class="feature-card"><h3>Packages and remote registry</h3><p>BPK with Ed25519 signature + SHA-256 + SemVer, reproducible <code>basilisco.lock</code> and <code>instalar-remoto</code> from a remote registry (Axum/SQLx server).</p><p><span class="tag ok">Implemented</span></p></div>
-    <div class="feature-card"><h3>VS Code extension</h3><p><code>.vsix</code> package available for download on this site (highlighting and editing); local version not published to the marketplace.</p><p><span class="tag ok">Available (editor)</span></p></div>
+    <div class="feature-card"><h3>VS Code extension</h3><p><code>.vsix</code> package available for download on this site (highlighting and editing); published on the marketplace (0.3.2).</p><p><span class="tag ok">Available (editor)</span></p></div>
     <div class="feature-card"><h3>FFI / C ABI</h3><p>Interoperability with shared libraries (<code>cargar_ffi</code>, <code>llamar_ffi</code>, <code>descargar_ffi</code>) verified on TW/VM (subset).</p><p><span class="tag ok">Implemented</span></p></div>
     <div class="feature-card"><h3>Interpreter distribution</h3><p>Open source (Apache-2.0) on GitHub. Install with <code>cargo install</code>; no official system installers yet.</p><p><span class="tag ok">Open source</span></p></div>
     <div class="feature-card"><h3>Additional backends</h3><p>Native (Rust) and WASM experimental backends for a subset; the rest is explicitly rejected (BAS-7124).</p><p><span class="tag exp">Experimental</span></p></div>
@@ -30,6 +30,6 @@ import Base from '../../layouts/Base.astro';
     <li><a href="https://github.com/alexandevs2309/nexo" rel="noopener">GitHub repository</a></li>
     <li><a href="/en/docs/cli-y-herramientas">CLI reference</a></li>
     <li><a href="/en/docs/instalacion">Availability and installation</a></li>
-    <li><a href="/basilisco-0.1.1.vsix" download>Download VS Code extension</a></li>
+    <li><a href="https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco" rel="noopener">Open VS Code extension</a></li>
   </ul>
 </Base>
