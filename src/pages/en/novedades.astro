@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+const claveVersion = (v?: string): number[] =>
+  (v || '').replace(/[^0-9.]/g, '').split('.').filter(Boolean).map((n) => Number(n) || 0);
+const compararVersion = (a?: string, b?: string): number => {
+  const ka = claveVersion(a);
+  const kb = claveVersion(b);
+  const len = Math.max(ka.length, kb.length);
+  for (let i = 0; i < len; i++) {
+    const d = (ka[i] || 0) - (kb[i] || 0);
+    if (d !== 0) return d;
+  }
+  return 0;
+};
+
+const novedades = (await getCollection('novedades', (item) => item.data.tipo !== 'perfil')).sort(
+  (a, b) => compararVersion(b.data.version, a.data.version),
+);
+const rendered = await Promise.all(novedades.map(async (item) => ({ item, ...(await render(item)) })));
+---
+<Base lang="en" titulo="News" descripcion="BASILISCO blog and changelog: versions, improvements and project announcements.">
+  <div class="page-head">
+    <div class="hero-eyebrow">News</div>
+    <h1>Changelog and updates</h1>
+    <p class="docs-lead">History of versions, language, tools and documentation improvements. Entries are published as verifiable milestones are reached.</p>
+    <div class="docs-actions">
+      <a class="btn s" href="/rss.xml">RSS</a>
+      <a class="btn ghost" href="/roadmap">View roadmap</a>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:.9rem;">Note: changelog entries are currently written in Spanish. <a href="/novedades">Ver original (ES) →</a></p>
+
+  <div class="grid-2">
+    {rendered.map(({ item, Content }) => (
+      <article class="panel">
+        <div style="display:flex; justify-content:space-between; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <div class="mono-label">{item.data.tipo}</div>
+          {item.data.version && <span class={`tag ${(item.data.tipo === 'perfil' || item.data.tipo === 'release') ? 'ok' : 'exp'}`}>{item.data.version}</span>}
+        </div>
+        <h2 style="margin-top:.4rem;">{item.data.titulo}</h2>
+        <p style="color:var(--muted);">{item.data.resumen}</p>
+        <div class="docs-content" style="margin-top:.5rem;"><Content /></div>
+      </article>
+    ))}
+  </div>
+
+  <section class="section-head"><h2>History status</h2></section>
+  <div class="grid-3">
+    <div class="panel"><h3>Release notes</h3><p>Published for prototype 0.7.0; 0.6.0 is kept as a historical milestone. The 0.8.0 line is in preparation and not published.</p><p><span class="tag ok">Published</span> <span class="tag pl">0.8.0 in preparation</span></p></div>
+    <div class="panel"><h3>Technical announcements</h3><p>v0.4 conformance profile and language evolution documented.</p><p><span class="tag ok">Published</span></p></div>
+    <div class="panel"><h3>Roadmap milestones</h3><p>Phases 00–13 closed and Phase 14 (full audit) done; detail in <a href="/roadmap">Roadmap</a>.</p><p><span class="tag ok">Verified</span></p></div>
+  </div>
+</Base>

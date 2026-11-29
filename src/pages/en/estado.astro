@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Status" descripcion="Public status of the BASILISCO project: version, reference profile, maturity by area and known limitations.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Project status</div>
+    <h1>Technical status and public scope</h1>
+    <p class="docs-lead">Summary of BASILISCO's known status per the documentation available on this site. Information is presented without unverified inferences.</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><strong>0.7.0</strong><span>Prototype (Cargo.toml)</span></div>
+    <div class="kpi"><strong>Phases 00–13</strong><span>Closed with human authorization</span></div>
+    <div class="kpi"><strong>Phase 14</strong><span>Full audit (done)</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Open source on GitHub</span></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Language and types <span class="tag ok">Implemented</span></h3>
+      <ul class="list-clean">
+        <li>Base types, collections (<code>arreglo</code>, <code>lista</code>), inference and conversions.</li>
+        <li>Advanced type system, user generics and monomorphization.</li>
+        <li>Structs, enums/ADTs, traits and <code>coincidir</code> (pattern matching).</li>
+        <li>First-class functions, closures/lambdas; control with <code>para cada</code>, ranges and <code>intentar/rescatar</code>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Execution and platform <span class="tag ok">Implemented</span></h3>
+      <ul class="list-clean">
+        <li>VM (MIR) by default, with verifiers and optimizer; Tree-Walk fallback.</li>
+        <li>Concurrency with tasks and FIFO channels; C ABI/FFI (subset) verified.</li>
+        <li>Standard library with parity matrix; signed BPK packages and remote registry.</li>
+        <li>Tooling: LSP, DAP, REPL, formatter and VS Code extension.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section-head"><h2>Availability and limitations</h2></section>
+  <div class="grid-3">
+    <div class="panel"><h3>Code and interpreter</h3><p>Open source Rust prototype (Apache-2.0) on GitHub, with <code>basilisco</code>/<code>bsk</code> CLI.</p><p><span class="tag ok">Open source</span></p></div>
+    <div class="panel"><h3>Tools</h3><p>LSP, DAP (VM debugger), REPL, formatter and VS Code extension for editing.</p><p><span class="tag ok">Available</span></p></div>
+    <div class="panel"><h3>Web playground</h3><p>No executable runtime integrated in the browser. No simulated execution is offered.</p><p><span class="tag pl">Pending</span></p></div>
+  </div>
+
+  <div class="callout"><span class="callout-icon">◆</span><p>Real limitations: no task cancellation/timeout; FFI without callbacks/C structs/varargs or sandbox; native/WASM backends experimental (subset); <code>bsk publish</code> local (no remote HTTP); local VS Code extension not published. <strong>0.8.0</strong> is in preparation (not published); the installable version is <strong>0.7.0</strong>.</p></div>
+  <p><a class="text-link" href="/roadmap">View roadmap →</a> · <a class="text-link" href="/en/docs">Go to docs →</a></p>
+</Base>

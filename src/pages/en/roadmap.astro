@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Roadmap" descripcion="BASILISCO roadmap: current status by area, separating implemented, experimental, pending and not publicly confirmed.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Roadmap</div>
+    <h1>Language evolution status</h1>
+    <p class="docs-lead">Maturity map based on public information available on this site. No dates are assigned or milestones declared complete without verifiable evidence.</p>
+  </div>
+
+  <div class="kpi-row" aria-label="Status summary">
+    <div class="kpi"><strong>0.7.0</strong><span>Current prototype</span></div>
+    <div class="kpi"><strong>00–13</strong><span>Closed phases</span></div>
+    <div class="kpi"><strong>14</strong><span>Full audit (done)</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Open source</span></div>
+  </div>
+
+  <section class="section-head"><h2>Status board</h2><p>Classification of capabilities and project areas.</p></section>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="mono-label">Implemented and verified</div>
+      <h3>Language and execution</h3>
+      <ul class="list-clean">
+        <li><strong>Types:</strong> base, collections, inference, unification and conversions.</li>
+        <li><strong>Advanced:</strong> generics + monomorphization, structs, enums/ADTs, traits, <code>coincidir</code>.</li>
+        <li><strong>Functions:</strong> first-class, closures/lambdas; control with <code>para cada</code>, ranges, <code>intentar/rescatar</code>.</li>
+        <li><strong>Engines:</strong> VM (MIR) by default + Tree-Walk; verifiers and optimizer.</li>
+      </ul>
+      <p><span class="tag ok">Verified</span></p>
+    </div>
+    <div class="panel">
+      <div class="mono-label">Implemented and verified</div>
+      <h3>Platform and tools</h3>
+      <ul class="list-clean">
+        <li><strong>Concurrency:</strong> tasks and FIFO channels (no cancellation/timeout).</li>
+        <li><strong>C ABI/FFI</strong> (subset) and stdlib with parity matrix.</li>
+        <li><strong>Packages:</strong> signed BPK (Ed25519/SHA-256) and remote registry.</li>
+        <li><strong>Tooling:</strong> LSP, DAP, REPL, formatter and VS Code extension.</li>
+      </ul>
+      <p><span class="tag ok">Verified</span></p>
+    </div>
+    <div class="panel">
+      <div class="mono-label">Experimental</div>
+      <h3>Backends and extensions</h3>
+      <ul class="list-clean">
+        <li><strong>Native (Rust):</strong> subset with explicit rejections (BAS-7124).</li>
+        <li><strong>WASM:</strong> subset; sensitive to toolchain/Node.</li>
+        <li><strong>Advanced FFI:</strong> callbacks, C structs, varargs and sandbox unsupported.</li>
+        <li><strong><code>.bs</code> migration:</strong> approved, not yet implemented.</li>
+      </ul>
+      <p><span class="tag exp">Experimental</span></p>
+    </div>
+    <div class="panel">
+      <div class="mono-label">Pending</div>
+      <h3>Next steps</h3>
+      <ul class="list-clean">
+        <li><strong>Formal Phase 14 closure:</strong> requires explicit human authorization.</li>
+        <li><strong>Publishing:</strong> VS Code extension and registry release not yet published.</li>
+        <li><strong>Executable playground:</strong> no integrated web runtime.</li>
+      </ul>
+      <p><span class="tag pl">Pending</span></p>
+    </div>
+  </div>
+
+  <section class="section-head"><h2>Known evolution timeline</h2></section>
+  <div class="timeline" aria-label="Evolution timeline">
+    <div class="tl-item active"><div class="tl-dot">v0.4</div><div class="tl-body"><h3>Conformance profile <span class="tag ok">Approved</span></h3><p>Bounded subset defining the language's base guarantees.</p></div></div>
+    <div class="tl-item active"><div class="tl-dot">0.7.0</div><div class="tl-body"><h3>Current prototype <span class="tag ok">Phases 00–13 closed</span></h3><p>Advanced types, generics, ADTs/traits, concurrency, FFI, packages/remote registry and tooling.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">0.8.0</div><div class="tl-body"><h3>In preparation <span class="tag pl">Not published</span></h3><p>Line under development; not yet an installable version. Not announced as a release.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">14</div><div class="tl-body"><h3>Full audit <span class="tag exp">Done · closure pending</span></h3><p>Stabilization and technical certification; human approval pending for formal closure.</p></div></div>
+  </div>
+
+  <div class="callout"><span class="callout-icon">📌</span><p>This roadmap avoids unverified promises. For extra precision, it must be fed from the project's official sources.</p></div>
+</Base>

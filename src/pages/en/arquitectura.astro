@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Architecture" descripcion="Known BASILISCO architecture: execution flow, documented components, partial areas and elements not publicly confirmed.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Architecture</div>
+    <h1>Technical architecture and evidence status</h1>
+    <p class="docs-lead">Technical view of the prototype based on public information available on this site. When an internal component is not documented, it is explicitly marked to avoid inferences.</p>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon" aria-hidden="true">◆</span>
+    <p><strong>Principle:</strong> no stages, IRs or backends are invented. Architecture is presented by evidence level: <span class="tag ok">documented</span>, <span class="tag exp">partial evidence</span>, <span class="tag pl">not documented/not confirmed</span>.</p>
+  </div>
+
+  <section class="section-head">
+    <h2>Known conceptual flow</h2>
+    <p>From source code to execution/diagnostics, per the observed and documented interpreter behaviour.</p>
+  </section>
+
+  <div class="code-window" role="img" aria-label="Known conceptual BASILISCO flow">
+    <div class="code-window-bar">
+      <div class="anot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="code-window-title">pipeline · available evidence</span>
+    </div>
+    <div class="code-window-body">
+<pre>┌─────────────────────┐
+│  Source code .bsk   │
+└──────────┬──────────┘
+           ▼
+┌──────────────────────────────────────────────┐
+│  Frontend: lexer → parser → AST               │  [implemented]
+└──────────┬───────────────────────────────────┘
+           ▼
+┌──────────────────────────────────────────────┐
+│  Semantic analysis + type system              │  [implemented]
+│  · inference, unification, generics           │
+└──────────┬───────────────────────────────────┘
+           ▼
+┌──────────────────────────────────────────────┐
+│  Lowering to HIR → MIR (CFG) + verifiers      │  [implemented]
+│  · basic optimizer                            │
+└───────┬───────────────────────────────┬──────┘
+        ▼                               ▼
+┌──────────────────┐            ┌──────────────────┐
+│  VM (MIR)         │  fallback  │  Tree-Walk (AST)  │
+│  default engine   │ ◄────────► │  --motor=arbol    │
+└────────┬─────────┘            └────────┬─────────┘
+         ▼                               ▼
+   Result / output                  Diagnostic with location</pre>
+    </div>
+  </div>
+
+  <section class="section-head">
+    <h2>Components and status</h2>
+    <p>Summary by area, with explicit status.</p>
+  </section>
+  <div class="grid-3">
+    <div class="panel"><h3>Lexer</h3><p>Source code tokenization with lexical diagnostics.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>Parser / AST</h3><p>AST construction and syntax errors with location.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>Semantic analysis</h3><p>Rule validations, inference, unification and generics.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>Type system</h3><p>Base types, collections, structs/enums/traits, inference and conversions.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>HIR / MIR</h3><p>Intermediate representations with CFG, verifiers and optimizer.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>VM (MIR)</h3><p>Default engine with step/depth limits; Tree-Walk fallback.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>Native / WASM backends</h3><p>Experimental backends for a subset; explicit rejections (BAS-7124).</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Runtime / CLI</h3><p>Execution, I/O, concurrency (tasks/channels) and C ABI/FFI.</p><p><span class="tag ok">Implemented</span></p></div>
+    <div class="panel"><h3>Tools</h3><p>LSP, DAP (VM debugger), REPL and formatter over the pipeline.</p><p><span class="tag ok">Implemented</span></p></div>
+  </div>
+
+  <section class="split" style="margin-top:2rem;">
+    <div class="panel">
+      <h3>Verified components</h3>
+      <ul class="list-clean">
+        <li><strong>Frontend:</strong> lexer, parser and AST with diagnostics.</li>
+        <li><strong>Semantics and types:</strong> inference, unification, generics and ADTs/traits.</li>
+        <li><strong>IR:</strong> HIR/MIR with CFG, verifiers and optimizer.</li>
+        <li><strong>Execution:</strong> VM (default) and Tree-Walk; concurrency and FFI.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Experimental / pending areas</h3>
+      <ul class="list-clean">
+        <li><strong>Backends:</strong> native/WASM cover a subset (BAS-7124 for the rest).</li>
+        <li><strong>Advanced FFI:</strong> callbacks, C structs, varargs and sandbox unsupported.</li>
+        <li><strong>Concurrency:</strong> no cancellation or timeout.</li>
+        <li><strong>Playground:</strong> no integrated web runtime.</li>
+      </ul>
+      <p style="margin-top:.8rem;"><a class="text-link" href="/ecosistema">View ecosystem and tools →</a></p>
+    </div>
+  </section>
+
+  <div class="callout">
+    <span class="callout-icon" aria-hidden="true">🔎</span>
+    <p>This page prioritizes precision over apparent completeness. It will be updated with more detail when verifiable public technical evidence exists.</p>
+  </div>
+</Base>
