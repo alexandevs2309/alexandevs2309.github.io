@@ -383,11 +383,17 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 
 @media (max-width: 640px) {
   main { padding: 0 1rem 4rem; }
-  .header-inner { padding: .7rem 1rem; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .3rem .65rem; }
-  header nav { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; }
+  .header-inner { padding: .7rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+  .header-inner > div:last-child { display: contents !important; }
+  .logo { order: 1; }
+  .lang-switch { order: 2; margin-left: auto; }
+  .doc-select--nav { order: 2; }
+  .theme-toggle { order: 2; }
+  .nav-search { order: 3; flex: 1 0 100%; min-width: 0; }
+  .nav-search-form { width: 100%; }
+  header nav { order: 4; flex: 1 0 100%; width: 100%; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .1rem; }
   header nav::-webkit-scrollbar { display: none; }
   header nav a { white-space: nowrap; flex: 0 0 auto; }
-  .header-inner .theme-toggle { grid-column: 2; grid-row: 1; }
   .aviso { padding: .45rem 1rem; font-size: .74rem; }
   .hero { padding-top: 2rem; }
   .feature-grid { grid-template-columns: 1fr; }
