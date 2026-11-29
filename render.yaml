@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: bsk-exec
+    runtime: docker
+    dockerfilePath: server/Dockerfile
+    dockerContext: server
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOW_EXEC
+        value: "1"
+      - key: CORS_ORIGIN
+        value: "https://alexandevs2309.github.io"
+      - key: EXEC_TIMEOUT_MS
+        value: "5000"
