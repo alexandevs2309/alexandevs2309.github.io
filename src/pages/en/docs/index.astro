@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+const cards = [
+  { href: '/en/docs/introduccion', titulo: 'Introduction', texto: 'What BASILISCO is, its status and scope.' },
+  { href: '/en/docs/instalacion', titulo: 'Installation', texto: 'Install from crates.io or build from source (requires Rust).' },
+  { href: '/en/docs/primer-programa', titulo: 'First program', texto: 'Write and run your first BASILISCO program.' },
+];
+---
+<Base lang="en" titulo="Documentation" descripcion="BASILISCO documentation (English, in progress): introduction, installation and first program.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation</div>
+    <h1>BASILISCO docs</h1>
+    <p class="docs-lead">English documentation is in progress. These are the first translated chapters; the complete and up-to-date docs are in Spanish.</p>
+  </div>
+
+  <div class="grid-3">
+    {cards.map((c) => (
+      <a class="link-card" href={c.href}><h3>{c.titulo}</h3><p>{c.texto}</p><div class="meta">Open →</div></a>
+    ))}
+  </div>
+
+  <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">ℹ️</span><p>The full documentation (language, tools, FFI, registry, architecture) is available in Spanish. <a href="/docs">Open the complete docs (ES) →</a></p></div>
+</Base>

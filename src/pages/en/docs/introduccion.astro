@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Introduction" descripcion="What BASILISCO is, prototype status and how to read this documentation.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · First steps</div>
+    <h1>Introduction</h1>
+    <p class="docs-lead">Overview of BASILISCO and a guide to reading the documentation with clear verification criteria.</p>
+  </div>
+
+  <h2>What is BASILISCO</h2>
+  <p>BASILISCO is a programming language with Spanish syntax, developed as a prototype. Its goal is to make learning and reading code in Spanish easier while keeping technical rigour: static typing, explicit structures and diagnostics with location.</p>
+
+  <h2>Current status</h2>
+  <div class="about-grid">
+    <div class="about-card"><h3>Prototype</h3><p>Declared version: <strong>0.7.0</strong> (open source, Apache-2.0). Phases 00–13 closed; Phase 14 (full audit) done.</p><p><span class="tag exp">Prototype 0.7.0</span></p></div>
+    <div class="about-card"><h3>v0.4 profile</h3><p>Approved, bounded subset that defines the documented base guarantees.</p><p><span class="tag ok">Guaranteed</span></p></div>
+  </div>
+
+  <h2>How to read the labels</h2>
+  <p>All documentation uses three fixed states (see the legend at the top of each chapter):</p>
+  <ul>
+    <li><span class="tag ok">Guaranteed</span> — included in the v0.4 profile or backed by available documentation.</li>
+    <li><span class="tag exp">Prototype 0.7.0</span> — implemented in the current prototype; may change.</li>
+    <li><span class="tag pl">To be confirmed</span> — not enough public evidence on this site or outside the current scope.</li>
+  </ul>
+
+  <h2>Scope of this site</h2>
+  <p>This documentation describes the language, tools and publicly known status. It does not run the interpreter, does not simulate results and does not announce distribution or channels that are not confirmed.</p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/introduccion">Ver en español →</a></p>
+</Base>

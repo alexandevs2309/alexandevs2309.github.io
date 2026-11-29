@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+import nexo from '../../../data/nexo.json';
+---
+<Base lang="en" titulo="Installation" descripcion="How to install BASILISCO: public source, crates.io and the Rust toolchain.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · First steps</div>
+    <h1>Installation</h1>
+    <p class="docs-lead">BASILISCO is open source. Install it from crates.io or build from the public repository. Both require a Rust toolchain.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Rust (cargo). No official installer binaries (Homebrew, apt, winget) are published yet.</p></div>
+
+  <h2>From crates.io (published version {nexo.version})</h2>
+  <Codigo codigo={`cargo install basilisco
+basilisco --version
+bsk --version`} titulo="crates.io" />
+
+  <h2>From source</h2>
+  <p>The repository is public: <a href={nexo.sourceUrl}>{nexo.sourceUrl}</a>.</p>
+  <Codigo codigo={`git clone ${nexo.sourceUrl}
+cd nexo/prototipo
+cargo build --release
+# binary: target/release/basilisco`} titulo="build" />
+
+  <h3>Install on the system</h3>
+  <Codigo codigo={`cd nexo/prototipo
+cargo install --path .
+basilisco --version`} titulo="install" />
+
+  <h2>Platforms</h2>
+  <p>Initial certification documented on <strong>Linux x86_64</strong>. Windows, macOS and ARM64 are not certified by a CI matrix.</p>
+
+  <h2>Editor extension</h2>
+  <p>The VS Code extension available on this site provides syntax highlighting and basic editing support for <code>.bsk</code>/<code>.nexo</code>. It <strong>does not install the interpreter</strong>.</p>
+  <p><a class="text-link" href="/basilisco-0.1.1.vsix" download>Download the .vsix extension →</a></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/instalacion">Ver en español →</a></p>
+</Base>

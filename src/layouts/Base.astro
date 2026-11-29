@@ -4,22 +4,45 @@ interface Props {
   titulo: string;
   descripcion: string;
   canonical?: string;
+  lang?: 'es' | 'en';
 }
-const { titulo, descripcion, canonical } = Astro.props as Props;
+const { titulo, descripcion, canonical, lang = 'es' } = Astro.props as Props;
+const en = lang === 'en';
+const t = en
+  ? {
+      home: 'Home', docs: 'Docs', learn: 'Learn', playground: 'Playground', reference: 'Reference',
+      skip: 'Skip to content', search: 'Search…', searchLabel: 'Search the site', theme: 'Switch theme',
+      explore: 'Explore', resources: 'Resources', project: 'Project',
+      footerDesc: 'Programming language with Spanish syntax, written in Rust and open source (Apache-2.0). Prototype 0.7.0 with transparent architecture and status.',
+      footerBottom: 'Prototype 0.7.0 · Open source (Apache-2.0) · Technical content based on verifiable evidence',
+      edit: 'Edit this page',
+    }
+  : {
+      home: 'Inicio', docs: 'Docs', learn: 'Aprender', playground: 'Playground', reference: 'Referencia',
+      skip: 'Saltar al contenido', search: 'Buscar…', searchLabel: 'Buscar en el sitio', theme: 'Cambiar tema',
+      explore: 'Explorar', resources: 'Recursos', project: 'Proyecto',
+      footerDesc: 'Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.',
+      footerBottom: 'Prototipo 0.7.0 · Código abierto (Apache-2.0) · Contenido técnico basado en evidencia verificable',
+      edit: 'Editar esta página',
+    };
 const p = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
-  ['/', 'Inicio'],
-  ['/docs', 'Docs'],
-  ['/aprender', 'Aprender'],
-  ['/playground', 'Playground'],
-  ['/docs/referencia-lenguaje', 'Referencia'],
+  ['/', t.home],
+  ['/docs', t.docs],
+  ['/aprender', t.learn],
+  ['/playground', t.playground],
+  ['/docs/referencia-lenguaje', t.reference],
 ];
 const activo = (href: string) =>
   p === href || (href === '/docs' && p.startsWith('/docs/') && p !== '/docs/referencia-lenguaje');
 const full = titulo === 'Basilisco'
-  ? 'Basilisco — Lenguaje de programación en español, desarrollado en Rust'
+  ? (en ? 'Basilisco — Programming language with Spanish syntax, written in Rust' : 'Basilisco — Lenguaje de programación en español, desarrollado en Rust')
   : `${titulo} · Basilisco`;
 const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toString();
+const altLang = en ? 'es' : 'en';
+const altHref = en
+  ? (p === '/en' ? '/' : p.replace(/^\/en/, '') || '/')
+  : (p === '/' ? '/en/' : '/en' + (p === '/' ? '/' : p));
 const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
 const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC as string | undefined;
 const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
@@ -42,7 +65,7 @@ const jsonld = {
 };
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -76,7 +99,7 @@ const jsonld = {
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
-  <a class="skip" href="#c">Saltar al contenido</a>
+  <a class="skip" href="#c">{t.skip}</a>
 
   <div class="aviso" role="status">
     BASILISCO · Prototipo 0.7.0 · Código abierto (Apache-2.0)
@@ -97,12 +120,13 @@ const jsonld = {
         <div class="nav-search" id="nav-search">
           <form class="nav-search-form" action="/buscar" method="get" role="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-            <input id="nav-q" name="q" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el sitio" />
+            <input id="nav-q" name="q" type="search" placeholder={t.search} autocomplete="off" aria-label={t.searchLabel} />
             <kbd aria-hidden="true">/</kbd>
           </form>
           <div class="nav-search-results" id="nav-search-results" role="status" aria-live="polite" hidden></div>
         </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar tema">
+        <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={en ? 'Español' : 'English'}>{altLang.toUpperCase()}</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false" title={t.theme}>
           <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
@@ -112,6 +136,8 @@ const jsonld = {
 
   <style is:global>
     .nav-search { position: relative; }
+    .lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; height: 2.2rem; padding: 0 .4rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--muted); font: 600 .78rem 'JetBrains Mono', monospace; text-decoration: none; }
+    .lang-switch:hover { color: var(--accent-light); border-color: var(--accent); }
     .corner-tools { position: fixed; right: 1rem; top: 3.4rem; z-index: 140; display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--sh-lg); padding: .35rem .45rem; }
     .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; font: 500 .82rem 'Inter', sans-serif; }
     @media (max-width: 640px) { .corner-tools { display: none; } }
@@ -192,17 +218,17 @@ const jsonld = {
           <img src="/basil.jpeg" alt="" width="30" height="30">
           <span>Basilisco</span>
         </div>
-        <p>Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Prototipo 0.7.0 con arquitectura y estado transparentes.</p>
+        <p>{t.footerDesc}</p>
       </div>
       <div class="footer-col">
-        <h3>Explorar</h3>
+        <h3>{t.explore}</h3>
         <a href="/lenguaje">El lenguaje</a>
         <a href="/arquitectura">Arquitectura</a>
         <a href="/estado">Estado</a>
         <a href="/roadmap">Hoja de ruta</a>
       </div>
       <div class="footer-col">
-        <h3>Aprender</h3>
+        <h3>{t.learn}</h3>
         <a href="/docs">Documentación</a>
         <a href="/buscar">Buscar en docs</a>
         <a href="/ejemplos">Ejemplos</a>
@@ -210,7 +236,7 @@ const jsonld = {
         <a href="/aprender">Tutorial guiado</a>
       </div>
       <div class="footer-col">
-        <h3>Recursos</h3>
+        <h3>{t.resources}</h3>
         <a href="/descargar">Instalación y descargas</a>
         <a href="/cli">CLI y herramientas</a>
         <a href="/biblioteca">Biblioteca estándar</a>
@@ -218,7 +244,7 @@ const jsonld = {
         <a href="/glosario">Glosario</a>
       </div>
       <div class="footer-col">
-        <h3>Proyecto</h3>
+        <h3>{t.project}</h3>
         <a href="/novedades">Novedades</a>
         <a href="/contribuir">Contribuir</a>
         <a href="/licencia">Licencia</a>
@@ -227,7 +253,7 @@ const jsonld = {
       </div>
     </div>
     <div class="footer-bottom">
-      Prototipo 0.7.0 · Código abierto (Apache-2.0) · Contenido técnico basado en evidencia verificable
+      {t.footerBottom}
     </div>
   </footer>
 

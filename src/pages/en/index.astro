@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import Codigo from '../../components/Codigo.astro';
+
+const porQue = [
+  { icono: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>', titulo: 'Performance', texto: 'MIR virtual machine by default with a Tree-Walk fallback. Native and WebAssembly backends are experimental to reach more environments.' },
+  { icono: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/>', titulo: 'Reliability', texto: 'Static typing with inference, generics, structs, enums/ADTs, traits and pattern matching. Errors with location and cause, from the compiler.' },
+  { icono: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.8-2.8 2.1-2.1Z"/>', titulo: 'Productivity', texto: 'CLI, LSP, DAP, REPL, formatter and a VS Code extension. Signed BPK packages (Ed25519) and a remote package registry.' },
+];
+const construir = [
+  { icono: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>', titulo: 'CLIs', texto: 'Build fast command-line tools and ship them as a single binary.' },
+  { icono: '<path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>', titulo: 'WebAssembly', texto: 'Publish modules and combine them with npm and webpack, one component at a time.' },
+  { icono: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>', titulo: 'Network services', texto: 'Concurrency with tasks and FIFO channels, with a small resource footprint.' },
+  { icono: '<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>', titulo: 'Systems and FFI', texto: 'Low-level control with C ABI/FFI (subset) and a stdlib with a parity matrix.' },
+];
+const empezar = [
+  { href: '/en/docs', titulo: 'Documentation', texto: 'Read the docs hub and start with the core chapters.', meta: 'Open docs →' },
+  { href: '/en/docs/introduccion', titulo: 'Introduction', texto: 'What BASILISCO is, its status and scope.', meta: 'Start →' },
+  { href: '/en/docs/instalacion', titulo: 'Installation', texto: 'Install from crates.io or build from the public source.', meta: 'Install →' },
+];
+const ecosistema = [
+  { href: '/ecosistema', nombre: 'crates.io', icono: '<path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9"/>' },
+  { href: 'https://github.com/alexandevs2309/nexo', nombre: 'GitHub', icono: '<circle cx="12" cy="12" r="9"/><path d="M8 21v-3.5c0-1 .4-1.8 1-2.3-2.3-.3-4.5-1.1-4.5-5A3.9 3.9 0 0 1 5.6 7 3.6 3.6 0 0 1 5.7 4S6.8 3.7 9 5a9.3 9.3 0 0 1 6 0c2.2-1.3 3.3-1 3.3-1a3.6 3.6 0 0 1 .1 3A3.9 3.9 0 0 1 19.5 10c0 3.9-2.2 4.7-4.5 5 .6.5 1 1.3 1 2.3V21"/>' },
+  { href: '/cli', nombre: 'VS Code', icono: '<path d="M14 3 5 8v8l9 5 5-3V6l-5-3Z"/><path d="m5 8 9 5-9 3"/>' },
+  { href: '/docs/proyectos-y-paquetes', nombre: 'BPK', icono: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/>' },
+];
+---
+<Base lang="en" titulo="Basilisco" descripcion="Official BASILISCO site: programming language with Spanish syntax, technical docs, known architecture, examples and transparent prototype status.">
+  <section class="hero-rich">
+    <div>
+      <div class="hero-eyebrow">Prototype 0.7.0 · Open source (Apache-2.0)</div>
+      <h1>BASILISCO<br><em>reliable and efficient software</em></h1>
+      <p class="hero-sub">
+        A programming language with Spanish syntax, open source and written in Rust. VM (IR/MIR) and Tree-Walk, advanced types, generics, structs/enums/traits, concurrency, FFI and tooling.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/en/docs">Get started</a>
+        <a class="btn ghost" href="https://github.com/alexandevs2309/nexo" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="hero-status">
+        <span class="tag ok">0.7.0</span>
+        <span class="tag ok">Open source</span>
+        <span class="tag ok">Full documentation</span>
+      </p>
+    </div>
+    <div class="hero-panel">
+      <img class="hero-mascot" src="/mascota-hero.jpg" alt="" aria-hidden="true" />
+      <div class="mono-label" style="margin:0 0 .6rem .2rem;">Example code (.bsk)</div>
+      <Codigo titulo="promedio" codigo={`funcion promedio(notas) {
+  sea suma = 0
+  para cada n en notas {
+    suma = suma + n
+  }
+  retornar suma / longitud(notas)
+}
+
+mostrar promedio([8, 6, 10, 8])`} />
+    </div>
+  </section>
+
+  <section class="kpi-row" aria-label="Project summary">
+    <div class="kpi"><strong>0.7.0</strong><span>Current version</span></div>
+    <div class="kpi"><strong>42</strong><span>Downloads on crates.io</span></div>
+    <div class="kpi"><strong>Rust</strong><span>Implementation language</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Code license</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Why BASILISCO</h2>
+      <p>Verified capabilities of the prototype, with an explicit split between guaranteed and experimental.</p>
+    </div>
+    <div class="feature-grid">
+      {porQue.map((c) => (
+        <div class="feature-card">
+          <span class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" set:html={c.icono}></svg></span>
+          <h3>{c.titulo}</h3>
+          <p>{c.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>What you can build</h2>
+      <p>One language for several domains, with tooling and a standard library included.</p>
+    </div>
+    <div class="feature-grid">
+      {construir.map((c) => (
+        <div class="feature-card">
+          <span class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" set:html={c.icono}></svg></span>
+          <h3>{c.titulo}</h3>
+          <p>{c.texto}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Try it in the browser</h2>
+    <p>The in-browser playground is coming soon. Meanwhile, download the CLI or build from source.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn" href="/playground">Open playground</a>
+      <a class="btn s" href="/descargar">Download</a>
+      <a class="btn ghost" href="/cli">CLI and tools</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Ecosystem</h2>
+      <p>Tooling, distribution and language extensibility.</p>
+    </div>
+    <div class="eco-row">
+      {ecosistema.map((e) => (
+        <a class="eco-logo" href={e.href} rel={e.href.startsWith('http') ? 'noopener' : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" set:html={e.icono}></svg>
+          <span>{e.nombre}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Start here</h2>
+      <p>Choose your entry point: docs, introduction or installation.</p>
+    </div>
+    <div class="grid-3">
+      {empezar.map((c) => (
+        <a class="link-card" href={c.href}><h3>{c.titulo}</h3><p>{c.texto}</p><div class="meta">{c.meta}</div></a>
+      ))}
+    </div>
+    <p style="margin-top:1.4rem; color:var(--muted); font-size:.9rem;">Full English documentation is in progress. The complete, up-to-date docs are currently in Spanish. <a href="/docs">Ver documentación completa (ES) →</a></p>
+  </section>
+</Base>

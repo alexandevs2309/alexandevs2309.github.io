@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="First program" descripcion="Create and run your first BASILISCO program.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · First steps</div>
+    <h1>First program</h1>
+    <p class="docs-lead">A minimal example to understand the basic flow: a <code>.bsk</code> file, output with <code>mostrar</code> and execution with the CLI.</p>
+  </div>
+
+  <h2>Hello, BASILISCO</h2>
+  <p>Create a file named <code>hola.bsk</code>:</p>
+  <Codigo codigo={`mostrar "hola, mundo"`} titulo="hola.bsk" />
+  <p>Run it (requires an available interpreter):</p>
+  <Codigo codigo={`basilisco run hola.bsk
+# expected output:
+# hola, mundo`} titulo="terminal" />
+
+  <h2>What to notice</h2>
+  <ul>
+    <li><code>.bsk</code> is the canonical extension (<code>.nexo</code> is accepted as legacy; <code>.nx</code> is not supported).</li>
+    <li><code>mostrar</code> prints a value with a trailing newline.</li>
+    <li>Errors, when they occur, report file, line, column and cause.</li>
+  </ul>
+
+  <div class="callout"><span class="callout-icon">◆</span><p>Note: <code>mostrar</code> and other keywords are Spanish by design. For a step-by-step walkthrough, see the Spanish tutorial. For the full reference, continue with the language chapters.</p></div>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/primer-programa">Ver en español →</a></p>
+</Base>
