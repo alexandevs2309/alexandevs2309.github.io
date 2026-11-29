@@ -88,7 +88,7 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     </div>
   </header>
 
-  <style>
+  <style is:global>
     .nav-search { position: relative; }
     .nav-search-form { display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; width: clamp(6.5rem, 18vw, 12rem); }
     .nav-search-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
