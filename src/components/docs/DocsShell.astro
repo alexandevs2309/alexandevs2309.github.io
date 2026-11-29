@@ -95,6 +95,10 @@ const crumbs = breadcrumbs.length ? breadcrumbs : [
 
   <script is:inline>
     (function () {
+      if (window.matchMedia('(max-width: 959px)').matches) {
+        var panel = document.querySelector('.docs-nav-panel');
+        if (panel) panel.removeAttribute('open');
+      }
       const content = document.querySelector('.docs-content');
       const nav = document.getElementById('onpage-nav');
       if (!content || !nav) return;
