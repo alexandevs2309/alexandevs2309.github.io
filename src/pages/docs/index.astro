@@ -1,32 +1,108 @@
 ---
 import DocsShell from '../../components/docs/DocsShell.astro';
+
+const categorias = [
+  {
+    icono: '<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+    titulo: 'Primeros pasos',
+    texto: 'Instala, escribe tu primer programa y sigue la guía de inicio.',
+    items: [
+      ['/docs/introduccion', 'Introducción'],
+      ['/docs/instalacion', 'Instalación'],
+      ['/docs/primer-programa', 'Primer programa'],
+      ['/docs/guia-de-inicio', 'Guía de inicio'],
+    ],
+  },
+  {
+    icono: '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    titulo: 'Lenguaje',
+    texto: 'Sintaxis, tipos, funciones, tipos avanzados, structs/enums y concurrencia.',
+    items: [
+      ['/docs/sintaxis-basica', 'Sintaxis básica'],
+      ['/docs/variables-y-tipos', 'Variables y tipos'],
+      ['/docs/funciones', 'Funciones'],
+      ['/docs/tipos-avanzados', 'Tipos avanzados'],
+      ['/docs/structs-enums-traits', 'Structs, enums y traits'],
+      ['/docs/concurrencia', 'Concurrencia'],
+    ],
+  },
+  {
+    icono: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.8-2.8 2.1-2.1Z"/>',
+    titulo: 'Herramientas y ecosistema',
+    texto: 'CLI, biblioteca estándar, proyectos, paquetes BPK y FFI.',
+    items: [
+      ['/docs/cli-y-herramientas', 'CLI y herramientas'],
+      ['/docs/biblioteca-estandar', 'Biblioteca estándar'],
+      ['/docs/proyectos-y-paquetes', 'Proyectos y paquetes'],
+      ['/docs/registro-remoto', 'Registro remoto y BPK'],
+      ['/docs/interoperabilidad-ffi', 'Interoperabilidad y FFI'],
+    ],
+  },
+  {
+    icono: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    titulo: 'Arquitectura',
+    texto: 'Pipeline de ejecución y motores VM (MIR) y Tree-Walk.',
+    items: [
+      ['/docs/ejecucion-y-motores', 'Ejecución y motores'],
+    ],
+  },
+  {
+    icono: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+    titulo: 'Referencia',
+    texto: 'Referencia del lenguaje, palabras clave y preguntas frecuentes.',
+    items: [
+      ['/docs/referencia-lenguaje', 'Referencia del lenguaje'],
+      ['/docs/palabras-clave', 'Palabras clave y tipos'],
+      ['/docs/faq', 'Preguntas frecuentes'],
+    ],
+  },
+];
 ---
 <DocsShell titulo="Documentación" descripcion="Hub de documentación de BASILISCO: guías, lenguaje, herramientas, arquitectura y referencia con alcance explícito." seccion="Hub" actual="/docs">
   <p slot="lead">Índice de todos los capítulos. Aprende BASILISCO desde lo documentado y observable, distinguiendo las garantías del perfil v0.4 de las capacidades del prototipo 0.7.0 (código abierto).</p>
 
-  <div class="hub">
-    <p>La documentación cubre cinco bloques: <strong>primeros pasos</strong>, <strong>lenguaje</strong>, <strong>herramientas y ecosistema</strong>, <strong>arquitectura</strong> y <strong>referencia</strong>. Usa la barra lateral de capítulos para navegar, o empieza por la <a href="/docs/introduccion">introducción</a>.</p>
-
-    <h2>Novedades del prototipo 0.7.0</h2>
-    <ul class="list-clean">
-      <li><a href="/docs/tipos-avanzados"><strong>Genéricos y monomorfización</strong></a> — funciones con parámetros de tipo e inferencia.</li>
-      <li><a href="/docs/structs-enums-traits"><strong>Tipos nominales</strong></a> — <code>estructura</code>, <code>enumeracion</code>, <code>coincidir</code> y <code>rasgo</code>.</li>
-      <li><a href="/docs/concurrencia"><strong>Concurrencia</strong></a> — tareas y canales FIFO con paridad Tree-Walk/VM.</li>
-      <li><a href="/docs/registro-remoto"><strong>Registro remoto y BPK</strong></a> — paquetes <code>.bpk</code> firmados y lock reproducible.</li>
-    </ul>
-
-    <p class="docs-foot">
-      <strong>Recursos:</strong>
-      <a href="/aprender">Tutorial</a> ·
-      <a href="/ejemplos">Ejemplos</a> ·
-      <a href="/estado">Estado</a> ·
-      <a href="/arquitectura">Arquitectura</a> ·
-      <a href="/glosario">Glosario</a>
-    </p>
+  <div class="hub-grid">
+    {categorias.map((c) => (
+      <div class="hub-card">
+        <span class="hub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" set:html={c.icono}></svg></span>
+        <h3>{c.titulo}</h3>
+        <p>{c.texto}</p>
+        <ul>
+          {c.items.map(([href, label]) => (
+            <li><a href={href}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </div>
+
+  <h2>Novedades del prototipo 0.7.0</h2>
+  <ul class="list-clean">
+    <li><a href="/docs/tipos-avanzados"><strong>Genéricos y monomorfización</strong></a> — funciones con parámetros de tipo e inferencia.</li>
+    <li><a href="/docs/structs-enums-traits"><strong>Tipos nominales</strong></a> — <code>estructura</code>, <code>enumeracion</code>, <code>coincidir</code> y <code>rasgo</code>.</li>
+    <li><a href="/docs/concurrencia"><strong>Concurrencia</strong></a> — tareas y canales FIFO con paridad Tree-Walk/VM.</li>
+    <li><a href="/docs/registro-remoto"><strong>Registro remoto y BPK</strong></a> — paquetes <code>.bpk</code> firmados y lock reproducible.</li>
+  </ul>
+
+  <p class="docs-foot">
+    <strong>Recursos:</strong>
+    <a href="/aprender">Tutorial</a> ·
+    <a href="/ejemplos">Ejemplos</a> ·
+    <a href="/estado">Estado</a> ·
+    <a href="/arquitectura">Arquitectura</a> ·
+    <a href="/glosario">Glosario</a>
+  </p>
 </DocsShell>
 
 <style>
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+  .hub-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.2rem 1.3rem; box-shadow: var(--sh); }
+  .hub-icon { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; background: var(--accent-softer); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--accent-light); margin-bottom: .7rem; }
+  .hub-card h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--text); }
+  .hub-card p { margin: 0 0 .7rem; color: var(--muted); font-size: .9rem; }
+  .hub-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .2rem; }
+  .hub-card li a { display: block; color: var(--text-2); text-decoration: none; font-size: .86rem; padding: .18rem .4rem; border-radius: 6px; }
+  .hub-card li a:hover { color: var(--text); background: var(--accent-softer); }
   .docs-foot { margin: 1.2rem 0 0; font-size: .92rem; }
   .docs-foot a { text-decoration: underline; }
 </style>

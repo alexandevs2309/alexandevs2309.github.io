@@ -14,6 +14,53 @@ const ejemplo: [string, string][] = [
   ['}',                                   ''],
   ['mostrar promedio([8, 6, 10, 8])',     'Salida esperada: 8'],
 ];
+
+const porQue = [
+  {
+    icono: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+    titulo: 'Rendimiento',
+    texto: 'VM (MIR) por defecto y Tree-Walk de respaldo. Backends nativo y WebAssembly experimentales para llevar el mismo lenguaje a más entornos.',
+  },
+  {
+    icono: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/>',
+    titulo: 'Fiabilidad',
+    texto: 'Tipado estático con inferencia, genéricos, structs, enums/ADTs, traits y coincidir. Errores con ubicación y causa, desde el compilador.',
+  },
+  {
+    icono: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.8-2.8 2.1-2.1Z"/>',
+    titulo: 'Productividad',
+    texto: 'CLI, LSP, DAP, REPL, formateador y extensión VS Code. Paquetes BPK firmados (Ed25519) y registro remoto de paquetes.',
+  },
+];
+
+const construir = [
+  {
+    icono: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+    titulo: 'CLI',
+    texto: 'Crea herramientas de línea de comandos rápidas y distribúyelas con un solo binario.',
+  },
+  {
+    icono: '<path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
+    titulo: 'WebAssembly',
+    texto: 'Publica módulos y combínalos con npm y webpack, un componente a la vez.',
+  },
+  {
+    icono: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+    titulo: 'Servicios de red',
+    texto: 'Concurrencia con tareas y canales FIFO, con un footprint de recursos pequeño.',
+  },
+  {
+    icono: '<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
+    titulo: 'Sistemas y FFI',
+    texto: 'Control de bajo nivel con FFI/ABI C (subconjunto) y stdlib con matriz de paridad.',
+  },
+];
+
+const empezar = [
+  { href: '/docs/instalacion', titulo: 'Instalación', texto: 'Instala desde crates.io o compila desde la fuente pública.', meta: 'Instalar →' },
+  { href: '/aprender', titulo: 'Tutorial guiado', texto: 'Aprende el perfil garantizado con ejemplos anotados y resultados esperados.', meta: 'Aprender →' },
+  { href: '/docs/referencia-lenguaje', titulo: 'Referencia', texto: 'Consulta la referencia del lenguaje, la CLI y las preguntas frecuentes.', meta: 'Abrir docs →' },
+];
 ---
 <Base
   titulo="Basilisco"
@@ -21,20 +68,20 @@ const ejemplo: [string, string][] = [
 >
   <section class="hero-rich">
     <div>
-      <div class="hero-eyebrow">Prototipo 0.7.0 · Código abierto (Apache-2.0) · Developer-first</div>
-      <h1>BASILISCO<br><em>plataforma del lenguaje</em></h1>
+      <div class="hero-eyebrow">Prototipo 0.7.0 · Código abierto (Apache-2.0)</div>
+      <h1>BASILISCO<br><em>software fiable y eficiente</em></h1>
       <p class="hero-sub">
-        Lenguaje de programación con sintaxis en español, de código abierto y desarrollado en Rust. Incluye un intérprete con VM (IR/MIR) y Tree-Walk, sistema de tipos avanzado, genéricos, structs/enums/traits, concurrencia, FFI y herramientas (LSP, DAP, REPL).
+        Lenguaje de programación con sintaxis en español, de código abierto y desarrollado en Rust. VM (IR/MIR) y Tree-Walk, tipos avanzados, genéricos, structs/enums/traits, concurrencia, FFI y herramientas.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="/docs">Explorar documentación</a>
-        <a class="btn s" href="/aprender">Empezar a aprender</a>
+        <a class="btn" href="/docs">Empezar</a>
+        <a class="btn s" href="/aprender">Tutorial guiado</a>
         <a class="btn ghost" href="https://github.com/alexandevs2309/nexo" rel="noopener">Ver en GitHub</a>
       </div>
       <p class="hero-status">
         <span class="tag ok">0.7.0</span>
         <span class="tag ok">Código abierto</span>
-        <span class="tag exp">Backends nativo/WASM experimentales</span>
+        <span class="tag exp">Nativo/WASM experimentales</span>
       </p>
     </div>
     <div class="hero-panel">
@@ -52,66 +99,78 @@ const ejemplo: [string, string][] = [
 
   <section>
     <div class="section-head">
-      <h2>Qué ofrece el lenguaje</h2>
-      <p>Capacidades documentadas públicamente, organizadas para lectura rápida y acceso técnico.</p>
+      <h2>Por qué BASILISCO</h2>
+      <p>Capacidades verificadas del prototipo, con separación explícita entre garantizado y experimental.</p>
     </div>
-    <div class="grid-3">
-      <div class="panel"><h3>Sintaxis en español</h3><p>Palabras clave y mensajes orientados a hispanohablantes, con foco en claridad de lectura y aprendizaje.</p></div>
-      <div class="panel"><h3>Tipado y diagnóstico</h3><p>Tipos base y colecciones, inferencia, unificación y conversiones, con errores que incluyen ubicación y causa.</p></div>
-      <div class="panel"><h3>Funciones y control</h3><p>Funciones de primera clase, cierres/lambdas, condicionales, ciclos e iteración <code>para cada</code>.</p></div>
-      <div class="panel"><h3>Avanzado</h3><p>Genéricos de usuario con monomorfización, structs, enums/ADTs, traits y <code>coincidir</code> (pattern matching).</p></div>
-      <div class="panel"><h3>CLI y proyectos</h3><p>Comandos para ejecutar, analizar, formatear, depurar (DAP) y trabajar con proyectos/módulos y paquetes.</p></div>
-      <div class="panel"><h3>Ecosistema</h3><p>Registro remoto de paquetes (BPK + Ed25519), FFI/ABI C, concurrencia con tareas y canales, y extensión VS Code.</p></div>
-      <div class="panel"><h3>Transparencia técnica</h3><p>Separación explícita entre garantizado, experimental, pendiente y no confirmado públicamente.</p></div>
+    <div class="feature-grid">
+      {porQue.map((c) => (
+        <div class="feature-card">
+          <span class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" set:html={c.icono}></svg></span>
+          <h3>{c.titulo}</h3>
+          <p>{c.texto}</p>
+        </div>
+      ))}
     </div>
   </section>
 
   <section>
     <div class="section-head">
-      <h2>Rutas principales</h2>
-      <p>Acceso directo a las áreas más importantes para desarrolladores y aprendizaje.</p>
+      <h2>Qué puedes construir</h2>
+      <p>Un mismo lenguaje para varios dominios, con herramientas y biblioteca estándar incluidas.</p>
     </div>
-    <div class="grid-3">
-      <a class="link-card" href="/lenguaje"><h3>Lenguaje</h3><p>Filosofía, sintaxis, tipos, funciones, control de flujo y límites conocidos.</p><div class="meta">Explorar →</div></a>
-      <a class="link-card" href="/arquitectura"><h3>Arquitectura</h3><p>Pipeline conceptual y estado de componentes respaldados por evidencia pública.</p><div class="meta">Ver arquitectura →</div></a>
-      <a class="link-card" href="/docs"><h3>Documentación</h3><p>Instalación, primer programa, referencia del lenguaje, CLI y preguntas frecuentes.</p><div class="meta">Abrir docs →</div></a>
-      <a class="link-card" href="/ejemplos"><h3>Ejemplos</h3><p>Programas anotados por niveles con resultados esperados y notas de estado.</p><div class="meta">Ver ejemplos →</div></a>
-      <a class="link-card" href="/ecosistema"><h3>Ecosistema</h3><p>CLI, extensión, módulos/paquetes, FFI y herramientas con disponibilidad real.</p><div class="meta">Conocer ecosistema →</div></a>
-      <a class="link-card" href="/roadmap"><h3>Roadmap y novedades</h3><p>Evolución conocida del proyecto y estado de comunicación pública.</p><div class="meta">Consultar estado →</div></a>
-    </div>
-  </section>
-
-  <section class="split" style="margin-top:3rem;">
-    <div class="panel">
-      <div class="mono-label">Núcleo estable</div>
-      <h3 style="margin-top:.4rem;">Base del lenguaje</h3>
-      <ul class="list-clean">
-        <li><strong>Lenguaje:</strong> expresiones, variables/ámbitos, funciones, control, colecciones.</li>
-        <li><strong>Tipos:</strong> estático con inferencia, genéricos y monomorfización.</li>
-        <li><strong>Datos:</strong> structs, enums/ADTs, traits y pattern matching.</li>
-        <li><strong>Ejecución:</strong> VM (MIR) por defecto, Tree-Walk de respaldo.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <div class="mono-label">Plataforma y herramientas</div>
-      <h3 style="margin-top:.4rem;">Capacidades verificadas</h3>
-      <ul class="list-clean">
-        <li><strong>Concurrencia:</strong> tareas y canales FIFO (sin cancelación/timeout).</li>
-        <li><strong>FFI/ABI C</strong> verificado (subconjunto) y stdlib con matriz de paridad.</li>
-        <li><strong>Paquetes:</strong> BPK firmado (Ed25519) y registro remoto.</li>
-        <li><strong>Tooling:</strong> LSP, DAP, REPL, formateador y extensión VS Code.</li>
-      </ul>
-      <p style="margin-top:.8rem;"><a class="text-link" href="/estado">Ver detalle de alcance →</a></p>
+    <div class="feature-grid">
+      {construir.map((c) => (
+        <div class="feature-card">
+          <span class="feature-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" set:html={c.icono}></svg></span>
+          <h3>{c.titulo}</h3>
+          <p>{c.texto}</p>
+        </div>
+      ))}
     </div>
   </section>
 
   <div class="cta-band">
-    <h2>Empieza con lo verificable</h2>
-    <p>Aprende desde el perfil garantizado, usa ejemplos anotados y consulta la referencia antes de adoptar extensiones experimentales.</p>
+    <h2>Pruébalo en el navegador</h2>
+    <p>Abre el playground, escribe BASILISCO y ejecuta sin instalar nada. También puedes descargar la CLI o compilar desde la fuente.</p>
     <div class="hero-actions" style="justify-content:center;">
-      <a class="btn" href="/docs/primer-programa">Primer programa</a>
-      <a class="btn s" href="/aprender">Tutorial guiado</a>
-      <a class="btn ghost" href="/playground">Playground</a>
+      <a class="btn" href="/playground">Abrir playground</a>
+      <a class="btn s" href="/descargar">Descargar</a>
+      <a class="btn ghost" href="/cli">CLI y herramientas</a>
     </div>
   </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Ecosistema</h2>
+      <p>Herramientas, distribución y extensibilidad del lenguaje.</p>
+    </div>
+    <ul class="pill-list">
+      <li class="pill"><a class="text-link" href="/ecosistema">Ecosistema</a></li>
+      <li class="pill"><a class="text-link" href="/descargar">crates.io</a></li>
+      <li class="pill"><a class="text-link" href="/cli">CLI</a></li>
+      <li class="pill"><a class="text-link" href="/docs/interoperabilidad-ffi">FFI / ABI C</a></li>
+      <li class="pill"><a class="text-link" href="/docs/proyectos-y-paquetes">Paquetes BPK</a></li>
+      <li class="pill"><a class="text-link" href="/docs/registro-remoto">Registro remoto</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Empieza</h2>
+      <p>Elige tu punto de partida: instalar, aprender o consultar la referencia.</p>
+    </div>
+    <div class="grid-3">
+      {empezar.map((c) => (
+        <a class="link-card" href={c.href}><h3>{c.titulo}</h3><p>{c.texto}</p><div class="meta">{c.meta}</div></a>
+      ))}
+    </div>
+    <ul class="next-steps" style="margin-top:1.4rem;">
+      <li><a href="/lenguaje">Lenguaje</a></li>
+      <li><a href="/arquitectura">Arquitectura</a></li>
+      <li><a href="/ejemplos">Ejemplos</a></li>
+      <li><a href="/estado">Estado</a></li>
+      <li><a href="/roadmap">Roadmap</a></li>
+      <li><a href="/novedades">Novedades</a></li>
+    </ul>
+  </section>
 </Base>
