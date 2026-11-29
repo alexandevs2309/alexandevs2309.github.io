@@ -23,12 +23,13 @@ si n % 2 == 0 {
 };
 const porDefecto = ejemplos['Funciones'];
 const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
+const EJECUCION_ACTIVA = !!import.meta.env.PUBLIC_PLAYGROUND_API;
 ---
-<Base titulo="Playground" descripcion="Editor interactivo de BASILISCO en el navegador. Ejecución real pendiente del runtime web (WASM).">
+<Base titulo="Playground" descripcion="Editor interactivo de BASILISCO en el navegador. La ejecución real en el navegador está próximamente.">
   <div class="page-head">
     <div class="hero-eyebrow">Playground</div>
     <h1>Prueba BASILISCO en el navegador</h1>
-    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución usa una API que corre el CLI real de BASILISCO; si el servidor no está disponible, se indica en el panel de salida.</p>
+    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución real está <strong>próximamente</strong>; mientras tanto, explora los ejemplos y ejecuta localmente con el CLI.</p>
   </div>
 
   <div class="panel" style="padding:0; overflow:hidden;">
@@ -40,7 +41,11 @@ const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
         </select>
       </div>
       <div class="pg-toolbar-right">
-        <button class="btn" type="button" id="pg-ejecutar">Ejecutar</button>
+        {EJECUCION_ACTIVA ? (
+          <button class="btn" type="button" id="pg-ejecutar">Ejecutar</button>
+        ) : (
+          <span class="pg-badge" title="La ejecución en el navegador llegará pronto">Próximamente</span>
+        )}
         <button class="btn ghost" type="button" id="pg-compartir">Compartir</button>
         <button class="btn ghost" type="button" id="pg-restablecer">Restablecer</button>
       </div>
@@ -53,7 +58,7 @@ const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
       <div class="pg-pane pg-out">
         <div class="pg-pane-head">SALIDA / DIAGNÓSTICOS</div>
         <div style="padding:1rem;">
-          <p id="pg-estado" class="pg-estado">Listo. Pulsa Ejecutar (requiere la API de ejecución).</p>
+          <p id="pg-estado" class="pg-estado">{EJECUCION_ACTIVA ? 'Listo. Pulsa Ejecutar.' : 'La ejecución en el navegador está próximamente. Ejecuta localmente con el CLI.'}</p>
           <pre id="pg-salida" class="pg-salida" hidden></pre>
         </div>
       </div>
@@ -71,6 +76,7 @@ const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
 <style is:global>
   .pg-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
   .pg-toolbar-left, .pg-toolbar-right { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .pg-badge { display: inline-flex; align-items: center; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; letter-spacing: .02em; }
   .pg-pane { min-height: 320px; }
   .pg-pane:first-child { border-right: 1px solid var(--border); }
   .pg-pane-head { padding: .6rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; }
