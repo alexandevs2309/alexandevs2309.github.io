@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Error handling" descripcion="Diagnostics, common errors and experimental capture in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Error handling</h1>
+    <p class="docs-lead">BASILISCO reports failures with context and offers runtime error capture as an experimental extension.</p>
+  </div>
+
+  <h2>Diagnostics <span class="tag ok">Guaranteed</span></h2>
+  <p>Errors indicate file, line, column and cause (e.g. division by zero, overflow, incompatible types, out-of-range indexes).</p>
+  <Codigo codigo={`archivo.bsk: error de ejecución [2:1]: división entre cero`} titulo="diagnostic" />
+
+  <h2>Capture with intentar/rescatar <span class="tag exp">Prototype 0.7.0</span></h2>
+  <Codigo codigo={`intentar {
+  var x: entero = 10 / 0
+} rescatar e {
+  mostrar "error: " + e
+}`} titulo="try-catch" />
+
+  <h2>Common errors</h2>
+  <ul>
+    <li>Concatenating text and number with <code>+</code> without <code>texto(...)</code>.</li>
+    <li>Reassigning <code>dato</code>/<code>const</code> or changing a variable's type.</li>
+    <li>Out-of-range indexes and invalid chained comparisons.</li>
+    <li>Exceeding the <code>mientras</code> iteration limit (prototype protection).</li>
+  </ul>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/manejo-de-errores">Ver en español →</a></p>
+</Base>

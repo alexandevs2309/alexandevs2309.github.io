@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Projects and packages" descripcion="Project structure, manifest, modules and local package management in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Tools and ecosystem</div>
+    <h1>Projects and packages</h1>
+    <p class="docs-lead">Code organization across multiple files, project manifest and local dependency resolution with a reproducible lock.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> modules, manifest and local package manager implemented and verified (Phase 12, closed). Remote distribution and the <code>.bpk</code> format are covered in <a href="/docs/registro-remoto">Remote registry and BPK</a> (Spanish).</p></div>
+
+  <h2>Projects and manifest</h2>
+  <p>Projects are created with the CLI and use a <code>basilisco.toml</code> manifest with fields like <code>nombre</code>, <code>version</code> and <code>entrada</code>. Running without a file can use the project entry.</p>
+  <Codigo codigo={`basilisco nuevo proyecto mi_app
+basilisco run`} titulo="project" />
+
+  <h2>Modules</h2>
+  <p>Code is split into files and imported with <code>usar</code>. Exported symbols are marked with <code>publico</code>.</p>
+  <Codigo codigo={`# lib.bsk
+publico funcion doble(n) { retornar n * 2 }
+
+# main.bsk
+usar "lib.bsk" como lib
+mostrar lib.doble(5)`} titulo="modules" />
+
+  <h2>Local packages</h2>
+  <ul>
+    <li>Resolution from configured paths and local folders like <code>paquetes/</code> or <code>vendor/</code>.</li>
+    <li>Generation of <code>basilisco.lock</code> for local and remote dependencies, with SHA-256 checksum and verification status.</li>
+    <li>Commands: <code>basilisco add</code>, <code>basilisco update</code>, <code>basilisco instalar</code>, <code>basilisco paquetes</code>.</li>
+  </ul>
+
+  <h2>Remote registry (real surface)</h2>
+  <p>The CLI exposes registry and publish commands: <code>publish</code>, <code>registry</code>, <code>login</code>, <code>logout</code>, <code>whoami</code>, <code>search</code>, <code>info</code>, <code>instalar-remoto</code>.</p>
+  <div class="callout"><span class="callout-icon">⚠️</span><p><strong>Not production by default:</strong> the remote registry has been verified in isolation (isolated PostgreSQL). There is no guaranteed productive public service. <code>publish</code> generates a local BPK; remote HTTP publishing is not enabled in the CLI.</p></div>
+
+  <h2>Remote distribution</h2>
+  <p>Remote authenticity is <strong>fail-closed</strong> and installation is reproducible from the lock. The <code>.bpk</code> format, Ed25519 signatures and the registry protocol are documented in <a href="/docs/registro-remoto">Remote registry and BPK</a> (Spanish).</p>
+  <p><span class="tag exp">Prototype 0.7.0</span> · Reproducible lock · <span class="tag pl">Remote publishing to be confirmed</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/proyectos-y-paquetes">Ver en español →</a></p>
+</Base>

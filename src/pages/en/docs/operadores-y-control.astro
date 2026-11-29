@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Operators and control flow" descripcion="Operators, conditionals and loops in BASILISCO with guaranteed and experimental scope.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Operators and control flow</h1>
+    <p class="docs-lead">Expressions, precedence, conditions and repetition structures available in the prototype.</p>
+  </div>
+
+  <h2>Operators</h2>
+  <ul>
+    <li><strong>Arithmetic:</strong> <code>+ - * / %</code> (integer division truncates toward zero).</li>
+    <li><strong>Comparison:</strong> <code>== != &lt; &lt;= &gt; &gt;=</code> return <code>logico</code>.</li>
+    <li><strong>Logical:</strong> <code>y</code>, <code>o</code>, <code>no</code> with short-circuit.</li>
+  </ul>
+
+  <h2>Conditionals <span class="tag ok">Guaranteed</span></h2>
+  <Codigo codigo={`si edad >= 18 {
+  mostrar "mayor de edad"
+} sino {
+  mostrar "menor de edad"
+}`} titulo="if-else" />
+
+  <h2>Loops</h2>
+  <div class="grid-2">
+    <div class="panel"><h3><code>mientras</code> <span class="tag ok">Guaranteed</span></h3><p>Repeats while the condition is true. The prototype imposes an iteration limit as an implementation safeguard.</p></div>
+    <div class="panel"><h3><code>para cada</code> and ranges <span class="tag exp">Prototype 0.7.0</span></h3><p>Iteration over collections and ranges (<code>..</code>, <code>..=</code>), with <code>romper</code>/<code>continuar</code> outside the v0.4 profile.</p></div>
+  </div>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/operadores-y-control">Ver en español →</a></p>
+</Base>

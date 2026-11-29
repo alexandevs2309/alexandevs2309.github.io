@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Standard library" descripcion="Built-in functions and library capabilities in BASILISCO, with maturity status.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Ecosystem</div>
+    <h1>Standard library</h1>
+    <p class="docs-lead">Set of known built-in functions of the prototype. Most are considered experimental extensions outside the v0.4 profile.</p>
+  </div>
+
+  <h2>Output <span class="tag ok">Guaranteed</span></h2>
+  <p><code>mostrar</code> and <code>mostrar_sin_salto</code> to print values.</p>
+
+  <h2>Text and conversions <span class="tag exp">Prototype 0.7.0</span></h2>
+  <ul>
+    <li><code>longitud</code>, <code>mayusculas</code>, <code>minusculas</code>, <code>recortar</code>, <code>contiene</code>, <code>subcadena</code>, <code>reemplazar</code>, <code>dividir</code>, <code>unir</code>, etc.</li>
+    <li><code>texto(valor)</code>, <code>a_entero</code>, <code>a_decimal</code>, <code>a_real</code>.</li>
+  </ul>
+  <Codigo codigo={`mostrar texto(42)
+mostrar mayusculas("hola")`} titulo="stdlib" />
+
+  <h2>Collections <span class="tag exp">Prototype 0.7.0</span></h2>
+  <p><code>agregar</code>, <code>eliminar</code>, <code>contiene</code>, <code>invertir</code>, <code>ordenar</code> (per prototype availability).</p>
+
+  <h2>Concurrency <span class="tag exp">Prototype 0.7.0</span></h2>
+  <p>Tasks and FIFO channels: <code>iniciar_tarea</code>, <code>esperar_tarea</code>, <code>crear_canal</code>, <code>enviar</code>, <code>recibir</code>, <code>cerrar_canal</code>. See <a href="/en/docs/concurrencia">Concurrency</a>.</p>
+
+  <h2>Other areas</h2>
+  <p>Files, standard input, math, date/time, environment and higher-order are documented as prototype capabilities with signatures subject to evolution. The per-engine availability matrix (Tree-Walk/VM/Native/WASM) is documented in the language repository.</p>
+  <div class="callout"><span class="callout-icon">◆</span><p>stdlib parity across engines is not total: native/WASM have capacity limitations per the official matrix.</p></div>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/biblioteca-estandar">Ver en español →</a></p>
+</Base>
