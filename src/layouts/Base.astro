@@ -114,10 +114,6 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     (function () {
       var wrap = document.getElementById('nav-search');
       if (!wrap) return;
-      ['doc-version-nav', 'doc-version-side'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener('change', function () { if (el.value !== '0.7.0') window.location.href = '/versiones'; });
-      });
       var input = wrap.querySelector('input');
       var box = wrap.querySelector('.nav-search-results');
       var data = null, loading = false;
@@ -222,6 +218,10 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
 
   <script is:inline>
     (function () {
+      ['doc-version-nav', 'doc-version-side'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', function () { if (el.value !== '0.7.0') window.location.href = '/versiones'; });
+      });
       var toggle = document.getElementById('theme-toggle');
       if (!toggle) return;
       var sync = function () {
