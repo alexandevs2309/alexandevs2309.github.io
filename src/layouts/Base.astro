@@ -64,12 +64,12 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'BASILISCO', alternateName: 'Basilisco', url: site, inLanguage: 'es' },
+    { '@type': 'WebSite', name: 'BASILISCO', alternateName: 'Basilisco', url: site, inLanguage: en ? 'en' : 'es' },
     {
       '@type': 'SoftwareSourceCode',
       name: 'BASILISCO',
       alternateName: 'Basilisco',
-      description: 'Lenguaje de programación con sintaxis en español, desarrollado en Rust.',
+      description: en ? 'Programming language with Spanish syntax, developed in Rust.' : 'Lenguaje de programación con sintaxis en español, desarrollado en Rust.',
       version: '0.7.0',
       license: 'https://opensource.org/licenses/Apache-2.0',
       programmingLanguage: 'Rust',
@@ -89,7 +89,8 @@ const jsonld = {
   <link rel="canonical" href={canonicalUrl}>
   <meta property="og:title" content={full}>
   <meta property="og:description" content={descripcion}>
-  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale" content={en ? 'en_US' : 'es_ES'}>
+  <meta property="og:locale:alternate" content={en ? 'es_ES' : 'en_US'}>
   <meta property="og:type" content="website">
   <meta property="og:image" content={new URL('/basil.jpeg', Astro.site).toString()}>
   <meta name="twitter:card" content="summary">
@@ -117,7 +118,7 @@ const jsonld = {
   <a class="skip" href="#c">{t.skip}</a>
 
   <div class="aviso" role="status">
-    BASILISCO · Prototipo 0.7.0 · Código abierto (Apache-2.0)
+    {en ? 'BASILISCO · Prototype 0.7.0 · Open source (Apache-2.0)' : 'BASILISCO · Prototipo 0.7.0 · Código abierto (Apache-2.0)'}
   </div>
 
   <header>
@@ -126,7 +127,7 @@ const jsonld = {
         <svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2.5 27.5 9V23L16 29.5 4.5 23V9Z"/><path d="M20.5 11.5C18 9.5 13 9.8 13 12.8c0 2.4 6 2 6 4.8 0 2.8-5 3.1-7.5 1.2"/><circle cx="20.4" cy="11.2" r="1.1" fill="currentColor" stroke="none"/></svg>
         <span>Basilisco</span>
       </a>
-      <nav aria-label="Principal">
+      <nav aria-label={en ? 'Main' : 'Principal'}>
         {nav.map(([href, label]) => (
           <a href={L(href)} aria-current={activo(href) ? 'page' : undefined}>{label}</a>
         ))}
@@ -261,7 +262,7 @@ const jsonld = {
   </footer>
 
   <div class="corner-tools">
-    <select id="doc-version-nav" class="doc-select" aria-label="Versión de la documentación">
+    <select id="doc-version-nav" class="doc-select" aria-label={en ? 'Documentation version' : 'Versión de la documentación'}>
       <option value="0.7.0">v0.7.0</option>
       <option value="0.6.0">v0.6.0</option>
     </select>
@@ -290,13 +291,32 @@ const jsonld = {
       });
     })();
 
+    if (document.documentElement.lang === 'en') {
+      document.querySelectorAll('.anot-copy').forEach(function (b) {
+        if ((b.getAttribute('aria-label') || '') === 'Copiar código') b.setAttribute('aria-label', 'Copy code');
+        if (b.textContent.trim() === 'Copiar') b.textContent = 'Copy';
+      });
+      document.querySelectorAll('.code-window[role="region"]').forEach(function (w) {
+        var l = w.getAttribute('aria-label') || '';
+        if (l.indexOf('Código:') === 0) w.setAttribute('aria-label', 'Code: ' + l.slice(7));
+      });
+      document.querySelectorAll('.anot[role="region"]').forEach(function (a) {
+        if ((a.getAttribute('aria-label') || '') === 'Bloque de código con anotaciones') a.setAttribute('aria-label', 'Annotated code block');
+        var cap = a.querySelector('caption');
+        if (cap && cap.textContent.indexOf('Código Basilisco') === 0) cap.textContent = 'Basilisco code with line-by-line explanation';
+        var ths = a.querySelectorAll('thead th');
+        var map = { 'Línea': 'Line', 'Código': 'Code', 'Explicación': 'Explanation' };
+        ths.forEach(function (th) { var k = th.textContent.trim(); if (map[k]) th.textContent = map[k]; });
+      });
+    }
+
     document.querySelectorAll('.anot-copy').forEach(btn => {
       btn.addEventListener('click', () => {
         var code = btn.getAttribute('data-code') || '';
         if (!navigator.clipboard || !navigator.clipboard.writeText) return;
         navigator.clipboard.writeText(code).then(() => {
           const orig = btn.textContent;
-          btn.textContent = '✓ Copiado';
+          btn.textContent = document.documentElement.lang === 'en' ? '✓ Copied' : '✓ Copiado';
           setTimeout(() => (btn.textContent = orig), 1600);
         }).catch(() => {});
       });
