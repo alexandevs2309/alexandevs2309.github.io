@@ -155,6 +155,7 @@ header {
 .header-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding: .85rem 1.5rem; }
 .logo { display: inline-flex; align-items: center; gap: .6rem; font: 700 1.15rem 'Sora', sans-serif; letter-spacing: -.03em; color: var(--text); text-decoration: none; }
 .logo img { width: 34px; height: 34px; object-fit: contain; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); }
+.logo-mark { width: 34px; height: 34px; flex: 0 0 auto; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent-soft)); }
 .logo span { color: var(--text); }
 header nav { display: flex; flex-wrap: wrap; gap: .2rem; margin-left: auto; }
 header nav a { color: var(--muted); text-decoration: none; font: 500 .9rem 'Inter', sans-serif; padding: .45rem .75rem; border-radius: var(--r-sm); }
