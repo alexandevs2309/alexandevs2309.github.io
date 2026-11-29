@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Interoperability and FFI" descripcion="BASILISCO C ABI/FFI bridge: prototype capabilities, example and limitations.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Tools and ecosystem</div>
+    <h1>Interoperability and FFI</h1>
+    <p class="docs-lead">Interoperability with C shared libraries via a C ABI/FFI bridge, implemented and verified on Tree-Walk and VM (Phase 11).</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Implemented (C ABI subset).</strong> Supported on Tree-Walk and VM with verified parity. Native/WASM backend: explicit rejection <code>BAS-7124</code>. Verified platform: Linux x86_64.</p></div>
+
+  <h2>Available functions</h2>
+  <ul>
+    <li><code>cargar_ffi(ruta)</code> — loads a shared library and returns an id.</li>
+    <li><code>llamar_ffi(lib, "simbolo", [args], "tipo_retorno")</code> — invokes a C function.</li>
+    <li><code>descargar_ffi(lib)</code> — frees the loaded library.</li>
+  </ul>
+
+  <h2>Types and conversions</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Arguments</h3><p><code>entero</code>→int64, <code>real</code>/<code>decimal</code>→double, <code>texto</code>→const char* (UTF-8).</p></div>
+    <div class="panel"><h3>Returns</h3><p><code>entero</code>, <code>logico</code>, <code>real</code>, <code>decimal</code>, <code>texto</code>, <code>nulo</code>/void.</p></div>
+  </div>
+
+  <h2>Illustrative example</h2>
+  <Codigo codigo={`sea lib = cargar_ffi("./libejemplo.so")
+sea total = llamar_ffi(lib, "sumar", [20, 22], "entero")
+mostrar total   # 42 (if the library is compatible)
+descargar_ffi(lib)`} titulo="ffi" />
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li>No callbacks from C into BASILISCO.</li>
+    <li>No C struct support or variadic arguments.</li>
+    <li>Types and memory ownership must respect the contract expected by the C function.</li>
+    <li>Availability and behaviour depend on the platform/library used.</li>
+  </ul>
+  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">Only Linux x86_64 verified</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/interoperabilidad-ffi">Ver en español →</a></p>
+</Base>

@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Execution and engines" descripcion="BASILISCO execution architecture: pipeline, HIR/MIR, Tree-Walk and VM engines, and native/WASM backends.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Architecture</div>
+    <h1>Execution and engines</h1>
+    <p class="docs-lead">How BASILISCO 0.7.0 runs: verified compilation pipeline, two engines with parity and experimental backends.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> architecture implemented and verified (Phases 00–13 closed). Default execution on VM (MIR) and Tree-Walk, with observable parity verified on the supported subset.</p></div>
+
+  <h2>Compilation pipeline</h2>
+  <p><code>.bsk</code> code goes through lexer → parser → AST → semantic analysis → HIR → MIR, with verifiers on HIR and MIR acting as a <em>gate</em> before executing or compiling. Verification errors are terminal and do not fall back to Tree-Walk.</p>
+  <div class="grid-2">
+    <div class="panel"><h3>HIR/MIR verification</h3><p>Type, return, CFG/reachability and well-formedness checks. Diagnostics with <code>HIR0xx</code>/<code>MIR0xx</code> codes.</p></div>
+    <div class="panel"><h3>No verification fallback</h3><p>A verification failure is not degraded to another engine: it propagates as an error with location.</p></div>
+  </div>
+
+  <h2>Engines</h2>
+  <ul>
+    <li><strong>Tree-Walk:</strong> reference interpreter over the AST.</li>
+    <li><strong>VM (MIR):</strong> bytecode virtual machine; default engine for full program execution.</li>
+    <li><strong>TW↔VM parity:</strong> differential contract verified on the supported subset (same results or same normalized diagnostics).</li>
+  </ul>
+
+  <h2>Backends</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Native <span class="tag exp">Prototype 0.7.0</span></h3><p>Native backend with first-class functions and closures in a subset; partial native↔VM parity. Nominal capabilities/FFI may be rejected with <code>BAS-7124</code>.</p></div>
+    <div class="panel"><h3>WebAssembly <span class="tag exp">Prototype 0.7.0</span></h3><p>Experimental WASM backend with per-capability support. Unsupported nominals and concurrency are explicitly rejected (<code>BAS-7124</code>).</p></div>
+  </div>
+
+  <h2>Capability layers</h2>
+  <p>Each capability is classified by layer: semantics/types, HIR/MIR, codegen and execution. A capability may be semantically valid and still unsupported on a backend, in which case it is cleanly rejected.</p>
+  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">Native/WASM partial</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/ejecucion-y-motores">Ver en español →</a></p>
+</Base>
