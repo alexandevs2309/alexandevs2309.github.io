@@ -22,12 +22,13 @@ si n % 2 == 0 {
 }`,
 };
 const porDefecto = ejemplos['Funciones'];
+const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
 ---
 <Base titulo="Playground" descripcion="Editor interactivo de BASILISCO en el navegador. Ejecución real pendiente del runtime web (WASM).">
   <div class="page-head">
     <div class="hero-eyebrow">Playground</div>
     <h1>Prueba BASILISCO en el navegador</h1>
-    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución real se habilitará al integrar el runtime web (WASM); mientras tanto, esta interfaz no simula resultados.</p>
+    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución usa una API que corre el CLI real de BASILISCO; si el servidor no está disponible, se indica en el panel de salida.</p>
   </div>
 
   <div class="panel" style="padding:0; overflow:hidden;">
@@ -39,7 +40,7 @@ const porDefecto = ejemplos['Funciones'];
         </select>
       </div>
       <div class="pg-toolbar-right">
-        <button class="btn s" type="button" disabled title="Ejecución pendiente del runtime WASM">Ejecutar</button>
+        <button class="btn" type="button" id="pg-ejecutar">Ejecutar</button>
         <button class="btn ghost" type="button" id="pg-compartir">Compartir</button>
         <button class="btn ghost" type="button" id="pg-restablecer">Restablecer</button>
       </div>
@@ -52,15 +53,8 @@ const porDefecto = ejemplos['Funciones'];
       <div class="pg-pane pg-out">
         <div class="pg-pane-head">SALIDA / DIAGNÓSTICOS</div>
         <div style="padding:1rem;">
-          <div class="callout" style="margin:0;">
-            <span class="callout-icon">🚧</span>
-            <p><strong>Runtime no integrado.</strong> La ejecución en el navegador se habilitará cuando el motor WASM esté disponible. Esta interfaz no simula compilación ni resultados.</p>
-          </div>
-          <ul class="list-clean" style="margin-top:1rem;">
-            <li><strong>Estado:</strong> integración en progreso</li>
-            <li><strong>Capacidades previstas:</strong> ejecutar, stdin, diagnósticos, compartir, múltiples archivos</li>
-            <li><strong>Alternativa:</strong> usa la CLI local cuando esté disponible</li>
-          </ul>
+          <p id="pg-estado" class="pg-estado">Listo. Pulsa Ejecutar (requiere la API de ejecución).</p>
+          <pre id="pg-salida" class="pg-salida" hidden></pre>
         </div>
       </div>
     </div>
@@ -82,10 +76,12 @@ const porDefecto = ejemplos['Funciones'];
   .pg-pane-head { padding: .6rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; }
   .pg-editor { width: 100%; min-height: 300px; resize: vertical; border: 0; outline: 0; background: var(--code-bg); color: var(--code-fg); padding: 1rem 1.2rem; font: .9rem/1.7 'JetBrains Mono', monospace; tab-size: 2; }
   .pg-out { background: var(--code-bg-2); }
+  .pg-estado { color: var(--muted); font-size: .88rem; margin: 0; }
+  .pg-salida { margin: .6rem 0 0; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .8rem 1rem; font: .86rem/1.6 'JetBrains Mono', monospace; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
   @media (max-width: 720px) { .pg-pane:first-child { border-right: 0; border-bottom: 1px solid var(--border); } }
 </style>
 
-<script is:inline>
+<script is:inline define:vars={{ API }}>
   (function () {
     var editor = document.getElementById('pg-editor');
     var sel = document.getElementById('pg-ejemplo');
@@ -109,6 +105,27 @@ const porDefecto = ejemplos['Funciones'];
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function () { btnShare.textContent = '✓ Enlace copiado'; setTimeout(function () { btnShare.textContent = 'Compartir'; }, 1600); }).catch(function () {});
       }
+    });
+    var btnRun = document.getElementById('pg-ejecutar');
+    var estado = document.getElementById('pg-estado');
+    var salida = document.getElementById('pg-salida');
+    if (btnRun) btnRun.addEventListener('click', function () {
+      estado.textContent = 'Ejecutando…';
+      salida.hidden = true;
+      fetch(API + '/ejecutar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: editor.value })
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) { estado.textContent = 'Error: ' + (res.j.error || 'no se pudo ejecutar'); return; }
+          var out = (res.j.stdout || '') + (res.j.stderr ? (res.j.stdout ? '\n' : '') + res.j.stderr : '');
+          salida.textContent = out || '(sin salida)';
+          salida.hidden = false;
+          estado.textContent = 'Código de salida: ' + res.j.code;
+        })
+        .catch(function () { estado.textContent = 'No se pudo conectar con la API de ejecución (' + API + ').'; });
     });
     if (location.hash && location.hash.length > 1) {
       try { editor.value = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
