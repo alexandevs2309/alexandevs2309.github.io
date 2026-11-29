@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Standard library" descripcion="BASILISCO standard library reference: status, known areas and maturity level.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Resources</div>
+    <h1>Standard library reference</h1>
+    <p class="docs-lead">Indicative index of known built-in capabilities of the prototype. No invented full signatures: detail is documented with the available evidence level.</p>
+  </div>
+
+  <div class="panel">
+    <div class="mono-label">Status</div>
+    <h2 style="margin-top:.4rem;">Small, evolving library</h2>
+    <p>The v0.4 profile guarantees basic output; many built-in functions exist as experimental prototype extensions and may change.</p>
+    <p><span class="tag ok">Output (v0.4)</span> <span class="tag exp">Experimental extensions</span></p>
+  </div>
+
+  <section class="section-head"><h2>Known areas</h2></section>
+  <div class="grid-3">
+    <div class="panel"><h3>Text</h3><p><code>longitud</code>, <code>mayusculas</code>, <code>minusculas</code>, <code>recortar</code>, <code>contiene</code>, <code>subcadena</code>, <code>reemplazar</code>, <code>dividir</code>, <code>unir</code>.</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Conversions</h3><p><code>texto</code>, <code>a_entero</code>, <code>a_decimal</code>, <code>a_real</code>.</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Collections</h3><p><code>agregar</code>, <code>eliminar</code>, <code>contiene</code>, <code>invertir</code>, <code>ordenar</code> (per prototype).</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Files and I/O</h3><p>File operations and read/write documented as extensions.</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Math, date, environment</h3><p>Utilities like <code>abs</code>, <code>min/max</code>, <code>raiz</code>, date/time and environment functions.</p><p><span class="tag exp">Experimental</span></p></div>
+    <div class="panel"><h3>Higher-order and concurrency</h3><p><code>map</code>, <code>filtrar</code>, <code>reducir</code>, <code>iniciar_tarea</code>, <code>esperar_tarea</code> in prototype state.</p><p><span class="tag exp">Experimental</span></p></div>
+  </div>
+
+  <section class="section-head"><h2>Detailed reference</h2></section>
+  <div class="grid-2">
+    <a class="link-card" href="/en/docs/biblioteca-estandar"><h3>Chapter: Standard library</h3><p>Documentation summary within the multi-page guide.</p><div class="meta">Open chapter →</div></a>
+    <a class="link-card" href="/ejemplos"><h3>Examples</h3><p>Practical use of language features and extensions in context.</p><div class="meta">View examples →</div></a>
+  </div>
+
+  <div class="callout"><span class="callout-icon">◆</span><p>Availability may vary by prototype version/capability. No parity is assumed with standard libraries of mature languages.</p></div>
+</Base>

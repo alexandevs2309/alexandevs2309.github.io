@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="About Basilisco" descripcion="What BASILISCO is, the prototype's status and how to follow the project.">
+  <div class="page-head">
+    <div class="hero-eyebrow">About</div>
+    <h1>About BASILISCO</h1>
+  </div>
+
+  <div class="two-col about-intro" style="margin-bottom:2rem">
+    <p style="font-size:1.1rem;color:var(--muted);max-width:56ch">
+      BASILISCO is an open source programming language with Spanish syntax.
+      It exists to lower the language barrier for those who learn and program
+      in Spanish, without giving up rigour. The v0.4 profile defines a
+      guaranteed reference subset; the implemented 0.7.0 prototype goes well beyond.
+    </p>
+    <img src="/mascota-hero.jpg" alt="" class="img-deco" style="width:180px;height:180px;object-fit:contain;border-radius:50%">
+  </div>
+
+  <h2>The project in brief</h2>
+  <div class="about-grid">
+    <div class="about-card"><h3>Implementation</h3><p>Interpreter written in Rust. The version declared in the manifest is <code>0.7.0</code>.</p></div>
+    <div class="about-card"><h3>Code license</h3><p>Apache-2.0 for the repository code; the license grants no rights over the BASILISCO mark.</p></div>
+    <div class="about-card"><h3>Availability</h3><p>Open source on GitHub (Apache-2.0). Install with <code>cargo install</code>.</p></div>
+  </div>
+
+  <div class="about-actions" aria-label="Next steps">
+    <a class="btn" href="/en/docs/instalacion">View availability</a>
+    <a class="btn s" href="/estado">Check scope</a>
+    <a class="btn ghost" href="/ejemplos">Try examples</a>
+  </div>
+
+  <h2>Current scope</h2>
+  <p>The v0.4 profile documents a guaranteed reference subset. The 0.7.0 prototype adds advanced types, generics, structs/enums/traits, concurrency, FFI, packages/remote registry and tooling; its limits are detailed in the status.</p>
+  <p><a class="text-link" href="/estado">View status, extensions and what is out of scope →</a></p>
+
+  <h2>The name</h2>
+  <p>BASILISCO takes its name from the mythical crowned reptile and is the name of the language and the project.</p>
+
+  <h2>Philosophy</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">🌱</div>
+      <h3>Evidence over promises</h3>
+      <p>What works is tested. What does not, is not claimed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🎓</div>
+      <h3>Learn in Spanish</h3>
+      <p>The goal is to reduce the language barrier.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔍</div>
+      <h3>Honesty</h3>
+      <p>Nothing is promised that cannot be demonstrated.</p>
+    </div>
+  </div>
+
+  <h2>Community</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">📖</div>
+      <h3>Read the code</h3>
+      <p>Public documentation describes the guaranteed profile and known experimental capabilities.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🐛</div>
+      <h3>Public channels</h3>
+      <p>For now there is no announced public support or issue-reporting channel.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">💬</div>
+      <h3>Follow the project</h3>
+      <p>Follow channels will be announced when available.</p>
+    </div>
+  </div>
+</Base>
