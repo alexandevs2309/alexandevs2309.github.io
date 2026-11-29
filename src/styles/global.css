@@ -147,15 +147,13 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 /* Header */
 header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   border-bottom: 1px solid var(--border);
 }
 .header-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; padding: .85rem 1.5rem; }
 .logo { display: inline-flex; align-items: center; gap: .6rem; font: 700 1.15rem 'Sora', sans-serif; letter-spacing: -.03em; color: var(--text); text-decoration: none; }
 .logo img { width: 34px; height: 34px; object-fit: contain; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); }
-.logo-mark { width: 34px; height: 34px; flex: 0 0 auto; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent-soft)); }
+.logo-mark { width: 34px; height: 34px; flex: 0 0 auto; color: var(--accent); }
 .logo span { color: var(--text); }
 header nav { display: flex; flex-wrap: wrap; gap: .2rem; margin-left: auto; }
 header nav a { color: var(--muted); text-decoration: none; font: 500 .9rem 'Inter', sans-serif; padding: .45rem .75rem; border-radius: var(--r-sm); }
@@ -233,7 +231,7 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 
 /* Docs layout / TOC (preserve existing classes) */
 .reading-progress { position: fixed; inset: 0 0 auto; z-index: 110; height: 3px; background: transparent; pointer-events: none; }
-.reading-progress span { display: block; width: var(--reading-progress, 0%); height: 100%; background: var(--grad-accent); }
+.reading-progress span { display: block; width: 100%; transform-origin: left center; transform: scaleX(0); height: 100%; background: var(--grad-accent); will-change: transform; }
 .docs-page-head { padding: 3rem 0 2rem; }
 .docs-lead { color: var(--muted); max-width: 62ch; font-size: 1.08rem; margin-top: 1rem; line-height: 1.65; }
 .docs-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1.35rem; }
@@ -444,7 +442,7 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 
 /* Docs 3-column layout + on-page toc */
 .reading-progress { height: 3px; }
-.reading-progress span { width: 0%; transition: width .08s linear; }
+.reading-progress span { transform-origin: left center; transition: transform .08s linear; }
 .docs-layout--with-toc { align-items: start; }
 .docs-onpage { display: none; }
 .docs-onpage-inner { position: sticky; top: 5.5rem; max-height: calc(100vh - 6.5rem); overflow: auto; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); padding: .8rem .7rem; }
