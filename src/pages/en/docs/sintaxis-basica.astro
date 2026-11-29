@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Basic syntax" descripcion="Basic BASILISCO syntax elements: statements, blocks, identifiers and style.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Basic syntax</h1>
+    <p class="docs-lead">Foundations of BASILISCO code structure observed and documented in the prototype.</p>
+  </div>
+
+  <h2>Program structure</h2>
+  <p>A program is a sequence of statements and expressions. Blocks are delimited with braces <code>{'{ }'}</code> and create scopes.</p>
+  <Codigo codigo={`sea mensaje = "Hola"
+si verdadero {
+  mostrar mensaje
+}`} titulo="structure" />
+
+  <h2>Statements and expressions</h2>
+  <ul>
+    <li><strong>Declarations:</strong> <code>sea</code>, <code>var</code>, <code>dato</code>, <code>const</code> (extension).</li>
+    <li><strong>Control:</strong> <code>si</code>, <code>sino</code>, <code>mientras</code> (v0.4 profile); <code>para cada</code> and ranges as experimental extension.</li>
+    <li><strong>Functions:</strong> <code>funcion</code> and <code>retornar</code>.</li>
+    <li><strong>Output:</strong> <code>mostrar</code>, <code>mostrar_sin_salto</code>.</li>
+  </ul>
+
+  <h2>Keywords (summary)</h2>
+  <p>Includes: <code>sea</code>, <code>var</code>, <code>dato</code>, <code>const</code>, <code>si</code>, <code>sino</code>, <code>mientras</code>, <code>funcion</code>, <code>retornar</code>, <code>mostrar</code>, <code>verdadero</code>, <code>falso</code>, <code>nulo</code>, <code>y</code>, <code>o</code>, <code>no</code>, among others documented in the reference.</p>
+
+  <h2>Ranges and extensions</h2>
+  <p>Ranges <code>a..b</code> and <code>a..=b</code> are documented as valid use in <code>para cada</code> (experimental extension outside the v0.4 profile).</p>
+  <p><span class="tag ok">Guaranteed</span> · <span class="tag exp">Prototype 0.7.0</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/sintaxis-basica">Ver en español →</a></p>
+</Base>

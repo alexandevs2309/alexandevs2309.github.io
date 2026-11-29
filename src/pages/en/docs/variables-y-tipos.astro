@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Variables and types" descripcion="Declarations, mutability, primitive types, collections and conversions in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Variables and types</h1>
+    <p class="docs-lead">Variable model and type system documented for the prototype and the v0.4 profile.</p>
+  </div>
+
+  <h2>Declarations</h2>
+  <Codigo codigo={`sea edad = 25               # mutable, inferred type
+var precio: decimal = 9.99  # mutable, required type
+dato pi: real = 3.1416e0    # immutable, required type
+# const is a prototype extension`} titulo="variables" />
+
+  <h2>Base types</h2>
+  <div class="grid-3">
+    <div class="panel"><h3>Numeric</h3><p><code>entero</code> (64-bit), <code>decimal</code> (fixed point), <code>real</code> (IEEE 754).</p></div>
+    <div class="panel"><h3>Boolean and null</h3><p><code>logico</code> (<code>verdadero</code>/<code>falso</code>) and <code>nulo</code>.</p></div>
+    <div class="panel"><h3>Text and collections</h3><p><code>texto</code>, <code>arreglo&lt;T,N&gt;</code>, <code>lista&lt;T&gt;</code>.</p></div>
+  </div>
+
+  <h2>Conversions and rules</h2>
+  <ul>
+    <li>Limited implicit conversions: <code>entero → decimal</code> and <code>entero → real</code>.</li>
+    <li>No implicit conversion between <code>decimal</code> and <code>real</code>, nor from number to <code>texto</code>.</li>
+    <li>The type is fixed at declaration; reassigning an incompatible type or an immutable variable is an error.</li>
+  </ul>
+  <h2>Nominal and generic types</h2>
+  <p>Prototype 0.7.0 adds user-defined nominal types (<code>estructura</code>, <code>enumeracion</code>) and generic functions with type parameters and inference. See <a href="/docs/tipos-avanzados">Advanced types and generics</a> and <a href="/docs/structs-enums-traits">Structs, enums and traits</a> (Spanish).</p>
+  <p><span class="tag ok">Guaranteed (v0.4)</span> · <span class="tag exp">Prototype 0.7.0</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/variables-y-tipos">Ver en español →</a></p>
+</Base>

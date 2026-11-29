@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Functions" descripcion="Functions in BASILISCO: declaration, parameters, return, recursion and experimental features.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Functions</h1>
+    <p class="docs-lead">Definition and use of functions per the guaranteed profile and prototype extensions.</p>
+  </div>
+
+  <h2>Define and call</h2>
+  <Codigo codigo={`funcion saludar(nombre) {
+  retornar "hola, " + nombre
+}
+mostrar saludar("Ana")`} titulo="function" />
+
+  <h2>Typing and return</h2>
+  <p>Parameters and return type can be annotated. A signature must annotate all parameters or none.</p>
+  <Codigo codigo={`funcion dividir(a: entero, b: entero) -> entero {
+  retornar a / b
+}`} titulo="typed" />
+
+  <h2>Recursion <span class="tag ok">Guaranteed</span></h2>
+  <p>Functions can call themselves; mutual recursion and forward declarations are documented within the prototype's behaviour.</p>
+
+  <h2>Generic functions <span class="tag exp">Prototype 0.7.0</span></h2>
+  <p>Functions can declare type parameters between <code>&lt; &gt;</code> and be instantiated with <code>función::&lt;tipo&gt;(...)</code> or by inference. They are resolved by monomorphization. See <a href="/docs/tipos-avanzados">Advanced types and generics</a> (Spanish).</p>
+
+  <h2>Experimental extensions <span class="tag exp">Prototype 0.7.0</span></h2>
+  <ul>
+    <li>Functions as values, passing functions as arguments.</li>
+    <li>Closures and lambdas.</li>
+    <li>Nested functions with their own scope.</li>
+  </ul>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/funciones">Ver en español →</a></p>
+</Base>
