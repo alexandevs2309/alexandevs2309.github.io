@@ -16,6 +16,8 @@ const nav = [
 ];
 const activo = (href: string) =>
   p === href || (href === '/docs' && p.startsWith('/docs/') && p !== '/docs/referencia-lenguaje');
+const editHref = 'https://github.com/alexandevs2309/nexo-site/edit/main' +
+  (p === '/docs' ? '/src/pages/docs/index.astro' : `/src/pages${p}.astro`);
 const full = titulo === 'Basilisco'
   ? 'Basilisco — Lenguaje de programación en español, desarrollado en Rust'
   : `${titulo} · Basilisco`;
@@ -72,6 +74,15 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
         ))}
       </nav>
       <div style="display:flex; gap:.4rem; align-items:center;">
+        {p.startsWith('/docs') && (
+          <div class="nav-docs-tools">
+            <select id="doc-version-nav" class="doc-select" aria-label="Versión de la documentación">
+              <option value="0.7.0">v0.7.0</option>
+              <option value="0.6.0">v0.6.0</option>
+            </select>
+            <a class="doc-edit" href={editHref} target="_blank" rel="noopener" title="Editar esta página">Editar</a>
+          </div>
+        )}
         <div class="nav-search" id="nav-search">
           <form class="nav-search-form" action="/buscar" method="get" role="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
@@ -90,6 +101,11 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
 
   <style is:global>
     .nav-search { position: relative; }
+    .nav-docs-tools { display: flex; align-items: center; gap: .4rem; }
+    .doc-select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; font: 500 .82rem 'Inter', sans-serif; }
+    .doc-edit { color: var(--muted); font-size: .82rem; text-decoration: none; padding: .3rem .4rem; border-radius: var(--r-sm); white-space: nowrap; }
+    .doc-edit:hover { color: var(--accent-light); background: rgba(128,128,128,.12); text-decoration: none; }
+    @media (max-width: 640px) { .nav-docs-tools .doc-select { display: none; } }
     .nav-search-form { display: flex; align-items: center; gap: .4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .3rem .5rem; width: clamp(6.5rem, 18vw, 12rem); }
     .nav-search-form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .nav-search-form svg { width: 15px; height: 15px; fill: none; stroke: var(--muted-2); stroke-width: 2; flex: 0 0 auto; }
@@ -111,6 +127,10 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     (function () {
       var wrap = document.getElementById('nav-search');
       if (!wrap) return;
+      ['doc-version-nav', 'doc-version-side'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', function () { if (el.value !== '0.7.0') window.location.href = '/versiones'; });
+      });
       var input = wrap.querySelector('input');
       var box = wrap.querySelector('.nav-search-results');
       var data = null, loading = false;
