@@ -1,46 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
-const ejemplo = `funcion saludar(nombre) {
+
+const ejemplos: Record<string, string> = {
+  'Hola mundo': `mostrar "Hola, BASILISCO"`,
+  'Funciones': `funcion saludar(nombre) {
   retornar "Hola, " + nombre
 }
 
-mostrar saludar("BASILISCO")`;
+mostrar saludar("BASILISCO")`,
+  'Colecciones': `sea notas = [8, 6, 10, 8]
+sea suma = 0
+para cada n en notas {
+  suma = suma + n
+}
+mostrar suma / longitud(notas)`,
+  'Control de flujo': `sea n = 7
+si n % 2 == 0 {
+  mostrar "par"
+} sino {
+  mostrar "impar"
+}`,
+};
+const porDefecto = ejemplos['Funciones'];
 ---
-<Base titulo="Playground" descripcion="Prueba BASILISCO en el navegador: editor, ejemplos y ejecución integrada (integración de runtime en progreso).">
+<Base titulo="Playground" descripcion="Editor interactivo de BASILISCO en el navegador. Ejecución real pendiente del runtime web (WASM).">
   <div class="page-head">
     <div class="hero-eyebrow">Playground</div>
     <h1>Prueba BASILISCO en el navegador</h1>
-    <p class="docs-lead">Entorno interactivo para escribir, ejecutar y compartir código BASILISCO. La ejecución real se habilitará al integrar el runtime web; mientras tanto, la interfaz no simula resultados.</p>
+    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución real se habilitará al integrar el runtime web (WASM); mientras tanto, esta interfaz no simula resultados.</p>
   </div>
 
   <div class="panel" style="padding:0; overflow:hidden;">
-    <div style="display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; padding:.75rem 1rem; border-bottom:1px solid var(--border); background:var(--surface-2);">
-      <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
+    <div class="pg-toolbar">
+      <div class="pg-toolbar-left">
         <span class="mono-label">main.bsk</span>
-        <select aria-label="Ejemplos" style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:.35rem .6rem; font:500 .85rem Inter,sans-serif;">
-          <option>Hola mundo</option>
-          <option>Funciones</option>
-          <option>Colecciones</option>
-          <option>Control de flujo</option>
+        <select id="pg-ejemplo" aria-label="Ejemplos" class="doc-select">
+          {Object.keys(ejemplos).map((k) => <option>{k}</option>)}
         </select>
       </div>
-      <div style="display:flex; gap:.5rem; align-items:center;">
-        <button class="btn s" type="button" disabled title="Ejecución pendiente de integración">Ejecutar</button>
-        <button class="btn ghost" type="button">Compartir</button>
-        <button class="btn ghost" type="button">Restablecer</button>
+      <div class="pg-toolbar-right">
+        <button class="btn s" type="button" disabled title="Ejecución pendiente del runtime WASM">Ejecutar</button>
+        <button class="btn ghost" type="button" id="pg-compartir">Compartir</button>
+        <button class="btn ghost" type="button" id="pg-restablecer">Restablecer</button>
       </div>
     </div>
     <div class="grid-2" style="gap:0;">
-      <div style="border-right:1px solid var(--border); min-height:320px;">
-        <div style="padding:.6rem 1rem; border-bottom:1px solid var(--border); color:var(--muted-2); font:600 .75rem JetBrains Mono, monospace;">EDITOR</div>
-        <pre class="plain" style="margin:0; border:0; border-radius:0; box-shadow:none; min-height:280px;"><code>{ejemplo}</code></pre>
+      <div class="pg-pane">
+        <div class="pg-pane-head">EDITOR</div>
+        <textarea id="pg-editor" class="pg-editor" spellcheck="false" aria-label="Código BASILISCO">{porDefecto}</textarea>
       </div>
-      <div style="min-height:320px; background:var(--code-bg-2);">
-        <div style="padding:.6rem 1rem; border-bottom:1px solid var(--border); color:var(--muted-2); font:600 .75rem JetBrains Mono, monospace;">SALIDA / DIAGNÓSTICOS</div>
+      <div class="pg-pane pg-out">
+        <div class="pg-pane-head">SALIDA / DIAGNÓSTICOS</div>
         <div style="padding:1rem;">
           <div class="callout" style="margin:0;">
             <span class="callout-icon">🚧</span>
-            <p><strong>Runtime no integrado.</strong> La ejecución en el navegador se habilitará cuando el motor web esté disponible. Esta interfaz no simula compilación ni resultados.</p>
+            <p><strong>Runtime no integrado.</strong> La ejecución en el navegador se habilitará cuando el motor WASM esté disponible. Esta interfaz no simula compilación ni resultados.</p>
           </div>
           <ul class="list-clean" style="margin-top:1rem;">
             <li><strong>Estado:</strong> integración en progreso</li>
@@ -59,3 +73,45 @@ mostrar saludar("BASILISCO")`;
     <a class="link-card" href="/aprender"><h3>Tutorial</h3><p>Aprende BASILISCO paso a paso.</p><div class="meta">Empezar →</div></a>
   </div>
 </Base>
+
+<style is:global>
+  .pg-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .pg-toolbar-left, .pg-toolbar-right { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .pg-pane { min-height: 320px; }
+  .pg-pane:first-child { border-right: 1px solid var(--border); }
+  .pg-pane-head { padding: .6rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; }
+  .pg-editor { width: 100%; min-height: 300px; resize: vertical; border: 0; outline: 0; background: var(--code-bg); color: var(--code-fg); padding: 1rem 1.2rem; font: .9rem/1.7 'JetBrains Mono', monospace; tab-size: 2; }
+  .pg-out { background: var(--code-bg-2); }
+  @media (max-width: 720px) { .pg-pane:first-child { border-right: 0; border-bottom: 1px solid var(--border); } }
+</style>
+
+<script is:inline>
+  (function () {
+    var editor = document.getElementById('pg-editor');
+    var sel = document.getElementById('pg-ejemplo');
+    var btnShare = document.getElementById('pg-compartir');
+    var btnReset = document.getElementById('pg-restablecer');
+    if (!editor) return;
+    var cargar = function (nombre) {
+      var map = {
+        'Hola mundo': 'mostrar "Hola, BASILISCO"',
+        'Funciones': 'funcion saludar(nombre) {\n  retornar "Hola, " + nombre\n}\n\nmostrar saludar("BASILISCO")',
+        'Colecciones': 'sea notas = [8, 6, 10, 8]\nsea suma = 0\npara cada n en notas {\n  suma = suma + n\n}\nmostrar suma / longitud(notas)',
+        'Control de flujo': 'sea n = 7\nsi n % 2 == 0 {\n  mostrar "par"\n} sino {\n  mostrar "impar"\n}'
+      };
+      if (map[nombre] != null) editor.value = map[nombre];
+    };
+    if (sel) sel.addEventListener('change', function () { cargar(sel.value); });
+    if (btnReset) btnReset.addEventListener('click', function () { if (sel) { sel.value = 'Funciones'; cargar('Funciones'); } });
+    if (btnShare) btnShare.addEventListener('click', function () {
+      var url = location.origin + '/playground/#' + encodeURIComponent(editor.value);
+      history.replaceState(null, '', url);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { btnShare.textContent = '✓ Enlace copiado'; setTimeout(function () { btnShare.textContent = 'Compartir'; }, 1600); }).catch(function () {});
+      }
+    });
+    if (location.hash && location.hash.length > 1) {
+      try { editor.value = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    }
+  })();
+</script>
