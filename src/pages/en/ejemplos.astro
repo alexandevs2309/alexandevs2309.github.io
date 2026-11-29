@@ -1,0 +1,229 @@
+---
+import Base from '../../layouts/Base.astro';
+import Anotado from '../../components/Anotado.astro';
+
+const tabla: [string, string][] = [
+  ['funcion producto(n, i) {',           'Returns n × i.'],
+  ['  retornar n * i',                   ''],
+  ['}',                                  ''],
+  ['sea n = 7',                          'Table number.'],
+  ['para cada i en 1..=10 {',            'Iterates 1 to 10.'],
+  ['  mostrar producto(n, i)',           'Prints each product.'],
+  ['}',                                  ''],
+];
+const maximo: [string, string][] = [
+  ['var numeros: arreglo<entero, 5> = [3, 8, 2, 9, 5]', 'Array with 5 values.'],
+  ['var mayor: entero = numeros[0]',                    'Assume the first is the largest.'],
+  ['para cada n en numeros {',                          'Walks the array.'],
+  ['  si n > mayor {',                                  'If it finds a larger one...'],
+  ['    mayor = n',                                     '...update the maximum.'],
+  ['  }',                                               ''],
+  ['}',                                                 ''],
+  ['mostrar mayor',                                     'Prints 9.'],
+];
+const pares: [string, string][] = [
+  ['var datos: arreglo<entero, 6> = [1, 2, 3, 4, 5, 6]', 'Six numbers.'],
+  ['var cuenta: entero = 0',                              'Even counter.'],
+  ['para cada n en datos {',                              'Walks the array.'],
+  ['  si n % 2 == 0 {',                                   'If remainder is zero, it is even.'],
+  ['    cuenta = cuenta + 1',                            'Adds one to the counter.'],
+  ['  }',                                                ''],
+  ['}',                                                  ''],
+  ['mostrar cuenta',                                     'Prints 3.'],
+];
+const saludo: [string, string][] = [
+  ['funcion clasificar(hora) {',                       'Receives the hour (0-23).'],
+  ['  si hora < 12 {',                                  'Morning.'],
+  ['    retornar "buenos días"',                        ''],
+  ['  } sino si hora < 19 {',                          'Afternoon.'],
+  ['    retornar "buenas tardes"',                     ''],
+  ['  } sino {',                                        'Night.'],
+  ['    retornar "buenas noches"',                      ''],
+  ['  }',                                              ''],
+  ['}',                                                ''],
+  ['mostrar clasificar(8)',                            'buenos días'],
+  ['mostrar clasificar(15)',                           'buenas tardes'],
+  ['mostrar clasificar(21)',                           'buenas noches'],
+];
+const seguro: [string, string][] = [
+  ['intentar {',                          'Tries to run the block.'],
+  ['  var x: entero = 10 / 0',            'Division by zero.'],
+  ['  mostrar x',                         'Does not run.'],
+  ['} rescatar e {',                      'Catches the error.'],
+  ['  mostrar "error: " + e',             'Prints the message.'],
+  ['}',                                   ''],
+];
+const rango: [string, string][] = [
+  ['var total: entero = 0',               'Accumulator.'],
+  ['para cada n en 0..10 {',              'Iterates 0 to 9.'],
+  ['  si n == 2 { continuar }',           'Skips 2.'],
+  ['  si n == 5 { romper }',              'Stops at 5.'],
+  ['  total = total + n',                 'Adds 0, 1, 3 and 4.'],
+  ['}',                                   ''],
+  ['mostrar total',                       'Prints 8.'],
+];
+const precio: [string, string][] = [
+  ['sea precio = 125',                    'Price per unit.'],
+  ['sea cantidad = 3',                    'Units bought.'],
+  ['sea subtotal = precio * cantidad',     'Multiplies price by quantity.'],
+  ['sea envio = 40',                      'Shipping cost.'],
+  ['sea total = subtotal + envio',         'Adds the final cost.'],
+  ['mostrar total',                       'Prints 415.'],
+];
+const descuento: [string, string][] = [
+  ['sea compra = 850',                    'Purchase amount.'],
+  ['sea descuento = 0',                   'Starts with no discount.'],
+  ['si compra >= 500 {',                  'Checks the minimum.'],
+  ['  descuento = 10',                    'Applies 10 percent.'],
+  ['}',                                   ''],
+  ['sea ahorro = compra * descuento / 100', 'Computes the saving.'],
+  ['mostrar compra - ahorro',              'Prints 765.'],
+];
+const ahorro: [string, string][] = [
+  ['var ahorrado: entero = 0',             'Initial balance.'],
+  ['sea deposito = 25',                    'Saving per week.'],
+  ['sea semanas = 0',                      'Counts deposits.'],
+  ['mientras ahorrado < 100 {',            'Continues until the goal.'],
+  ['  ahorrado = ahorrado + deposito',     'Adds a deposit.'],
+  ['  semanas = semanas + 1',              'Counts a week.'],
+  ['}',                                   ''],
+  ['mostrar semanas',                     'Prints 4.'],
+];
+const gastos: [string, string][] = [
+  ['var gastos: lista<entero> = [120, 85, 60, 45]', 'Recorded expenses.'],
+  ['var total: entero = 0',                         'Accumulator.'],
+  ['para cada gasto en gastos {',                   'Walks the list.'],
+  ['  total = total + gasto',                       'Adds each expense.'],
+  ['}',                                             ''],
+  ['mostrar total',                                 'Prints 310.'],
+  ['si total > 300 {',                              'Compares with the limit.'],
+  ['  mostrar "Revisa tus gastos"',                'Warns if exceeded.'],
+  ['}',                                             ''],
+];
+const archivos: [string, string][] = [
+  ['sea archivo = abrir("reporte.txt", "escribir")', 'Creates or opens the report.'],
+  ['escribir_linea(archivo, "Resumen semanal")',      'Writes a line.'],
+  ['escribir_linea(archivo, "Gastos: 310")',          'Adds the data.'],
+  ['cerrar(archivo)',                                  'Closes before reading.'],
+  ['sea lectura = abrir("reporte.txt", "leer")',     'Opens the report.'],
+  ['sea titulo = leer_linea(lectura)',                  'Reads the first line.'],
+  ['cerrar(lectura)',                                  'Frees the file.'],
+  ['mostrar titulo',                                   'Prints "Resumen semanal".'],
+];
+---
+<Base lang="en" titulo="Examples" descripcion="BASILISCO code examples explained line by line.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Examples</div>
+    <h1>Annotated BASILISCO examples</h1>
+    <p class="docs-lead">Programs organized by level to understand the language from the essentials to experimental extensions. Each example includes a line-by-line explanation and expected result.</p>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon" aria-hidden="true">🧭</span>
+    <p>Go through the examples top to bottom: they start with simple calculations and end reading and writing files. Copy each block into a file with the given name and run it with <code>basilisco run file.bsk</code>. <a href="/en/docs/instalacion">Install BASILISCO</a>.</p>
+  </div>
+
+  <nav class="example-index" aria-label="Examples index">
+    <span>Tour</span>
+    <a href="#nivel-basico">Basics</a>
+    <a href="#nivel-practico">Practical problems</a>
+    <a href="#nivel-avanzado">Extensions</a>
+  </nav>
+
+  <section class="example-level" id="nivel-basico" aria-labelledby="titulo-basico">
+    <h2 id="titulo-basico">1. The essentials</h2>
+    <p>Variables, operations, decisions, loops and functions of the guaranteed v0.4 profile.</p>
+
+    <article class="example-step" id="precio">
+      <h3>Compute the total of a purchase</h3>
+      <p>Combines prices and costs to get the total to pay.</p>
+      <Anotado lineas={precio} titulo="compra"/>
+      <p class="example-run"><strong>Save as</strong> <code>compra.bsk</code> and run <code>basilisco run compra.bsk</code>. Result: <code>415</code>.</p>
+    </article>
+
+    <article class="example-step" id="descuento">
+      <h3>Apply a discount based on the amount</h3>
+      <p>Uses a condition to compute the final price when a minimum is reached.</p>
+      <Anotado lineas={descuento} titulo="descuento"/>
+      <p class="example-run"><strong>Save as</strong> <code>descuento.bsk</code> and run <code>basilisco run descuento.bsk</code>. Result: <code>765</code>.</p>
+    </article>
+
+    <article class="example-step" id="ahorro">
+      <h3>Count how long to reach a goal</h3>
+      <p>A <code>mientras</code> loop simulates weekly deposits until reaching 100.</p>
+      <Anotado lineas={ahorro} titulo="ahorro"/>
+      <p class="example-run"><strong>Save as</strong> <code>ahorro.bsk</code> and run <code>basilisco run ahorro.bsk</code>. Result: <code>4</code> weeks.</p>
+    </article>
+
+    <article class="example-step" id="saludo">
+      <h3>Reuse a function</h3>
+      <p>A function receives the hour and returns the right greeting for different times of day.</p>
+      <Anotado lineas={saludo} titulo="saludo"/>
+      <p class="example-run"><strong>Save as</strong> <code>saludo.bsk</code> and run <code>basilisco run saludo.bsk</code>. Prints three greetings.</p>
+    </article>
+  </section>
+
+  <section class="example-level" id="nivel-practico" aria-labelledby="titulo-practico">
+    <h2 id="titulo-practico">2. Solving problems with data</h2>
+    <p>Functions and collections summarize information and automate small tasks. Examples here using <code>para cada</code> show an experimental prototype extension.</p>
+
+    <article class="example-step" id="tabla">
+      <h3>Generate a multiplication table</h3>
+      <p>Combines a function with iteration to generate results without writing each operation.</p>
+      <Anotado lineas={tabla} titulo="tabla"/>
+      <p class="example-run"><strong>Save as</strong> <code>tabla.bsk</code> and run <code>basilisco run tabla.bsk</code>. Prints the 7 table.</p>
+    </article>
+
+    <article class="example-step" id="maximo">
+      <h3>Find the maximum value</h3>
+      <p>Walks measurements and keeps the highest value found.</p>
+      <Anotado lineas={maximo} titulo="maximo"/>
+      <p class="example-run"><strong>Save as</strong> <code>maximo.bsk</code> and run <code>basilisco run maximo.bsk</code>. Result: <code>9</code>.</p>
+    </article>
+
+    <article class="example-step" id="pares">
+      <h3>Count elements matching a condition</h3>
+      <p>Filters a collection with the remainder operator to count even numbers.</p>
+      <Anotado lineas={pares} titulo="pares"/>
+      <p class="example-run"><strong>Save as</strong> <code>pares.bsk</code> and run <code>basilisco run pares.bsk</code>. Result: <code>3</code>.</p>
+    </article>
+
+    <article class="example-step" id="gastos">
+      <h3>Summarize expenses and warn if a limit is exceeded</h3>
+      <p>Accumulates list values and compares the total with a budget.</p>
+      <Anotado lineas={gastos} titulo="gastos"/>
+      <p class="example-run"><strong>Save as</strong> <code>gastos.bsk</code> and run <code>basilisco run gastos.bsk</code>. Result: <code>310</code> and a warning. <code>para cada</code> is an experimental extension.</p>
+    </article>
+  </section>
+
+  <section class="example-level" id="nivel-avanzado" aria-labelledby="titulo-avanzado">
+    <h2 id="titulo-avanzado">3. Extending the prototype</h2>
+    <p>These features show how the prototype can go beyond the v0.4 profile. They are experimental.</p>
+
+    <article class="example-step" id="rango">
+      <h3>Control an iteration</h3>
+      <p>Skip a value with <code>continuar</code> and end the walk with <code>romper</code>.</p>
+      <Anotado lineas={rango} titulo="rango"/>
+      <p class="example-run"><strong>Save as</strong> <code>rango.bsk</code> and run <code>basilisco run rango.bsk</code>. Result: <code>8</code>.</p>
+    </article>
+
+    <article class="example-step" id="seguro">
+      <h3>Recover from an error</h3>
+      <p>Catch a division by zero to show the error instead of stopping the flow.</p>
+      <Anotado lineas={seguro} titulo="seguro"/>
+      <p class="example-run"><strong>Save as</strong> <code>seguro.bsk</code> and run <code>basilisco run seguro.bsk</code>. <code>intentar</code>/<code>rescatar</code> is experimental.</p>
+    </article>
+
+    <article class="example-step" id="archivos">
+      <h3>Create and read a text report</h3>
+      <p>Writes a file, closes it and reopens it to read the first line.</p>
+      <Anotado lineas={archivos} titulo="reporte"/>
+      <p class="example-run"><strong>Save as</strong> <code>reporte.bsk</code> and run <code>basilisco run reporte.bsk</code>. Creates <code>reporte.txt</code> in the current folder. File I/O is a prototype extension.</p>
+    </article>
+  </section>
+
+  <div class="callout">
+    <span class="callout-icon" aria-hidden="true">📘</span>
+    <p>Examples using <code>para cada</code>, ranges, <code>romper</code>/<code>continuar</code>, error capture and files use experimental extensions. See <a href="/estado">status and scope</a> before relying on them.</p>
+  </div>
+</Base>

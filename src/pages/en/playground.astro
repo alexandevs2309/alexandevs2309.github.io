@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const ejemplos: Record<string, string> = {
+  'Hello world': `mostrar "Hola, BASILISCO"`,
+  'Functions': `funcion saludar(nombre) {
+  retornar "Hola, " + nombre
+}
+
+mostrar saludar("BASILISCO")`,
+  'Collections': `sea notas = [8, 6, 10, 8]
+sea suma = 0
+para cada n en notas {
+  suma = suma + n
+}
+mostrar suma / longitud(notas)`,
+  'Control flow': `sea n = 7
+si n % 2 == 0 {
+  mostrar "par"
+} sino {
+  mostrar "impar"
+}`,
+};
+const porDefecto = ejemplos['Functions'];
+const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
+const EJECUCION_ACTIVA = !!import.meta.env.PUBLIC_PLAYGROUND_API;
+---
+<Base lang="en" titulo="Playground" descripcion="Interactive BASILISCO editor in the browser. Real execution in the browser is coming soon.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Playground</div>
+    <h1>Try BASILISCO in the browser</h1>
+    <p class="docs-lead">Interactive editor with examples, share and reset. Real execution is <strong>coming soon</strong>; meanwhile, explore the examples and run locally with the CLI.</p>
+  </div>
+
+  <div class="panel" style="padding:0; overflow:hidden;">
+    <div class="pg-toolbar">
+      <div class="pg-toolbar-left">
+        <span class="mono-label">main.bsk</span>
+        <select id="pg-ejemplo" aria-label="Examples" class="doc-select">
+          {Object.keys(ejemplos).map((k) => <option>{k}</option>)}
+        </select>
+      </div>
+      <div class="pg-toolbar-right">
+        {EJECUCION_ACTIVA ? (
+          <button class="btn" type="button" id="pg-ejecutar">Run</button>
+        ) : (
+          <span class="pg-badge" title="Browser execution is coming soon">Coming soon</span>
+        )}
+        <button class="btn ghost" type="button" id="pg-compartir">Share</button>
+        <button class="btn ghost" type="button" id="pg-restablecer">Reset</button>
+      </div>
+    </div>
+    <div class="grid-2" style="gap:0;">
+      <div class="pg-pane">
+        <div class="pg-pane-head">EDITOR</div>
+        <textarea id="pg-editor" class="pg-editor" spellcheck="false" aria-label="BASILISCO code">{porDefecto}</textarea>
+      </div>
+      <div class="pg-pane pg-out">
+        <div class="pg-pane-head">OUTPUT / DIAGNOSTICS</div>
+        <div style="padding:1rem;">
+          <p id="pg-estado" class="pg-estado">{EJECUCION_ACTIVA ? 'Ready. Press Run.' : 'Browser execution is coming soon. Run locally with the CLI.'}</p>
+          <pre id="pg-salida" class="pg-salida" hidden></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-head"><h2>Meanwhile</h2></section>
+  <div class="grid-3">
+    <a class="link-card" href="/en/docs/primer-programa"><h3>First program</h3><p>Quick guide to run locally.</p><div class="meta">Open →</div></a>
+    <a class="link-card" href="/ejemplos"><h3>Examples</h3><p>Annotated programs by level.</p><div class="meta">Explore →</div></a>
+    <a class="link-card" href="/aprender"><h3>Tutorial</h3><p>Learn BASILISCO step by step.</p><div class="meta">Start →</div></a>
+  </div>
+</Base>
+
+<style is:global>
+  .pg-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .pg-toolbar-left, .pg-toolbar-right { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .pg-badge { display: inline-flex; align-items: center; padding: .35rem .7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; letter-spacing: .02em; }
+  .pg-pane { min-height: 320px; }
+  .pg-pane:first-child { border-right: 1px solid var(--border); }
+  .pg-pane-head { padding: .6rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted-2); font: 600 .75rem 'JetBrains Mono', monospace; }
+  .pg-editor { width: 100%; min-height: 300px; resize: vertical; border: 0; outline: 0; background: var(--code-bg); color: var(--code-fg); padding: 1rem 1.2rem; font: .9rem/1.7 'JetBrains Mono', monospace; tab-size: 2; }
+  .pg-out { background: var(--code-bg-2); }
+  .pg-estado { color: var(--muted); font-size: .88rem; margin: 0; }
+  .pg-salida { margin: .6rem 0 0; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: var(--r-sm); padding: .8rem 1rem; font: .86rem/1.6 'JetBrains Mono', monospace; white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+  @media (max-width: 720px) { .pg-pane:first-child { border-right: 0; border-bottom: 1px solid var(--border); } }
+</style>
+
+<script is:inline define:vars={{ API }}>
+  (function () {
+    var editor = document.getElementById('pg-editor');
+    var sel = document.getElementById('pg-ejemplo');
+    var btnShare = document.getElementById('pg-compartir');
+    var btnReset = document.getElementById('pg-restablecer');
+    if (!editor) return;
+    var cargar = function (nombre) {
+      var map = {
+        'Hello world': 'mostrar "Hola, BASILISCO"',
+        'Functions': 'funcion saludar(nombre) {\n  retornar "Hola, " + nombre\n}\n\nmostrar saludar("BASILISCO")',
+        'Collections': 'sea notas = [8, 6, 10, 8]\nsea suma = 0\npara cada n en notas {\n  suma = suma + n\n}\nmostrar suma / longitud(notas)',
+        'Control flow': 'sea n = 7\nsi n % 2 == 0 {\n  mostrar "par"\n} sino {\n  mostrar "impar"\n}'
+      };
+      if (map[nombre] != null) editor.value = map[nombre];
+    };
+    if (sel) sel.addEventListener('change', function () { cargar(sel.value); });
+    if (btnReset) btnReset.addEventListener('click', function () { if (sel) { sel.value = 'Functions'; cargar('Functions'); } });
+    if (btnShare) btnShare.addEventListener('click', function () {
+      var url = location.origin + '/playground/#' + encodeURIComponent(editor.value);
+      history.replaceState(null, '', url);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { btnShare.textContent = '✓ Link copied'; setTimeout(function () { btnShare.textContent = 'Share'; }, 1600); }).catch(function () {});
+      }
+    });
+    var btnRun = document.getElementById('pg-ejecutar');
+    var estado = document.getElementById('pg-estado');
+    var salida = document.getElementById('pg-salida');
+    if (btnRun) btnRun.addEventListener('click', function () {
+      estado.textContent = 'Running…';
+      salida.hidden = true;
+      fetch(API + '/ejecutar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo: editor.value })
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) { estado.textContent = 'Error: ' + (res.j.error || 'could not run'); return; }
+          var out = (res.j.stdout || '') + (res.j.stderr ? (res.j.stdout ? '\n' : '') + res.j.stderr : '');
+          salida.textContent = out || '(no output)';
+          salida.hidden = false;
+          estado.textContent = 'Exit code: ' + res.j.code;
+        })
+        .catch(function () { estado.textContent = 'Could not connect to the execution API (' + API + ').'; });
+    });
+    if (location.hash && location.hash.length > 1) {
+      try { editor.value = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    }
+  })();
+</script>

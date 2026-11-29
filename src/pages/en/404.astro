@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Page not found" descripcion="The page you are looking for does not exist on BASILISCO.">
+  <div class="not-found">
+    <img src="/error-404.png" alt="" width="240" height="240">
+    <div class="err-badge">ERROR 404</div>
+    <h1>This page does not exist</h1>
+    <p>The link may be misspelled, the page may have moved, or it may not be available yet.</p>
+    <div class="actions">
+      <a class="btn" href="/en/">Back to home</a>
+      <a class="btn s" href="/en/docs">Documentation</a>
+      <a class="btn ghost" href="/buscar">Search</a>
+    </div>
+    <div class="panel" style="margin-top:1.5rem; text-align:left; max-width:42rem;">
+      <h3 style="margin-top:0;">Useful links</h3>
+      <ul class="next-steps" style="margin-top:.5rem;">
+        <li><a href="/en/docs/primer-programa">First program</a></li>
+        <li><a href="/ejemplos">Examples</a></li>
+        <li><a href="/estado">Project status</a></li>
+        <li><a href="/descargar">Installation</a></li>
+      </ul>
+    </div>
+  </div>
+</Base>

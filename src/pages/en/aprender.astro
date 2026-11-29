@@ -1,0 +1,240 @@
+---
+import Base from '../../layouts/Base.astro';
+import Codigo from '../../components/Codigo.astro';
+
+const l1 = `mostrar "Hola, BASILISCO"`;
+const l1Run = `basilisco run hola.bsk
+# Hola, BASILISCO`;
+const l2 = `sea nombre = "Ana"          # text (inferred)
+sea edad = 25               # integer (inferred)
+var precio: decimal = 9.99  # explicitly annotated
+mostrar nombre
+mostrar edad
+mostrar precio`;
+const l3 = `sea suma = 10 + 5        # 15
+sea resto = 10 % 3       # 1
+sea esMayor = edad > 18  # verdadero
+sea ambos = esMayor y edad < 65   # verdadero
+mostrar suma
+mostrar esMayor`;
+const l4 = `mostrar "Hola, " + nombre          # Hola, Ana
+mostrar "Tengo " + texto(edad) + " años"   # Tengo 25 años
+mostrar mayusculas(nombre)        # ANA
+mostrar longitud(nombre)          # 3`;
+const l5 = `funcion saludar(persona) {
+  retornar "Hola, " + persona
+}
+mostrar saludar("Ana")   # Hola, Ana`;
+const l6 = `si edad >= 18 {
+  mostrar "mayor de edad"
+} sino {
+  mostrar "menor de edad"
+}
+
+para cada i en 1..=3 {
+  mostrar "vuelta " + texto(i)
+}
+# vuelta 1
+# vuelta 2
+# vuelta 3`;
+const l7 = `var notas: lista<entero> = [8, 7]
+notas = agregar(notas, 9)
+mostrar contiene(notas, 9)   # verdadero
+
+para cada n en notas {
+  mostrar n
+}
+# 8, 7, 9`;
+const l8 = `intentar {
+  mostrar 10 / 0
+} rescatar e {
+  mostrar "error: " + e
+}
+# error: división entre cero`;
+const finalProg = `funcion promedio(notas) {
+  sea suma = 0
+  sea cuenta = 0
+  para cada n en notas {
+    suma = suma + n
+    cuenta = cuenta + 1
+  }
+  retornar suma / cuenta
+}
+
+var notas: lista<entero> = [8, 6, 10, 8]
+
+intentar {
+  sea prom = promedio(notas)
+  si prom >= 6 {
+    mostrar "Aprobado con " + texto(prom)
+  } sino {
+    mostrar "Reprobado con " + texto(prom)
+  }
+} rescatar e {
+  mostrar "No se pudo calcular: " + e
+}`;
+const finalRun = `basilisco run promedio.bsk
+# Aprobado con 8`;
+---
+<Base lang="en" titulo="Learn BASILISCO" descripcion="Step-by-step tutorial to learn BASILISCO by building a real program from scratch.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Tutorial</div>
+    <h1>Learn BASILISCO</h1>
+    <p class="hero-sub">
+      BASILISCO is a new language: there are no third-party tutorials or forum
+      answers yet, so this guide is your starting point. We will build a real
+      program —one that computes an average of grades and says whether you passed—
+      learning each idea just when you need it.
+    </p>
+  </div>
+
+  <div class="callout">
+    <span class="callout-icon">🚧</span>
+    <p>
+      You need the <code>basilisco</code> interpreter installed and to know how to create a
+      text file with the <code>.bsk</code> extension. If you do not have it, see the
+      <a href="/en/docs/instalacion">installation</a>. Each code block is a
+      complete program you can copy and run.
+    </p>
+  </div>
+
+  <h2 id="l1">1. Hello, BASILISCO</h2>
+  <p>
+    Every BASILISCO program is a sequence of statements. The most useful to start is
+    <code>mostrar</code>, which prints a value to the console. Create a file
+    <code>hola.bsk</code> with a single line and run it.
+  </p>
+  <Codigo codigo={l1}/>
+  <Codigo codigo={l1Run}/>
+  <p>
+    <strong>What you learned:</strong> a program runs with <code>basilisco run</code>;
+    <code>mostrar</code> takes a single expression (here, a quoted string) and
+    prints it with a newline.
+  </p>
+
+  <h2 id="l2">2. Store values: variables</h2>
+  <p>
+    A variable is a name that holds a value. <code>sea</code> declares a mutable
+    variable and <em>infers</em> the type from the value: <code>25</code> is
+    <code>entero</code>, <code>"Ana"</code> is <code>texto</code>. To be
+    explicit, <code>var</code> requires annotating the type. The type is fixed at
+    declaration: it does not change, so the language warns you if you later mix
+    different things.
+  </p>
+  <Codigo codigo={l2}/>
+  <p>
+    <strong>What you learned:</strong> <code>sea</code> infers the type; <code>var</code> requires
+    it. Types include <code>entero</code>, <code>decimal</code>, <code>real</code>,
+    <code>texto</code>, <code>logico</code> and <code>nulo</code>.
+  </p>
+
+  <h2 id="l3">3. Compute: operators</h2>
+  <p>
+    Arithmetic operators (<code>+ - * / %</code>) work as expected, except that
+    integer division <em>truncates</em> (10 / 3 is 3, not 3.33). Comparisons
+    (<code>== != &lt; &lt;= &gt; &gt;=</code>) return a <code>logico</code>
+    (<code>verdadero</code> or <code>falso</code>), and <code>y</code> / <code>o</code> /
+    <code>no</code> combine logics with short-circuit.
+  </p>
+  <Codigo codigo={l3}/>
+  <p>
+    <strong>What you learned:</strong> integers truncate when dividing; comparisons give
+    <code>logico</code>; <code>y</code>/<code>o</code>/<code>no</code> are the logical
+    operators.
+  </p>
+
+  <h2 id="l4">4. Join text (and why <code>texto()</code>)</h2>
+  <p>
+    The <code>+</code> operator <strong>only concatenates text with text</strong>: it does
+    not convert a number automatically. So to put a number in a sentence
+    you use the built-in <code>texto(...)</code>, which converts it. The standard
+    library also ships text helpers like <code>mayusculas</code> or
+    <code>longitud</code>.
+  </p>
+  <Codigo codigo={l4}/>
+  <p>
+    <strong>What you learned:</strong> <code>+</code> does not convert numbers; use
+    <code>texto(n)</code>. Ready-made text functions exist (see
+    <a href="/en/docs/biblioteca-estandar">Built-in functions</a>).
+  </p>
+
+  <h2 id="l5">5. Reuse: functions</h2>
+  <p>
+    A function groups steps under a name. It is defined with <code>funcion</code>, receives
+    parameters in parentheses and returns a value with <code>retornar</code>. Without
+    annotations, parameter types are inferred at the first call. Functions
+    let you avoid repeating logic and build on what came before.
+  </p>
+  <Codigo codigo={l5}/>
+  <p>
+    <strong>What you learned:</strong> <code>funcion</code> defines; <code>retornar</code>
+    returns. You can annotate parameters and return with <code>-&gt; tipo</code>.
+  </p>
+
+  <h2 id="l6">6. Decide and repeat: control flow</h2>
+  <p>
+    <code>si</code> / <code>sino</code> run one block or another based on a logical
+    condition. To repeat, <code>mientras</code> repeats while the condition is true, and
+    <code>para cada</code> walks a collection or range. Ranges <code>a..b</code>
+    exclude the end and <code>a..=b</code> include it.
+  </p>
+  <Codigo codigo={l6}/>
+  <p>
+    <strong>What you learned:</strong> <code>si</code>/<code>sino</code> decide;
+    <code>mientras</code> and <code>para cada</code> repeat; <code>..</code> and <code>..=</code>
+    define ranges.
+  </p>
+
+  <h2 id="l7">7. Handle multiple values: collections</h2>
+  <p>
+    An <code>arreglo&lt;T, N&gt;</code> has fixed size; a <code>lista&lt;T&gt;</code>
+    can grow. To add or remove elements you use the built-in functions
+    <code>agregar</code> and <code>eliminar</code> (they return a copy), and
+    <code>contiene</code> tells you whether a value is inside.
+  </p>
+  <Codigo codigo={l7}/>
+  <p>
+    <strong>What you learned:</strong> <code>lista</code> is variable; <code>agregar</code> and
+    <code>eliminar</code> return copies; <code>para cada</code> walks the collection.
+  </p>
+
+  <h2 id="l8">8. When something fails: intentar / rescatar</h2>
+  <p>
+    BASILISCO does not fail silently: an error stops the program and tells you file, line
+    and cause. With <code>intentar</code> / <code>rescatar</code> you can catch an error and
+    react instead of falling. The <code>rescatar</code> variable is a
+    <code>texto</code> with the error message.
+  </p>
+  <Codigo codigo={l8}/>
+  <p>
+    <strong>What you learned:</strong> errors carry location; <code>intentar</code> /
+    <code>rescatar</code> catch them so the program does not stop.
+  </p>
+
+  <h2 id="final">All together: the averages program</h2>
+  <p>
+    Combining the above: a <code>promedio</code> function that walks the grades with
+    <code>para cada</code>, a <code>si</code> / <code>sino</code> decision to pass
+    or fail, <code>texto()</code> to print the number and <code>intentar</code> /
+    <code>rescatar</code> in case the list is empty (and the division falls to zero).
+    Save this in <code>promedio.bsk</code> and run it.
+  </p>
+  <Codigo codigo={finalProg}/>
+  <Codigo codigo={finalRun}/>
+
+  <h2 id="ejercicios">Exercises to practice</h2>
+  <p>In order of difficulty. Try them on your own and return to the matching lesson if you get stuck.</p>
+  <ol>
+    <li>Change the lesson 4 greeting to print the name in uppercase with <code>mayusculas</code>.</li>
+    <li>Use <code>a_entero("100")</code>, add <code>1</code> and show it (should give <code>101</code>).</li>
+    <li>Count how many grades in the final program are even (hint: <code>n % 2 == 0</code>).</li>
+    <li>Add a function that returns the highest grade, walking with <code>para cada</code>.</li>
+    <li>Modify the final program's <code>rescatar</code> so that, if the list is empty, it shows <code>"sin notas"</code> instead of falling.</li>
+  </ol>
+
+  <div class="cta-band">
+    <h2>You know the basics</h2>
+    <p>The full reference —every type, operator, function and command— is in the documentation.</p>
+    <a class="btn" href="/en/docs">Go to documentation →</a>
+  </div>
+</Base>
