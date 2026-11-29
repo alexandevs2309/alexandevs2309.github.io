@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base lang="en" titulo="Versions and compatibility" descripcion="BASILISCO documentation versioning and compatibility: structure prepared for multiple versions.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Project</div>
+    <h1>Versions and compatibility</h1>
+    <p class="docs-lead">Documentation versioning and language compatibility structure. Detailed historical content will be published when verifiable per-version sources exist.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>0.7.0</strong> is the published version (crates.io). <strong>0.8.0</strong> is in preparation and <strong>not</strong> published; it must not be used as an installable version.</p></div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="mono-label">Current</div>
+      <h2 style="margin-top:.3rem;">Prototype 0.7.0</h2>
+      <p>Version declared in <code>prototipo/Cargo.toml</code>. Includes advanced types, generics + monomorphization, structs/enums/traits/pattern matching, concurrency, FFI, packages/remote registry and tooling (LSP/DAP/REPL). Phases 00–13 closed; Phase 14 (full audit) done.</p>
+      <p><span class="tag ok">0.7.0</span> <span class="tag ok">Open source</span></p>
+      <p><a class="text-link" href="/en/docs">Go to documentation →</a></p>
+    </div>
+    <div class="panel">
+      <div class="mono-label">Reference profile</div>
+      <h2 style="margin-top:.3rem;">v0.4 profile</h2>
+      <p>Bounded conformance subset (contract), not the full language status. It serves as a guaranteed, stable base.</p>
+      <p><span class="tag ok">Approved</span></p>
+    </div>
+  </div>
+
+  <section class="section-head"><h2>Compatibility matrix (structure)</h2></section>
+  <div class="panel">
+    <div style="overflow:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:.95rem;">
+        <thead><tr style="text-align:left; color:var(--muted-2);"><th style="padding:.6rem; border-bottom:1px solid var(--border);">Area</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">v0.4 profile</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Prototype 0.7.0</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Status</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:.6rem; border-bottom:1px solid var(--border);">Language core</td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Guaranteed</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Included</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Verified</span></td></tr>
+          <tr><td style="padding:.6rem; border-bottom:1px solid var(--border);">Advanced types / generics / ADTs</td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag pl">Out</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Included</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Verified</span></td></tr>
+          <tr><td style="padding:.6rem; border-bottom:1px solid var(--border);">Concurrency / FFI / packages</td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag pl">Out</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Included</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Verified</span></td></tr>
+          <tr><td style="padding:.6rem;">Tooling (LSP/DAP/REPL/VS Code)</td><td style="padding:.6rem;"><span class="tag pl">Limited</span></td><td style="padding:.6rem;"><span class="tag ok">Included</span></td><td style="padding:.6rem;"><span class="tag ok">Verified</span></td></tr>
+          <tr><td style="padding:.6rem;">Native / WASM backends</td><td style="padding:.6rem;"><span class="tag pl">Out</span></td><td style="padding:.6rem;"><span class="tag exp">Experimental</span></td><td style="padding:.6rem;"><span class="tag exp">Subset</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
