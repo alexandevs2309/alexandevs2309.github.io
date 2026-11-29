@@ -1,0 +1,60 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Concurrency (tasks and channels)" descripcion="BASILISCO concurrency model: tasks, FIFO channels, per-context isolation and engine parity.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Concurrency (tasks and channels)</h1>
+    <p class="docs-lead">BASILISCO 0.7.0 offers OS-thread-based concurrency with task and channel primitives, exposed as built-in functions and verified on Tree-Walk and VM.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> robust concurrency implemented and verified (Phase 10, closed). Observable Tree-Walk↔VM parity verified; cancellation and timeout are outside the contract.</p></div>
+
+  <h2>Tasks</h2>
+  <ul>
+    <li><code>iniciar_tarea("nombre") -&gt; entero</code> — starts the no-argument function on a new thread and returns an id.</li>
+    <li><code>esperar_tarea(id) -&gt; valor</code> — waits for completion and returns the return value.</li>
+  </ul>
+
+  <h2>FIFO channels</h2>
+  <ul>
+    <li><code>crear_canal() -&gt; entero</code> — creates a channel and returns its id.</li>
+    <li><code>enviar(id, valor)</code> — enqueues a value.</li>
+    <li><code>recibir(id) -&gt; valor</code> — dequeues; blocks if empty and open.</li>
+    <li><code>cerrar_canal(id)</code> — closes the channel (idempotent).</li>
+  </ul>
+
+  <h2>Producer / consumer</h2>
+  <Codigo codigo={`funcion productor() {
+  enviar(0, 10)
+  enviar(0, 20)
+  enviar(0, 30)
+  retornar 0
+}
+
+sea c = crear_canal()
+sea t = iniciar_tarea("productor")
+
+mostrar "Recibido:"
+mostrar recibir(0)
+mostrar recibir(0)
+mostrar recibir(0)
+
+sea _r = esperar_tarea(t)
+mostrar "Fin"`} titulo="concurrency" />
+
+  <h2>Semantics and isolation</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Per-execution context</h3><p>Task and channel registries belong to an execution context isolated per thread; child tasks inherit the parent's context.</p></div>
+    <div class="panel"><h3>Normalized errors</h3><p><code>tarea_inexistente</code>, <code>tarea_ya_esperada</code>, <code>canal_cerrado</code>, <code>canal_cerrado_vacio</code>, with TW↔VM parity.</p></div>
+    <div class="panel"><h3>Order and capacity</h3><p>Unbounded FIFO channels (no capacity blocking). Receive on an empty buffer with an open channel blocks.</p></div>
+    <div class="panel"><h3>End of main</h3><p>No global join: active tasks may outlive main's return. Blocked tasks may leak threads until process exit.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+  <p>No <code>select</code>/multiplexing, <em>broadcast</em>, cooperative cancellation or timeout. <code>iniciar_tarea</code> runs named functions without arguments.</p>
+  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">No cancellation/timeout</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/concurrencia">Ver en español →</a></p>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Advanced types and generics" descripcion="Generic functions, type parameters, inference and monomorphization in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Advanced types and generics</h1>
+    <p class="docs-lead">BASILISCO 0.7.0 adds generic functions with type parameters, call-site inference and per-engine monomorphization (Tree-Walk and VM).</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> generics and monomorphization implemented and verified (Phases 06–07, closed). Tree-Walk↔VM parity verified on the supported subset.</p></div>
+
+  <h2>Generic functions</h2>
+  <p>Type parameters are declared between <code>&lt; &gt;</code> after the function name. The type <code>T</code> behaves as an opaque type resolved by instantiation.</p>
+  <Codigo codigo={`funcion id<T>(x: T) -> T {
+  retornar x
+}
+
+funcion primero<T>(xs: lista<T>) -> T {
+  retornar xs[0]
+}`} titulo="generics" />
+
+  <h2>Explicit instantiation and inference</h2>
+  <p>You can fix types with <code>función::&lt;tipo&gt;(...)</code> or let the compiler infer them from the arguments.</p>
+  <Codigo codigo={`funcion par<A, B>(a: A, b: B) -> A {
+  retornar a
+}
+
+funcion main() -> entero {
+  var a: entero = par::<entero, texto>(10, "x")  # explicit
+  var b: entero = id(7)                           # inferred
+  retornar a + b
+}`} titulo="instantiation" />
+
+  <h2>Monomorphization</h2>
+  <p>Each type combination of a generic function is specialized into a concrete copy at compile time. There is no runtime overhead: the cost is paid at compile time.</p>
+  <div class="grid-2">
+    <div class="panel"><h3>Supported argument types</h3><p>Primitives, <code>lista&lt;T&gt;</code>, <code>arreglo&lt;T, N&gt;</code> and concrete nominal types (structs/enums) where instantiation makes them concrete.</p></div>
+    <div class="panel"><h3>Restrictions</h3><p>Generic nominal types (<code>Caja&lt;T&gt;</code>) and <em>bounds</em>/traits on type parameters are out of scope for v1 (diagnostic <code>BAS-7125</code>).</p></div>
+  </div>
+
+  <h2>Common diagnostics</h2>
+  <ul>
+    <li><code>E1048</code> — invalid operation on an opaque type parameter (e.g. adding two <code>T</code> without a bound).</li>
+    <li><code>BAS-7011</code> / <code>BAS-7012</code> — ambiguous or conflicting inference.</li>
+    <li><code>BAS-7018</code> — growing polymorphic recursion detected during monomorphization.</li>
+  </ul>
+  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">Native/WASM partial</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/tipos-avanzados">Ver en español →</a></p>
+</Base>

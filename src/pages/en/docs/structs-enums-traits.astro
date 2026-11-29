@@ -1,0 +1,75 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Structs, enums and traits" descripcion="Nominal types (estructura, enumeracion), pattern matching (coincidir), traits and methods in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Structs, enums and traits</h1>
+    <p class="docs-lead">BASILISCO 0.7.0 supports nominal types with strict identity: structs, enums/ADTs, pattern matching and static traits with static resolution.</p>
+  </div>
+
+  <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> structs, enums, pattern matching and traits implemented and verified (Phase 08, closed). Tree-Walk↔VM parity verified; native/WASM backends with limited support or explicit rejection (<code>BAS-7124</code>).</p></div>
+
+  <h2>Structs <code>estructura</code></h2>
+  <p>Fields are private by default; use <code>publico</code> to expose them. Construction requires all fields.</p>
+  <Codigo codigo={`estructura Punto {
+    publico x: entero
+    publico y: entero
+}
+
+funcion origen() -> Punto {
+    retornar Punto { x: 0, y: 0 }
+}
+
+funcion mover(p: Punto, dx: entero) -> Punto {
+    var q: Punto = p
+    q.x = q.x + dx
+    retornar q
+}`} titulo="structs" />
+
+  <h2>Enums and ADTs <code>enumeracion</code></h2>
+  <p>Variants can be unit or carry positional payload. They are built as <code>Tipo.Variante</code> or <code>Tipo.Variante(...)</code>.</p>
+  <Codigo codigo={`enumeracion Opcion {
+    Ninguno
+    Alguno(entero)
+}`} titulo="enums" />
+
+  <h2>Pattern matching <code>coincidir</code></h2>
+  <p><code>coincidir</code> is an expression: its value is that of the selected arm. Exhaustiveness is mandatory; an unreachable pattern is an error (<code>BAS-7114</code>) and an incomplete match too (<code>BAS-7113</code>).</p>
+  <Codigo codigo={`funcion describir(o: Opcion) -> texto {
+    retornar coincidir o {
+        Opcion.Ninguno => "nada"
+        Opcion.Alguno(v) => "valor: " + texto(v)
+    }
+}`} titulo="match" />
+
+  <h2>Traits and methods <code>rasgo</code> / <code>implementar</code></h2>
+  <p>Traits declare method signatures; <code>implementar</code> provides them for a type. Resolution is static on the concrete type (no <em>trait objects</em> or dynamic dispatch).</p>
+  <Codigo codigo={`rasgo Mostrable {
+    funcion mostrar_texto(yo) -> texto
+}
+
+implementar Punto {
+    publico funcion suma(yo) -> entero {
+        retornar yo.x + yo.y
+    }
+}
+
+implementar Mostrable para Punto {
+    funcion mostrar_texto(yo) -> texto {
+        retornar "Punto(" + texto(yo.x) + ", " + texto(yo.y) + ")"
+    }
+}`} titulo="traits" />
+
+  <h2>Key rules</h2>
+  <div class="grid-2">
+    <div class="panel"><h3>Nominal identity</h3><p>Two types are compatible only if they are the same nominal type. No structural compatibility.</p></div>
+    <div class="panel"><h3>Values and copy</h3><p>Structs and enums are values: copied on assign, pass or return. <code>yo var</code> mutates a local copy.</p></div>
+    <div class="panel"><h3>Equality</h3><p><code>==</code>/<code>!=</code> on nominals is not supported in v1 (<code>BAS-7126</code>).</p></div>
+    <div class="panel"><h3>Recursion</h3><p>Prohibited by direct value; allowed indirectly through <code>lista&lt;T&gt;</code> or <code>arreglo&lt;T, N&gt;</code> (<code>BAS-7130</code>).</p></div>
+  </div>
+  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">Native/WASM limited</span></p>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/structs-enums-traits">Ver en español →</a></p>
+</Base>

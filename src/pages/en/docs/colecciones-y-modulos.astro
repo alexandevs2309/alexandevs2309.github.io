@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Codigo from '../../../components/Codigo.astro';
+---
+<Base lang="en" titulo="Collections and modules" descripcion="Arrays, lists, modules and project organization in BASILISCO.">
+  <div class="page-head">
+    <div class="hero-eyebrow">Documentation · Language</div>
+    <h1>Collections and modules</h1>
+    <p class="docs-lead">Data structures and code organization mechanisms, with guaranteed parts and parts still evolving.</p>
+  </div>
+
+  <h2>Collections <span class="tag ok">Guaranteed</span></h2>
+  <Codigo codigo={`var valores: arreglo<entero, 3> = [10, 20, 30]
+mostrar valores[0]
+
+var notas: lista<entero> = [8, 7, 9]
+notas[0] = 10`} titulo="collections" />
+  <p>Out-of-range accesses are errors. Operations like <code>agregar</code>, <code>eliminar</code> or <code>contiene</code> are documented as built-in functions (experimental extensions in their library set).</p>
+
+  <h2>Modules and projects <span class="tag exp">Prototype 0.7.0</span></h2>
+  <Codigo codigo={`# lib.bsk
+publico funcion doble(n) { retornar n * 2 }
+
+# main.bsk
+usar "lib.bsk" como lib
+mostrar lib.doble(5)`} titulo="modules" />
+  <ul>
+    <li><code>usar</code> to import and <code>publico</code> to export symbols.</li>
+    <li>Projects with a <code>basilisco.toml</code> manifest (basic fields) and evolving local dependency resolution.</li>
+    <li>Reproducible local packages/<code>basilisco.lock</code> and fail-closed remote distribution: see <a href="/docs/registro-remoto">Remote registry and BPK</a> (Spanish).</li>
+  </ul>
+
+  <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/colecciones-y-modulos">Ver en español →</a></p>
+</Base>
