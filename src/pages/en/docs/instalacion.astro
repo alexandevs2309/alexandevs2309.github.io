@@ -10,7 +10,16 @@ import nexo from '../../../data/nexo.json';
     <p class="docs-lead">BASILISCO is open source. Install it from crates.io or build from the public repository. Both require a Rust toolchain.</p>
   </div>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Rust (cargo). No official installer binaries (Homebrew, apt, winget) are published yet.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Rust (cargo). Linux x86_64 has a verified binary without Cargo on GitHub Releases. No official installer packages (Homebrew, apt, winget) yet.</p></div>
+
+  <h2>Linux x86_64 binary (no Cargo, verified)</h2>
+  <p>Download from <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">GitHub Release v0.8.0</a>. Verified by smoke test (2026-12-03, v0.8.0 tag, clean PATH).</p>
+  <Codigo codigo={`sha256sum -c basilisco-0.8.0-linux-x86_64.tar.gz.sha256
+tar -xzf basilisco-0.8.0-linux-x86_64.tar.gz
+cd basilisco-0.8.0-linux-x86_64
+./install.sh
+bsk --version`} titulo="Linux x86_64" />
+  <p><span class="tag ok">Verified</span> Linux x86_64. <span class="tag pl">Not certified</span> macOS/Windows/Linux ARM64.</p>
 
   <h2>From crates.io (published version {nexo.version})</h2>
   <Codigo codigo={`cargo install basilisco

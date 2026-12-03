@@ -6,7 +6,16 @@ import nexo from '../../data/nexo.json';
 <DocsShell titulo="Instalación" descripcion="Cómo instalar BASILISCO: código fuente público, crates.io y toolchain Rust." seccion="Primeros pasos" actual="/docs/instalacion">
   <p slot="lead">BASILISCO es de código abierto. Puedes instalarlo desde crates.io o compilarlo desde el repositorio público. En ambos casos se necesita una toolchain de Rust.</p>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> instalación desde fuente o crates.io requiere Rust (cargo). No se publican binarios instaladores oficiales (Homebrew, apt, winget) por ahora.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> la instalación desde fuente o crates.io requiere Rust (cargo). Para Linux x86_64 hay binario verificado sin Cargo en GitHub Releases. No se publican binarios instaladores oficiales (Homebrew, apt, winget) por ahora.</p></div>
+
+  <h2>Binario Linux x86_64 (sin Cargo, verificado)</h2>
+  <p>Descarga desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">GitHub Release v0.8.0</a>. Verificado por smoke test (2026-12-03, tag v0.8.0, PATH limpio).</p>
+  <Codigo codigo={`sha256sum -c basilisco-0.8.0-linux-x86_64.tar.gz.sha256
+tar -xzf basilisco-0.8.0-linux-x86_64.tar.gz
+cd basilisco-0.8.0-linux-x86_64
+./install.sh
+bsk --version`} titulo="Linux x86_64" />
+  <p><span class="tag ok">Verificado</span> Linux x86_64. <span class="tag pl">No certificado</span> macOS/Windows/Linux ARM64.</p>
 
   <h2>Desde crates.io (versión publicada {nexo.version})</h2>
   <Codigo codigo={`cargo install basilisco
@@ -35,6 +44,7 @@ basilisco --version`} titulo="instalar" />
   <h2>Verificación</h2>
   <ul>
     <li><span class="tag ok">Código abierto</span> — repositorio público y versión {nexo.version} en crates.io.</li>
-    <li><span class="tag pl">Por confirmar</span> — binarios instaladores multiplataforma no publicados.</li>
+    <li><span class="tag ok">Disponible</span> — binario Linux x86_64 (v0.8.0) con SHA256 y smoke verificado.</li>
+    <li><span class="tag pl">Por confirmar</span> — binarios instaladores/certificados para macOS, Windows y Linux ARM64.</li>
   </ul>
 </DocsShell>
