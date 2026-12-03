@@ -9,12 +9,13 @@ import nexo from '../../data/nexo.json';
   <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> la instalación desde fuente o crates.io requiere Rust (cargo). Para Linux x86_64 hay binario verificado sin Cargo en GitHub Releases. No se publican binarios instaladores oficiales (Homebrew, apt, winget) por ahora.</p></div>
 
   <h2>Binario Linux x86_64 (sin Cargo, verificado)</h2>
-  <p>Descarga desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">GitHub Release v0.8.0</a>. Verificado por smoke test (2026-12-03, tag v0.8.0, PATH limpio).</p>
+  <p>Descarga directa: <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz">basilisco-0.8.0-linux-x86_64.tar.gz</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz.sha256">SHA256</a> · <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">Release en GitHub</a>. Verificado por smoke test (2026-12-03, tag v0.8.0, PATH limpio).</p>
   <Codigo codigo={`sha256sum -c basilisco-0.8.0-linux-x86_64.tar.gz.sha256
 tar -xzf basilisco-0.8.0-linux-x86_64.tar.gz
 cd basilisco-0.8.0-linux-x86_64
 ./install.sh
 bsk --version`} titulo="Linux x86_64" />
+  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256: <code>52c048f1c7d656a2a68f6b7a3cc13291498ab742157767c163c143a37b788234</code></p>
   <p><span class="tag ok">Verificado</span> Linux x86_64. <span class="tag pl">No certificado</span> macOS/Windows/Linux ARM64.</p>
 
   <h2>Desde crates.io (versión publicada {nexo.version})</h2>
