@@ -3,7 +3,7 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
 ---
 <DocsShell titulo="Structs, enums y traits" descripcion="Tipos nominales (estructura, enumeracion), coincidencia de patrones (coincidir), rasgos y métodos en BASILISCO." seccion="Lenguaje" actual="/docs/structs-enums-traits">
-  <p slot="lead">BASILISCO 0.7.0 soporta tipos nominales con identidad estricta: structs, enums/ADTs, coincidencia de patrones y rasgos estáticos con resolución estática.</p>
+  <p slot="lead">BASILISCO 0.8.0 soporta tipos nominales con identidad estricta: structs, enums/ADTs, coincidencia de patrones y rasgos estáticos con resolución estática.</p>
 
   <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> structs, enums, pattern matching y traits implementados y verificados (Fase 08, cerrada). Paridad Tree-Walk↔VM verificada; backends nativo/WASM con soporte limitado o rechazo explícito (<code>BAS-7124</code>).</p></div>
 
@@ -65,5 +65,5 @@ implementar Mostrable para Punto {
     <div class="panel"><h3>Igualdad</h3><p><code>==</code>/<code>!=</code> sobre nominales no está soportado en v1 (<code>BAS-7126</code>).</p></div>
     <div class="panel"><h3>Recursividad</h3><p>Prohibida por valor directo; permitida indirecta a través de <code>lista&lt;T&gt;</code> o <code>arreglo&lt;T, N&gt;</code> (<code>BAS-7130</code>).</p></div>
   </div>
-  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM limitado</span></p>
+  <p><span class="tag exp">Línea 0.8.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM limitado</span></p>
 </DocsShell>

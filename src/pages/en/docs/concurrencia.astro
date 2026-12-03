@@ -6,7 +6,7 @@ import Codigo from '../../../components/Codigo.astro';
   <div class="page-head">
     <div class="hero-eyebrow">Documentation · Language</div>
     <h1>Concurrency (tasks and channels)</h1>
-    <p class="docs-lead">BASILISCO 0.7.0 offers OS-thread-based concurrency with task and channel primitives, exposed as built-in functions and verified on Tree-Walk and VM.</p>
+    <p class="docs-lead">BASILISCO 0.8.0 offers OS-thread-based concurrency with task and channel primitives, exposed as built-in functions and verified on Tree-Walk and VM.</p>
   </div>
 
   <div class="callout"><span class="callout-icon">✔</span><p><strong>Status:</strong> robust concurrency implemented and verified (Phase 10, closed). Observable Tree-Walk↔VM parity verified; cancellation and timeout are outside the contract.</p></div>
@@ -54,7 +54,7 @@ mostrar "Fin"`} titulo="concurrency" />
 
   <h2>Limits</h2>
   <p>No <code>select</code>/multiplexing, <em>broadcast</em>, cooperative cancellation or timeout. <code>iniciar_tarea</code> runs named functions without arguments.</p>
-  <p><span class="tag exp">Prototype 0.7.0</span> · TW/VM parity verified · <span class="tag pl">No cancellation/timeout</span></p>
+  <p><span class="tag exp">0.8.0 line</span> · TW/VM parity verified · <span class="tag pl">No cancellation/timeout</span></p>
 
   <p style="margin-top:1.5rem;"><a class="text-link" href="/en/docs">Docs hub →</a> · <a class="text-link" href="/docs/concurrencia">Ver en español →</a></p>
 </Base>

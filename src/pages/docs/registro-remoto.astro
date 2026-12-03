@@ -3,7 +3,7 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
 ---
 <DocsShell titulo="Registro remoto y paquetes BPK" descripcion="Formato de paquetes .bpk, autenticidad fail-closed, lock reproducible y registro remoto de BASILISCO." seccion="Herramientas y ecosistema" actual="/docs/registro-remoto">
-  <p slot="lead">BASILISCO 0.7.0 define un ecosistema de paquetes con formato <code>.bpk</code>, verificación de integridad y autenticidad, y un registro remoto fail-closed. El protocolo evoluciona por etapas (R1–R8).</p>
+  <p slot="lead">BASILISCO 0.8.0 define un ecosistema de paquetes con formato <code>.bpk</code>, verificación de integridad y autenticidad, y un registro remoto fail-closed. El protocolo evoluciona por etapas (R1–R8).</p>
 
   <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> paquetes y registro remoto implementados y verificados (Fase 12, cerrada): autenticidad remota fail-closed y reinstalación reproducible desde <code>basilisco.lock</code>.</p></div>
 
@@ -44,5 +44,5 @@ http = "^1.2.0"`} titulo="manifiesto" />
     <li>No se anuncia un registro público oficial: la URL <code>registry.basilisco.dev</code> es la prevista por el protocolo, no un servicio público confirmado.</li>
     <li>Distribución/rotación/revocación avanzada de claves y estados formales del lock son residuales.</li>
   </ul>
-  <p><span class="tag exp">Prototipo 0.7.0</span> · Autenticidad fail-closed · <span class="tag pl">Publicación remota por confirmar</span></p>
+  <p><span class="tag exp">Línea 0.8.0</span> · Autenticidad fail-closed · <span class="tag pl">Publicación remota por confirmar</span></p>
 </DocsShell>

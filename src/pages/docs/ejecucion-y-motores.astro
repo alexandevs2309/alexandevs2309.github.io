@@ -2,7 +2,7 @@
 import DocsShell from '../../components/docs/DocsShell.astro';
 ---
 <DocsShell titulo="Ejecución y motores" descripcion="Arquitectura de ejecución de BASILISCO: pipeline, HIR/MIR, motores Tree-Walk y VM, y backends nativo/WASM." seccion="Arquitectura" actual="/docs/ejecucion-y-motores">
-  <p slot="lead">Cómo se ejecuta BASILISCO 0.7.0: pipeline de compilación verificado, dos motores con paridad y backends experimentales.</p>
+  <p slot="lead">Cómo se ejecuta BASILISCO 0.8.0: pipeline de compilación verificado, dos motores con paridad y backends experimentales.</p>
 
   <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> arquitectura implementada y verificada (Fases 00–13 cerradas). Ejecución por defecto en VM (MIR) y Tree-Walk, con paridad observable verificada en el subconjunto soportado.</p></div>
 
@@ -22,11 +22,11 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 
   <h2>Backends</h2>
   <div class="grid-2">
-    <div class="panel"><h3>Nativo <span class="tag exp">Prototipo 0.7.0</span></h3><p>Backend nativo con funciones de primera clase y clausuras en subconjunto; paridad nativa↔VM parcial. Capacidades nominales/FFI pueden rechazarse con <code>BAS-7124</code>.</p></div>
-    <div class="panel"><h3>WebAssembly <span class="tag exp">Prototipo 0.7.0</span></h3><p>Backend WASM experimental con soporte por capacidad. Nominales y concurrencia no soportados se rechazan explícitamente (<code>BAS-7124</code>).</p></div>
+    <div class="panel"><h3>Nativo <span class="tag exp">Línea 0.8.0</span></h3><p>Backend nativo con funciones de primera clase y clausuras en subconjunto; paridad nativa↔VM parcial. Capacidades nominales/FFI pueden rechazarse con <code>BAS-7124</code>.</p></div>
+    <div class="panel"><h3>WebAssembly <span class="tag exp">Línea 0.8.0</span></h3><p>Backend WASM experimental con soporte por capacidad. Nominales y concurrencia no soportados se rechazan explícitamente (<code>BAS-7124</code>).</p></div>
   </div>
 
   <h2>Capas de capacidad</h2>
   <p>Cada capacidad se clasifica por capa: semántica/tipos, HIR/MIR, codegen y ejecución. Una capacidad puede ser semánticamente válida y aun así no estar soportada en un backend, en cuyo caso se rechaza limpiamente.</p>
-  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
+  <p><span class="tag exp">Línea 0.8.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
 </DocsShell>

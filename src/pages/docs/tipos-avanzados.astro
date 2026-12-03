@@ -3,7 +3,7 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 import Codigo from '../../components/docs/../../components/Codigo.astro';
 ---
 <DocsShell titulo="Tipos avanzados y genéricos" descripcion="Funciones genéricas, parámetros de tipo, inferencia y monomorfización en BASILISCO." seccion="Lenguaje" actual="/docs/tipos-avanzados">
-  <p slot="lead">BASILISCO 0.7.0 incorpora funciones genéricas con parámetros de tipo, inferencia en el punto de llamada y monomorfización por motor (Tree-Walk y VM).</p>
+  <p slot="lead">BASILISCO 0.8.0 incorpora funciones genéricas con parámetros de tipo, inferencia en el punto de llamada y monomorfización por motor (Tree-Walk y VM).</p>
 
   <div class="callout"><span class="callout-icon">✔</span><p><strong>Estado:</strong> genéricos y monomorfización implementados y verificados (Fases 06–07, cerradas). Paridad Tree-Walk↔VM verificada en el subconjunto soportado.</p></div>
 
@@ -42,5 +42,5 @@ funcion main() -> entero {
     <li><code>BAS-7011</code> / <code>BAS-7012</code> — inferencia ambigua o en conflicto.</li>
     <li><code>BAS-7018</code> — recursión polimórfica creciente detectada durante la monomorfización.</li>
   </ul>
-  <p><span class="tag exp">Prototipo 0.7.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
+  <p><span class="tag exp">Línea 0.8.0</span> · Paridad TW/VM verificada · <span class="tag pl">Nativo/WASM parcial</span></p>
 </DocsShell>
