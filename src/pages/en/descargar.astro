@@ -13,7 +13,7 @@ import Base from '../../layouts/Base.astro';
       <div>
         <div class="mono-label">Current version</div>
         <h2 style="margin:.2rem 0 .3rem;">BASILISCO 0.8.0 <span class="tag ok">Published</span></h2>
-        <p style="margin:0; color:var(--muted);">Install with <code>cargo install basilisco</code> (crates.io), build from the public repository, or download the verified Linux x86_64 binary from GitHub Releases. Rust only required for Cargo/source install.</p>
+        <p style="margin:0; color:var(--muted);">Install with <code>cargo install basilisco</code> (crates.io), build from the public repository, or download the verified Linux x86_64 binary from GitHub Releases. Cargo only required for crates.io/source install.</p>
       </div>
       <a class="btn" href="/en/docs/instalacion">Installation guide</a>
     </div>
@@ -42,7 +42,7 @@ scoop install basilisco</code></pre><p><span class="tag pl">Not available yet</s
 
   <section class="section-head"><h2>From source</h2><p>For contributors or environments with access to the project source.</p></section>
   <div class="panel">
-    <pre class="plain"><code># Requires Rust toolchain (edition 2024)
+    <pre class="plain"><code># Requires Cargo toolchain (edition 2024)
 git clone https://github.com/alexandevs2309/nexo
 cd nexo/prototipo
 cargo build --release

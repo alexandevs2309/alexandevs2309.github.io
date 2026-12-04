@@ -3,14 +3,14 @@ import Base from '../../../layouts/Base.astro';
 import Codigo from '../../../components/Codigo.astro';
 import nexo from '../../../data/nexo.json';
 ---
-<Base lang="en" titulo="Installation" descripcion="How to install BASILISCO: public source, crates.io and the Rust toolchain.">
+<Base lang="en" titulo="Installation" descripcion="How to install BASILISCO: Linux x64 binary, crates.io, or source.">
   <div class="page-head">
     <div class="hero-eyebrow">Documentation · First steps</div>
     <h1>Installation</h1>
-    <p class="docs-lead">BASILISCO is open source. Use the verified Linux x86_64 binary (no Cargo), install from crates.io, or build from the public repository. Rust is only needed for crates.io/source installs.</p>
+    <p class="docs-lead">BASILISCO is open source. Use the verified Linux x86_64 binary (no Cargo), install from crates.io, or build from the public repository. Cargo is only needed for crates.io/source installs.</p>
   </div>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Rust (cargo). Linux x86_64 has a verified binary without Cargo on GitHub Releases. No official installer packages (Homebrew, apt, winget) yet.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Cargo. Linux x86_64 has a verified binary without Cargo on GitHub Releases. No official installer packages (Homebrew, apt, winget) yet.</p></div>
 
   <h2>Linux x86_64 binary (no Cargo, verified)</h2>
   <p>Direct download: <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz">basilisco-0.8.0-linux-x86_64.tar.gz</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz.sha256">SHA256</a> · <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">GitHub release</a>. Verified by smoke test (2026-12-03, v0.8.0 tag, clean PATH).</p>

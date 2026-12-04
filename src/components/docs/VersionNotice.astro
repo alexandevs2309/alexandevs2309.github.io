@@ -10,11 +10,11 @@ const perfil = nexo.profile;
     <span class="tag ok">Perfil {perfil}</span>
   </div>
   <p style="margin:0 0 .6rem; color:var(--muted); font-size:.9rem;">
-    <strong>{current}</strong> es la línea actual en desarrollo (código abierto, Apache-2.0). <strong>{perfil}</strong> es el perfil garantizado acotado. Cuando una página aplica a ambos, el perfil {perfil} es la garantía mínima; lo que solo existe en {current} se marca como experimental/línea actual.
+    <strong>{current}</strong> es la línea actual en desarrollo (0.x, código abierto Apache-2.0). <strong>{perfil}</strong> es el perfil garantizado acotado. Cuando una página aplica a ambos, {perfil} es la garantía mínima; las capacidades fuera de {perfil} se marcan como experimentales o en evolución.
   </p>
   <div class="docs-legend" style="display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; font-size:.82rem; color:var(--muted);">
-    <span><span class="tag ok">Garantizado</span> perfil {perfil}</span>
-    <span><span class="tag exp">Línea {current}</span> implementado en la línea actual, puede cambiar</span>
+    <span><span class="tag ok">Garantizado</span> dentro del perfil {perfil}</span>
+    <span><span class="tag exp">Línea {current}</span> implementado en la línea actual; puede cambiar</span>
     <span><span class="tag pl">Por confirmar</span> sin evidencia pública suficiente</span>
   </div>
 </div>
