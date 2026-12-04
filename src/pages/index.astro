@@ -187,14 +187,14 @@ const ecosistema = [
 
 <style>
   .hero-panel { position: relative; }
-  .hero-mascot { position: absolute; top: -2.2rem; right: -1.4rem; width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--glow), var(--sh-lg); }
+  .hero-mascot { position: absolute; top: -2.2rem; right: -1.4rem; width: 96px; height: 96px; border-radius: 50%; border: 1px solid #2E4038; background: #101A16; box-shadow: 0 0 0 1px rgba(0,201,135,.18), 0 0 32px rgba(0,201,135,.08), 0 20px 50px rgba(0,0,0,.45); }
   .built-with { margin: -.4rem 0 1.5rem; color: var(--muted); font-size: .9rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
   .built-with strong { color: var(--text-2); font-weight: 600; }
   .muted-note { color: var(--muted-2); font-size: .82rem; }
   @media (max-width: 900px) { .hero-mascot { width: 72px; height: 72px; top: -1.4rem; right: -.4rem; } }
-  .eco-row { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin-top: 1rem; }
-  .eco-logo { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); text-decoration: none; font: 600 .9rem 'Sora', sans-serif; padding: .35rem .2rem; border-radius: var(--r-sm); transition: color .15s; }
+  .eco-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.25rem; }
+  .eco-logo { display: inline-flex; align-items: center; gap: .55rem; color: var(--text-2); text-decoration: none; font: 550 .88rem 'Inter', sans-serif; padding: .7rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.015); transition: color .15s, border-color .15s, background .15s, transform .15s; }
   .eco-logo svg { color: var(--muted-2); flex: 0 0 auto; transition: color .15s; }
-  .eco-logo:hover { color: var(--text); }
+  .eco-logo:hover { color: var(--text); border-color: rgba(36,211,148,.22); background: rgba(36,211,148,.04); transform: translateY(-1px); }
   .eco-logo:hover svg { color: var(--accent-light); }
 </style>
