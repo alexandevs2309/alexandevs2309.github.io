@@ -25,11 +25,14 @@ const porDefecto = ejemplos['Funciones'];
 const API = import.meta.env.PUBLIC_PLAYGROUND_API || 'http://localhost:8787';
 const EJECUCION_ACTIVA = !!import.meta.env.PUBLIC_PLAYGROUND_API;
 ---
-<Base titulo="Playground" descripcion="Editor interactivo de BASILISCO en el navegador. La ejecución real en el navegador está próximamente.">
+<Base titulo="Playground" descripcion={EJECUCION_ACTIVA ? "Editor interactivo de BASILISCO en el navegador con ejecución real (preview)." : "Editor interactivo de BASILISCO en el navegador. La ejecución real en el navegador está próximamente."}>
   <div class="page-head">
     <div class="hero-eyebrow">Playground</div>
     <h1>Prueba BASILISCO en el navegador</h1>
-    <p class="docs-lead">Editor interactivo con ejemplos, compartir y restablecer. La ejecución real está <strong>próximamente</strong>; mientras tanto, explora los ejemplos y ejecuta localmente con el CLI.</p>
+    <p class="docs-lead">{EJECUCION_ACTIVA
+      ? <span>Editor interactivo con ejecución real en preview (sandbox best-effort, límites de tiempo/memoria/salida). También puedes descargar el binario o usar el CLI.</span>
+      : <span>Editor interactivo con ejemplos, compartir y restablecer. La ejecución real está <strong>próximamente</strong>; mientras tanto, explora los ejemplos y ejecuta localmente con el CLI.</span>
+    }</p>
   </div>
 
   <div class="panel" style="padding:0; overflow:hidden;">
