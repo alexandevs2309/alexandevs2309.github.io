@@ -13,21 +13,21 @@ import nexo from '../../../data/nexo.json';
   <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Cargo. Linux x86_64 has a verified binary without Cargo on GitHub Releases. No official installer packages (Homebrew, apt, winget) yet.</p></div>
 
   <h2>Linux x86_64 binary (no Cargo, verified)</h2>
-  <p>Direct download from <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.0">GitHub Release v0.8.0</a>. Verified by smoke test (tarball from v0.8.0 tag, clean PATH; .deb packaged from the published tarball and smoke-tested by extraction).</p>
+  <p>Direct download from <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v0.8.0</a>. Verified by smoke test (tarball from v0.8.0 tag, clean PATH; .deb packaged from the published tarball and smoke-tested by extraction).</p>
 
   <h3>Option A: .deb (Debian/Ubuntu)</h3>
-  <Codigo codigo={`sha256sum -c basilisco_0.8.0_amd64.deb.sha256
-sudo dpkg -i basilisco_0.8.0_amd64.deb
+  <Codigo codigo={`sha256sum -c basilisco_0.8.1_amd64.deb.sha256
+sudo dpkg -i basilisco_0.8.1_amd64.deb
 bsk --version`} titulo=".deb" />
-  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256 (.deb): <code>2dfee12531649be0e68458d874589cea2b298b7ec0f1475fa80f974c4039b8f2</code> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco_0.8.0_amd64.deb">Download .deb</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco_0.8.0_amd64.deb.sha256">SHA256</a></p>
+  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256 (.deb): <code>ba385fba6c4e7784520433b67010a312cb25441cd9505b71444ed55c4abdcaa6</code> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_amd64.deb">Download .deb</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_amd64.deb.sha256">SHA256</a></p>
 
   <h3>Option B: tar.gz</h3>
-  <Codigo codigo={`sha256sum -c basilisco-0.8.0-linux-x86_64.tar.gz.sha256
-tar -xzf basilisco-0.8.0-linux-x86_64.tar.gz
-cd basilisco-0.8.0-linux-x86_64
+  <Codigo codigo={`sha256sum -c basilisco-0.8.1-linux-x86_64.tar.gz.sha256
+tar -xzf basilisco-0.8.1-linux-x86_64.tar.gz
+cd basilisco-0.8.1-linux-x86_64
 ./install.sh
 bsk --version`} titulo="tar.gz" />
-  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256 (tar.gz): <code>52c048f1c7d656a2a68f6b7a3cc13291498ab742157767c163c143a37b788234</code> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz">Download tar.gz</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.0/basilisco-0.8.0-linux-x86_64.tar.gz.sha256">SHA256</a></p>
+  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256 (tar.gz): <code>c74f7a916c6beb3176427f2bbc48b4309dfa44001d52661072e0c456e25a651a</code> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-linux-x86_64.tar.gz">Download tar.gz</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-linux-x86_64.tar.gz.sha256">SHA256</a></p>
   <p><span class="tag ok">Verified</span> Linux x86_64. <span class="tag pl">Not certified</span> macOS/Windows/Linux ARM64.</p>
 
   <h2>From crates.io (published version {nexo.version})</h2>
