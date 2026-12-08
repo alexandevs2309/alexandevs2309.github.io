@@ -19,7 +19,7 @@ import Base from '../../layouts/Base.astro';
     </div>
   </div>
 
-  <section class="section-head"><h2>Download by platform</h2><p>Verified Linux x86_64 binary available in v0.8.0. Other platforms/installer packages pending certification or publication.</p></section>
+  <section class="section-head"><h2>Download by platform</h2><p>Verified Linux x86_64 and Windows x64 (MSI, CI build) available in v0.8.1. Other platforms/installer packages pending certification or publication.</p></section>
   <div class="grid-3">
     <div class="panel" style="border-color:rgba(36,211,148,.22); background:linear-gradient(180deg,rgba(36,211,148,.05),transparent 30%),var(--surface);"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;"><h3 style="margin:0;">Linux</h3><span class="tag ok">Verified v0.8.1</span></div><p style="margin:.35rem 0 0;color:var(--muted);">x86_64 · Debian/Ubuntu and generic</p><p style="color:var(--muted-2); font-size:.9rem; margin-top:.5rem;">Verified binaries with SHA256 and smoke test. Includes <code>basilisco</code> and <code>bsk</code>.</p>
       <div style="display:grid; gap:.6rem; margin-top:.8rem;">
@@ -35,7 +35,17 @@ import Base from '../../layouts/Base.astro';
       </details>
       <p style="margin-top:.6rem; font-size:.85rem;"><a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1" class="text-link">View release on GitHub →</a> · <span style="color:var(--muted-2);">ARM64: pending</span></p></div>
     <div class="panel"><h3>macOS</h3><p>Intel / Apple Silicon · .tar.gz / .pkg</p><p><span class="tag pl">Coming soon</span></p><p style="color:var(--muted-2); font-size:.9rem;">Homebrew planned.</p></div>
-    <div class="panel"><h3>Windows</h3><p>x86_64 / ARM64 · .zip / .msi</p><p><span class="tag pl">Coming soon</span></p><p style="color:var(--muted-2); font-size:.9rem;">Winget/Scoop planned.</p></div>
+    <div class="panel" style="border-color:rgba(36,211,148,.22); background:linear-gradient(180deg,rgba(36,211,148,.05),transparent 30%),var(--surface);"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;"><h3 style="margin:0;">Windows</h3><span class="tag ok">Available v0.8.1</span></div><p style="margin:.35rem 0 0;color:var(--muted);">x64 · MSI (installer)</p><p style="color:var(--muted-2); font-size:.9rem; margin-top:.5rem;">Automated CI build. Installs <code>bsk.exe</code> and adds it to PATH. Not code-signed.</p>
+      <div style="display:grid; gap:.6rem; margin-top:.8rem;">
+        <a class="btn" href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi" style="justify-content:center;">Download .msi (x64)</a>
+      </div>
+      <details style="margin-top:.75rem; font-size:.82rem; color:var(--muted-2);">
+        <summary style="cursor:pointer; color:var(--muted);">SHA256 verification</summary>
+        <div style="margin-top:.45rem; display:grid; gap:.35rem;">
+          <div><span style="color:var(--muted);">.msi</span> <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi.sha256" class="text-link">.sha256 file</a><br><code style="font-size:.74rem; word-break:break-all;">9014388b7af1e561bdaa8b28f98556f545941858a300fd3e1e3242802eddab2c</code></div>
+        </div>
+      </details>
+      <p style="margin-top:.6rem; font-size:.85rem;"><a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1" class="text-link">View release on GitHub →</a> · <span style="color:var(--muted-2);">ARM64: pending</span></p></div>
   </div>
 
   <section class="section-head"><h2>Package managers</h2><p>Install via standard ecosystems once packages are published.</p></section>
@@ -66,5 +76,5 @@ cargo build --release
     <a class="link-card" href="/en/ejemplos"><h3>Examples</h3><p>Ready-to-explore programs.</p><div class="meta">View examples →</div></a>
   </div>
 
-  <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">◆</span><p><strong>Note:</strong> Linux x86_64 has a verified v0.8.0 binary. macOS/Windows and Linux ARM64 do not have certified/published binaries yet; “Coming soon” channels will be enabled when evidence is available.</p></div>
+  <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">◆</span><p><strong>Note:</strong> Linux x86_64 has a verified v0.8.1 binary and Windows x64 has an MSI (CI build) in v0.8.1. macOS and Linux ARM64 do not have certified/published binaries yet; “Coming soon” channels will be enabled when evidence is available.</p></div>
 </Base>
