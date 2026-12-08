@@ -41,18 +41,18 @@ const construir = [
   },
   {
     icono: '<path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
-    titulo: 'WebAssembly',
-    texto: 'Publica módulos y combínalos con npm y webpack, un componente a la vez.',
+    titulo: 'WebAssembly (experimental)',
+    texto: 'Backend WASM en subconjunto experimental para explorar ejecución fuera del runtime nativo.',
   },
   {
     icono: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
-    titulo: 'Servicios de red',
-    texto: 'Concurrencia con tareas y canales FIFO, con un footprint de recursos pequeño.',
+    titulo: 'Concurrencia y red',
+    texto: 'Tareas, canales y APIs de red/HTTP en evolución (WS3/HTTP experimental).',
   },
   {
     icono: '<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>',
     titulo: 'Sistemas y FFI',
-    texto: 'Control de bajo nivel con FFI/ABI C (subconjunto) y stdlib con matriz de paridad.',
+    texto: 'FFI/ABI C en subconjunto y stdlib en crecimiento, con pruebas de paridad.',
   },
 ];
 
@@ -77,21 +77,16 @@ const ecosistema = [
 >
   <section class="hero-rich">
     <div>
-      <div class="hero-eyebrow">BASILISCO 0.8.1 · En desarrollo (0.x) · Código abierto (Apache-2.0)</div>
-      <h1>BASILISCO<br><em>software fiable y eficiente</em></h1>
+      <div class="hero-eyebrow">BASILISCO 0.8.1 · 0.x en desarrollo · Apache-2.0</div>
+      <h1>BASILISCO<br><em>lenguaje en español, con base técnica real</em></h1>
       <p class="hero-sub">
-        Lenguaje de programación con sintaxis en español y de código abierto. VM (IR/MIR) y Tree-Walk, tipos avanzados, genéricos, structs/enums/traits, concurrencia, FFI y herramientas.
+        Lenguaje de programación de código abierto con sintaxis en español. Incluye VM/Tree-Walk, tipos, módulos, concurrencia, FFI y tooling en evolución.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="/docs">Empezar a usar BASILISCO</a>
-        <a class="btn s" href="/aprender">Tutorial guiado</a>
-        <a class="btn ghost" href="https://github.com/alexandevs2309/nexo" rel="noopener">Ver en GitHub</a>
+        <a class="btn" href="/descargar">Descargar</a>
+        <a class="btn s" href="/docs/guia-de-inicio">Empezar en 5 min</a>
+        <a class="btn ghost" href="https://github.com/alexandevs2309/nexo" rel="noopener">GitHub</a>
       </div>
-      <p class="hero-status">
-        <span class="tag ok">0.8.1</span>
-        <span class="tag ok">Código abierto</span>
-        <span class="tag ok">Documentación completa</span>
-      </p>
     </div>
     <div class="hero-panel">
       <img class="hero-mascot" src="/mascota-hero.jpg" alt="" aria-hidden="true" width="96" height="96" fetchpriority="high" />
@@ -102,9 +97,9 @@ const ecosistema = [
 
   <section class="kpi-row" aria-label="Resumen del proyecto">
     <div class="kpi"><strong>0.8.1</strong><span>Versión actual</span></div>
-    <div class="kpi"><strong>crates.io</strong><span>Disponible (Cargo)</span></div>
-    <div class="kpi"><strong>Linux x64</strong><span>Binario verificado</span></div>
-    <div class="kpi"><strong>Apache-2.0</strong><span>Licencia del código</span></div>
+    <div class="kpi"><strong>Linux/Windows/macOS</strong><span>Descargas disponibles</span></div>
+    <div class="kpi"><strong>VM + TW</strong><span>Ejecución y tooling</span></div>
+    <div class="kpi"><strong>Apache-2.0</strong><span>Código abierto</span></div>
   </section>
 
   <section>
