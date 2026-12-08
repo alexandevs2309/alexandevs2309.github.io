@@ -30,6 +30,15 @@ import Base from '../../layouts/Base.astro';
     </div>
   </div>
 
+  <div class="panel" style="margin-bottom:1.25rem;">
+    <h3 style="margin-top:0;">Quick install (command)</h3>
+    <p style="color:var(--muted); margin-top:.35rem;">Linux / macOS:</p>
+    <pre class="plain small"><code>curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash</code></pre>
+    <p style="color:var(--muted); margin-top:.75rem;">Windows (PowerShell):</p>
+    <pre class="plain small"><code>irm https://alexandevs2309.github.io/get-basilisco.ps1 | iex</code></pre>
+    <p style="color:var(--muted-2); font-size:.86rem; margin-top:.6rem;">The scripts download the official release, verify SHA256, then install/start the installer. You can also use the manual links below.</p>
+  </div>
+
   <section class="section-head" id="all"><h2>Downloads for other platforms</h2><p>Linux (x86_64/ARM64), Windows x64 (MSI), and macOS (Apple Silicon) available in v0.8.1 (CI builds; Linux x86_64 smoke-verified). Other packages/channels pending.</p></section>
   <div class="grid-3">
     <div class="panel" style="border-color:rgba(36,211,148,.22); background:linear-gradient(180deg,rgba(36,211,148,.05),transparent 30%),var(--surface);"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;"><h3 style="margin:0;">Linux</h3><span class="tag ok">Available v0.8.1</span></div><p style="margin:.35rem 0 0;color:var(--muted);">x86_64 / ARM64 · Debian/Ubuntu and generic</p><p style="color:var(--muted-2); font-size:.9rem; margin-top:.5rem;">x86_64 smoke-verified. ARM64 CI build. Includes <code>basilisco</code> and <code>bsk</code>.</p>
