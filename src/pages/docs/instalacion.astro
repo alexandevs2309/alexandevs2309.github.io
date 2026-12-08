@@ -6,10 +6,20 @@ import nexo from '../../data/nexo.json';
 <DocsShell titulo="Instalación" descripcion="Cómo instalar BASILISCO: binario Linux x64, crates.io o código fuente." seccion="Primeros pasos" actual="/docs/instalacion">
   <p slot="lead">BASILISCO es de código abierto. Puedes usar el binario Linux x86_64 verificado (sin Cargo), instalarlo desde crates.io o compilarlo desde el repositorio público. Cargo solo es necesario para crates.io o código fuente.</p>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> la instalación desde fuente o crates.io requiere Cargo. Para Linux x86_64 hay binario verificado sin Cargo en GitHub Releases. No hay paquetes instaladores oficiales (Homebrew, apt, winget) por ahora.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> la instalación desde fuente o crates.io requiere Cargo. Para Linux x86_64 hay binario verificado sin Cargo y para Windows x64 hay MSI (build CI) en GitHub Releases. Homebrew/winget/scoop quedan pendientes.</p></div>
 
-  <h2>Binario Linux x86_64 (sin Cargo, verificado)</h2>
-  <p>Descarga directa desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v0.8.1</a>. Verificado por smoke test (tarball desde tag v0.8.1, PATH limpio; .deb empaquetado desde el tarball publicado con smoke por extracción).</p>
+  <h2>Binarios descargables (sin Cargo)</h2>
+  <p>Descarga directa desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v0.8.1</a>.</p>
+
+  <h3>Windows x64 (MSI)</h3>
+  <p>Instalador MSI generado por CI (no firmado). Instala <code>bsk.exe</code> y lo agrega al PATH.</p>
+  <Codigo codigo={`# Descarga basilisco-0.8.1-windows-x64.msi desde GitHub Releases
+# Ejecuta el instalador y luego:
+bsk --version`} titulo="Windows (.msi)" />
+  <p style="font-size:.85rem; color:var(--muted-2); word-break:break-all;">SHA256 (.msi): <code>9014388b7af1e561bdaa8b28f98556f545941858a300fd3e1e3242802eddab2c</code> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi">Descargar .msi</a> · <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi.sha256">SHA256</a></p>
+
+  <h3>Linux x86_64 (verificado)</h3>
+  <p>Verificado por smoke test (tarball desde tag v0.8.1, PATH limpio; .deb empaquetado desde el tarball publicado con smoke por extracción).</p>
 
   <h3>Opción A: .deb (Debian/Ubuntu)</h3>
   <Codigo codigo={`sha256sum -c basilisco_0.8.1_amd64.deb.sha256
@@ -44,7 +54,7 @@ cargo install --path .
 basilisco --version`} titulo="instalar" />
 
   <h2>Plataformas</h2>
-  <p>Certificación inicial documentada en <strong>Linux x86_64</strong>. Windows, macOS y ARM64 no están certificados por una matriz de CI.</p>
+  <p>Binarios publicados: <strong>Linux x86_64</strong> (verificado) y <strong>Windows x64</strong> (MSI, build CI). La CI multiplataforma ejecuta checks en Linux, Windows, macOS y Linux ARM64; eso es evidencia de compilación/tests, no equivale a binarios certificados/publicados para todas las plataformas.</p>
 
   <h2>Extensión de editor</h2>
   <p>La extensión VS Code disponible en este sitio proporciona resaltado de sintaxis y soporte básico de edición para <code>.bsk</code>/<code>.nexo</code> (publicada <strong>0.3.2</strong>; la <strong>0.4.0</strong> con LSP/DAP está próximamente). <strong>No instala el intérprete</strong>.</p>
@@ -53,7 +63,8 @@ basilisco --version`} titulo="instalar" />
   <h2>Verificación</h2>
   <ul>
     <li><span class="tag ok">Código abierto</span> — repositorio público y versión {nexo.version} en crates.io.</li>
-    <li><span class="tag ok">Disponible</span> — binarios Linux x86_64 (v0.8.0): .tar.gz y .deb con SHA256 y smoke verificado.</li>
-    <li><span class="tag pl">Por confirmar</span> — binarios instaladores/certificados para macOS, Windows y Linux ARM64.</li>
+    <li><span class="tag ok">Disponible</span> — Linux x86_64 (v0.8.1): .tar.gz y .deb con SHA256 y smoke verificado.</li>
+    <li><span class="tag ok">Disponible</span> — Windows x64 (v0.8.1): MSI (build CI) con SHA256 (no firmado).</li>
+    <li><span class="tag pl">Por confirmar</span> — binarios instaladores/certificados para macOS y Linux ARM64.</li>
   </ul>
 </DocsShell>
