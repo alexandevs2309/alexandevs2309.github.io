@@ -243,7 +243,7 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 .anot tr:hover td { background: rgba(255,255,255,.02); }
 .anot td.n { color: var(--code-muted); text-align: right; user-select: none; padding-right: .4rem; font-size: .8rem; min-width: 2.2rem; }
 .anot td.c { white-space: pre; font-family: 'JetBrains Mono', monospace; padding-right: 1.2rem; }
-.anot td.t { color: #A8C7BA; min-width: 14rem; font-size: .86rem; border-left: 1px solid var(--border); font-style: italic; padding-left: 1rem; }
+.anot td.t { color: var(--muted); min-width: 14rem; font-size: .86rem; border-left: 1px solid var(--border); font-style: italic; padding-left: 1rem; }
 .anot-copy { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); padding: .35rem .75rem; border-radius: var(--r-sm); cursor: pointer; font: 500 .75rem 'JetBrains Mono', monospace; }
 .anot-copy:hover { border-color: var(--accent); color: var(--accent-light); }
 
@@ -471,7 +471,7 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 .hero-rich::before { content: ''; position: absolute; top: -6rem; left: -15%; width: 70%; height: 140%; background: radial-gradient(ellipse at 30% 40%, rgba(36,211,148,.16), transparent 55%), radial-gradient(ellipse at 70% 20%, rgba(215,194,143,.08), transparent 45%); pointer-events: none; }
 .hero-rich h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -.055em; margin-bottom: .2rem; max-width: 11ch; }
 .hero-rich h1 em { display: block; font-size: .52em; line-height: 1.1; letter-spacing: -.03em; margin-top: .35rem; background: linear-gradient(135deg, #7BEBC0 0%, #D7C28F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.hero-rich .hero-sub { max-width: 54ch; font-size: 1.12rem; line-height: 1.8; color: #A9BBB2; margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid rgba(36,211,148,.35); }
+.hero-rich .hero-sub { max-width: 54ch; font-size: 1.12rem; line-height: 1.8; color: var(--muted); margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid rgba(36,211,148,.35); }
 .hero-panel { background: linear-gradient(180deg, rgba(18,28,24,.9), rgba(10,16,14,.94)); border: 1px solid rgba(140,170,156,.18); border-radius: 24px; padding: 1.1rem; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(36,211,148,.05), 0 0 120px rgba(36,211,148,.06); position: relative; }
 .hero-panel::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(36,211,148,.35), transparent); border-radius: 24px 24px 0 0; }
 .hero-panel .anot { margin: 0; border: 0; box-shadow: none; background: transparent; }
