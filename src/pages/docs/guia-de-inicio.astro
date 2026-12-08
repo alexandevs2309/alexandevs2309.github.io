@@ -4,6 +4,19 @@ import DocsShell from '../../components/docs/DocsShell.astro';
 <DocsShell titulo="Guía de inicio" descripcion="Ruta recomendada para empezar con BASILISCO: instalación, primer programa, conceptos base y siguientes pasos." seccion="Primeros pasos" actual="/docs/guia-de-inicio">
   <p slot="lead">Un camino claro para pasar de cero a escribir programas básicos en BASILISCO, con enlaces a la referencia y recursos del proyecto.</p>
 
+  <h2>Inicio rápido (5 minutos)</h2>
+  <div class="panel">
+    <p style="margin-top:0;"><strong>1) Instala</strong> (Linux/macOS):</p>
+    <pre class="plain small"><code>curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash</code></pre>
+    <p><strong>2) Crea</strong> <code>hola.bsk</code>:</p>
+    <pre class="plain small"><code>funcion principal() inicio
+    imprimir("Hola, Basilisco")
+fin</code></pre>
+    <p><strong>3) Ejecuta</strong>:</p>
+    <pre class="plain small"><code>bsk hola.bsk</code></pre>
+    <p style="margin-bottom:0; color:var(--muted);">Siguiente paso: <a class="text-link" href="/docs/sintaxis-basica">Sintaxis básica</a> o <a class="text-link" href="/aprender">tutorial guiado</a>.</p>
+  </div>
+
   <h2>Ruta recomendada</h2>
   <div class="grid-2">
     <a class="link-card" href="/docs/instalacion"><h3>1. Preparar el entorno</h3><p>Conoce el estado de disponibilidad e instalación del intérprete y herramientas.</p><div class="meta">Ir →</div></a>
