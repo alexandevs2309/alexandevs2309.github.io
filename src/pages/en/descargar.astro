@@ -82,15 +82,19 @@ import Base from '../../layouts/Base.astro';
       <p style="margin-top:.6rem; font-size:.85rem;"><a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1" class="text-link">View release on GitHub →</a> · <span style="color:var(--muted-2);">ARM64: pending</span></p></div>
   </div>
 
-  <section class="section-head"><h2>Package managers</h2><p>Install via standard ecosystems once packages are published.</p></section>
+  <section class="section-head"><h2>Package managers</h2><p>Official script available now; ecosystem package managers planned.</p></section>
   <div class="grid-2">
-    <div class="panel"><h3>macOS / Linux</h3><pre class="plain small"><code># Coming soon
-brew install basilisco
-# or official install script
-curl -fsSL https://basilisco.dev/install.sh | sh</code></pre><p><span class="tag pl">Not available yet</span></p></div>
-    <div class="panel"><h3>Windows</h3><pre class="plain small"><code># Coming soon
+    <div class="panel"><h3>macOS / Linux</h3><pre class="plain small"><code># Official script (available)
+curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash
+
+# Coming soon
+brew install basilisco</code></pre><p><span class="tag ok">Script available</span> <span class="tag pl">Homebrew coming soon</span></p></div>
+    <div class="panel"><h3>Windows</h3><pre class="plain small"><code># Official script (available)
+irm https://alexandevs2309.github.io/get-basilisco.ps1 | iex
+
+# Coming soon
 winget install Basilisco.Basilisco
-scoop install basilisco</code></pre><p><span class="tag pl">Not available yet</span></p></div>
+scoop install basilisco</code></pre><p><span class="tag ok">Script available</span> <span class="tag pl">Winget/Scoop coming soon</span></p></div>
   </div>
 
   <section class="section-head"><h2>From source</h2><p>For contributors or environments with access to the project source.</p></section>
