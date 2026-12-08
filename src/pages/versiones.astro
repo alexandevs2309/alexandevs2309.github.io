@@ -8,14 +8,14 @@ import Base from '../layouts/Base.astro';
     <p class="docs-lead">Estructura de versionado de documentación y compatibilidad del lenguaje. El contenido histórico detallado se publicará cuando existan fuentes verificables por versión.</p>
   </div>
 
-  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>0.8.0</strong> es la versión publicada actual (crates.io). <strong>0.7.0</strong> es la versión anterior publicada.</p></div>
+  <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>0.8.1</strong> es la versión publicada actual (crates.io/GitHub Release). <strong>0.8.0</strong> es la versión anterior de la línea 0.8.x.</p></div>
 
   <div class="grid-2">
     <div class="panel">
       <div class="mono-label">Actual</div>
-      <h2 style="margin-top:.3rem;">BASILISCO 0.8.0</h2>
-      <p>Línea actual publicada (crates.io y GitHub Release). Incluye tipos avanzados, genéricos + monomorfización, structs/enums/traits/pattern matching, concurrencia, FFI, paquetes/registro remoto y tooling (LSP/DAP/REPL). Binario Linux x86_64 verificado; otras plataformas sin binario certificado/publicado en esta release.</p>
-      <p><span class="tag ok">0.8.0</span> <span class="tag ok">Código abierto</span></p>
+      <h2 style="margin-top:.3rem;">BASILISCO 0.8.1</h2>
+      <p>Release de parche de la línea 0.8.x (crates.io y GitHub Release). Mantiene las capacidades de 0.8.0 e incluye correcciones (p. ej. timeout en <code>http_servir</code> con WebSocket y <code>json_intentar_parsear</code>). Binarios publicados: Linux x86_64 (verificado) y Windows x64 (MSI, build CI).</p>
+      <p><span class="tag ok">0.8.1</span> <span class="tag ok">Código abierto</span></p>
       <p><a class="text-link" href="/docs">Ir a la documentación →</a></p>
     </div>
     <div class="panel">
@@ -30,7 +30,7 @@ import Base from '../layouts/Base.astro';
   <div class="panel">
     <div style="overflow:auto;">
       <table style="width:100%; border-collapse:collapse; font-size:.95rem;">
-        <thead><tr style="text-align:left; color:var(--muted-2);"><th style="padding:.6rem; border-bottom:1px solid var(--border);">Área</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Perfil v0.4</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">0.8.0 (actual)</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Estado</th></tr></thead>
+        <thead><tr style="text-align:left; color:var(--muted-2);"><th style="padding:.6rem; border-bottom:1px solid var(--border);">Área</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Perfil v0.4</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">0.8.x (actual)</th><th style="padding:.6rem; border-bottom:1px solid var(--border);">Estado</th></tr></thead>
         <tbody>
           <tr><td style="padding:.6rem; border-bottom:1px solid var(--border);">Core lenguaje</td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Garantizado</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Incluido</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Verificado</span></td></tr>
           <tr><td style="padding:.6rem; border-bottom:1px solid var(--border);">Tipos avanzados / genéricos / ADTs</td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag pl">Fuera</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Incluido</span></td><td style="padding:.6rem; border-bottom:1px solid var(--border);"><span class="tag ok">Verificado</span></td></tr>
