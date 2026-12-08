@@ -19,7 +19,18 @@ import Base from '../layouts/Base.astro';
     </div>
   </div>
 
-  <section class="section-head"><h2>Descarga por plataforma</h2><p>Linux x86_64 verificado y Windows x64 (MSI, build CI) disponibles en v0.8.1. Otras plataformas/paquetes pendientes de certificación o publicación.</p></section>
+  <section class="section-head"><h2>Descarga recomendada</h2><p>Detectamos tu sistema para sugerirte la opción más directa. Siempre puedes elegir otra plataforma abajo.</p></section>
+  <div class="panel" id="os-recommend" style="margin-bottom:1.25rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <p id="os-label" style="margin:0; font-weight:600;">Detectando tu sistema…</p>
+        <p id="os-sub" style="margin:.35rem 0 0; color:var(--muted); font-size:.92rem;">Te mostraremos la descarga más adecuada.</p>
+      </div>
+      <a id="os-download" class="btn" href="#todas">Ver descargas</a>
+    </div>
+  </div>
+
+  <section class="section-head" id="todas"><h2>Descargas para otras plataformas</h2><p>Linux x86_64 verificado y Windows x64 (MSI, build CI) disponibles en v0.8.1. Otras plataformas/paquetes pendientes de certificación o publicación.</p></section>
   <div class="grid-3">
     <div class="panel" style="border-color:rgba(36,211,148,.22); background:linear-gradient(180deg,rgba(36,211,148,.05),transparent 30%),var(--surface);"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;"><h3 style="margin:0;">Linux</h3><span class="tag ok">Verificado v0.8.1</span></div><p style="margin:.35rem 0 0;color:var(--muted);">x86_64 · Debian/Ubuntu y genérico</p><p style="color:var(--muted-2); font-size:.9rem; margin-top:.5rem;">Binarios verificados con SHA256 y smoke test. Incluye <code>basilisco</code> y <code>bsk</code>.</p>
       <div style="display:grid; gap:.6rem; margin-top:.8rem;">
@@ -77,4 +88,53 @@ cargo build --release
   </div>
 
   <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">◆</span><p><strong>Nota:</strong> Linux x86_64 tiene binario verificado en v0.8.1 y Windows x64 tiene MSI (build CI) en v0.8.1. macOS y Linux ARM64 siguen sin binario certificado/publicado; los comandos marcados como “Próximamente” se activarán cuando haya evidencia.</p></div>
+  <script>
+    (() => {
+      const ua = navigator.userAgent.toLowerCase();
+      const p = (navigator.platform || '').toLowerCase();
+      let os = 'unknown';
+      if (ua.includes('win') || p.includes('win')) os = 'windows';
+      else if (ua.includes('mac') || p.includes('mac')) os = 'mac';
+      else if (ua.includes('linux') || ua.includes('x11')) os = 'linux';
+
+      const label = document.getElementById('os-label');
+      const sub = document.getElementById('os-sub');
+      const btn = document.getElementById('os-download');
+      if (!label || !sub || !btn) return;
+
+      const map = {
+        windows: {
+          label: 'Windows detectado',
+          sub: 'Recomendado: instalador MSI para Windows x64 (v0.8.1).',
+          href: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi',
+          cta: 'Descargar para Windows (.msi)'
+        },
+        linux: {
+          label: 'Linux detectado',
+          sub: 'Recomendado: paquete .deb para Debian/Ubuntu (x64, v0.8.1). También hay .tar.gz abajo.',
+          href: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_amd64.deb',
+          cta: 'Descargar para Linux (.deb)'
+        },
+        mac: {
+          label: 'macOS detectado',
+          sub: 'Todavía no hay instalador de macOS publicado. Puedes ver el estado y opciones abajo.',
+          href: '#todas',
+          cta: 'Ver opciones para macOS'
+        },
+        unknown: {
+          label: 'No pudimos detectar tu sistema',
+          sub: 'Elige tu plataforma en la lista de abajo.',
+          href: '#todas',
+          cta: 'Ver todas las descargas'
+        }
+      };
+
+      const m = map[os] || map.unknown;
+      label.textContent = m.label;
+      sub.textContent = m.sub;
+      btn.textContent = m.cta;
+      btn.setAttribute('href', m.href);
+      if (m.href.startsWith('http')) { btn.setAttribute('rel', 'noopener'); }
+    })();
+  </script>
 </Base>

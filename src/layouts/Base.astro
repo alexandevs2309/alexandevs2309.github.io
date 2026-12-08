@@ -142,6 +142,7 @@ const jsonld = {
           </form>
           <div class="nav-search-results" id="nav-search-results" role="status" aria-live="polite" hidden></div>
         </div>
+        <a class="btn" href={L('/descargar')} style="padding:.42rem .8rem; font-size:.82rem; white-space:nowrap;">{en ? 'Download' : 'Descargar'}</a>
         <a class="lang-switch" href={altHref} hreflang={altLang} aria-label={`${altLang.toUpperCase()} — ${en ? 'Español' : 'English'}`}>{altLang.toUpperCase()}</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label={t.theme} aria-pressed="false" title={t.theme}>
           <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>

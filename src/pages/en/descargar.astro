@@ -19,7 +19,18 @@ import Base from '../../layouts/Base.astro';
     </div>
   </div>
 
-  <section class="section-head"><h2>Download by platform</h2><p>Verified Linux x86_64 and Windows x64 (MSI, CI build) available in v0.8.1. Other platforms/installer packages pending certification or publication.</p></section>
+  <section class="section-head"><h2>Recommended download</h2><p>We detect your system to suggest the most direct option. You can always choose another platform below.</p></section>
+  <div class="panel" id="os-recommend" style="margin-bottom:1.25rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <p id="os-label" style="margin:0; font-weight:600;">Detecting your system…</p>
+        <p id="os-sub" style="margin:.35rem 0 0; color:var(--muted); font-size:.92rem;">We'll show the best download for you.</p>
+      </div>
+      <a id="os-download" class="btn" href="#all">See downloads</a>
+    </div>
+  </div>
+
+  <section class="section-head" id="all"><h2>Downloads for other platforms</h2><p>Verified Linux x86_64 and Windows x64 (MSI, CI build) available in v0.8.1. Other platforms/installer packages pending certification or publication.</p></section>
   <div class="grid-3">
     <div class="panel" style="border-color:rgba(36,211,148,.22); background:linear-gradient(180deg,rgba(36,211,148,.05),transparent 30%),var(--surface);"><div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;"><h3 style="margin:0;">Linux</h3><span class="tag ok">Verified v0.8.1</span></div><p style="margin:.35rem 0 0;color:var(--muted);">x86_64 · Debian/Ubuntu and generic</p><p style="color:var(--muted-2); font-size:.9rem; margin-top:.5rem;">Verified binaries with SHA256 and smoke test. Includes <code>basilisco</code> and <code>bsk</code>.</p>
       <div style="display:grid; gap:.6rem; margin-top:.8rem;">
@@ -77,4 +88,53 @@ cargo build --release
   </div>
 
   <div class="callout" style="margin-top:1.5rem;"><span class="callout-icon">◆</span><p><strong>Note:</strong> Linux x86_64 has a verified v0.8.1 binary and Windows x64 has an MSI (CI build) in v0.8.1. macOS and Linux ARM64 do not have certified/published binaries yet; “Coming soon” channels will be enabled when evidence is available.</p></div>
+  <script>
+    (() => {
+      const ua = navigator.userAgent.toLowerCase();
+      const p = (navigator.platform || '').toLowerCase();
+      let os = 'unknown';
+      if (ua.includes('win') || p.includes('win')) os = 'windows';
+      else if (ua.includes('mac') || p.includes('mac')) os = 'mac';
+      else if (ua.includes('linux') || ua.includes('x11')) os = 'linux';
+
+      const label = document.getElementById('os-label');
+      const sub = document.getElementById('os-sub');
+      const btn = document.getElementById('os-download');
+      if (!label || !sub || !btn) return;
+
+      const map = {
+        windows: {
+          label: 'Windows detected',
+          sub: 'Recommended: MSI installer for Windows x64 (v0.8.1).',
+          href: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi',
+          cta: 'Download for Windows (.msi)'
+        },
+        linux: {
+          label: 'Linux detected',
+          sub: 'Recommended: .deb package for Debian/Ubuntu (x64, v0.8.1). .tar.gz also available below.',
+          href: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_amd64.deb',
+          cta: 'Download for Linux (.deb)'
+        },
+        mac: {
+          label: 'macOS detected',
+          sub: 'No macOS installer published yet. See status and options below.',
+          href: '#all',
+          cta: 'See macOS options'
+        },
+        unknown: {
+          label: 'Could not detect your system',
+          sub: 'Choose your platform from the list below.',
+          href: '#all',
+          cta: 'See all downloads'
+        }
+      };
+
+      const m = map[os] || map.unknown;
+      label.textContent = m.label;
+      sub.textContent = m.sub;
+      btn.textContent = m.cta;
+      btn.setAttribute('href', m.href);
+      if (m.href.startsWith('http')) { btn.setAttribute('rel', 'noopener'); }
+    })();
+  </script>
 </Base>
