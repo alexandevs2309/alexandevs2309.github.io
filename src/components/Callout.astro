@@ -1,0 +1,16 @@
+---
+const { tipo = 'info', titulo } = Astro.props;
+---
+<aside class:list={['callout-box', `callout-${tipo}`]} role="note">
+  {titulo && <p class="callout-title">{titulo}</p>}
+  <div class="callout-body"><slot /></div>
+</aside>
+<style>
+  .callout-box { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--r); padding: .9rem 1rem; background: var(--surface); margin: 1rem 0; }
+  .callout-title { margin:0 0 .25rem; font: 600 .9rem var(--font-ui); color: var(--text); }
+  .callout-body { color: var(--muted); font-size: .92rem; }
+  .callout-body :global(p){ margin:0; max-width:none; }
+  .callout-warn { border-left-color: var(--estado-experimental); }
+  .callout-danger { border-left-color: var(--estado-no-certificado); }
+  .callout-ok { border-left-color: var(--estado-garantizado); }
+</style>

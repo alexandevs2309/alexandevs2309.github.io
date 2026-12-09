@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Codigo from '../../components/Codigo.astro';
+import nexo from '../../data/nexo.json';
+const v = nexo.version;
 
 const porQue = [
   { icono: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>', titulo: 'Performance', texto: 'MIR virtual machine by default with a Tree-Walk fallback. Native and WebAssembly backends are experimental to reach more environments.' },
@@ -28,7 +30,7 @@ const ecosistema = [
 <Base lang="en" titulo="Basilisco" descripcion="Official BASILISCO site: programming language with Spanish syntax, technical docs, known architecture, examples and transparent prototype status.">
   <section class="hero-rich">
     <div>
-      <div class="hero-eyebrow">BASILISCO 0.8.1 · 0.x in development · Apache-2.0</div>
+      <div class="hero-eyebrow">BASILISCO {v} · 0.x in development · Apache-2.0</div>
       <h1>BASILISCO<br><em>a Spanish-syntax language with a real technical base</em></h1>
       <p class="hero-sub">
         Open-source programming language with Spanish syntax. VM/Tree-Walk, types, modules, concurrency, FFI, and tooling in active development.
@@ -55,7 +57,7 @@ mostrar promedio([8, 6, 10, 8])`} />
   </section>
 
   <section class="kpi-row" aria-label="Project summary">
-    <div class="kpi"><strong>0.8.1</strong><span>Current version</span></div>
+    <div class="kpi"><strong>{v}</strong><span>Current version</span></div>
     <div class="kpi"><strong>Linux/Windows/macOS</strong><span>Downloads available</span></div>
     <div class="kpi"><strong>VM + TW</strong><span>Runtime and tooling</span></div>
     <div class="kpi"><strong>Apache-2.0</strong><span>Open source</span></div>

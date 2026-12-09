@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import VersionNotice from './VersionNotice.astro';
+import nexo from '../../data/nexo.json';
+const VERSION = nexo.version;
 const { titulo, descripcion, seccion = 'Documentación', actual, breadcrumbs = [] } = Astro.props;
 const capitulos = [
   ['Primeros pasos', [
@@ -67,9 +69,9 @@ const editUrl = editBase + editPath;
       <div class="docs-version">
         <span class="mono-label">Versión</span>
         <select id="doc-version-side" class="doc-select" aria-label="Versión de la documentación">
+          <option value={VERSION}>v{VERSION}</option>
           <option value="0.8.0">v0.8.0</option>
           <option value="0.7.0">v0.7.0</option>
-          <option value="0.6.0">v0.6.0</option>
         </select>
       </div>
       <details class="docs-nav-panel" open>

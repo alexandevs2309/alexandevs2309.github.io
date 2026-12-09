@@ -36,12 +36,18 @@ const t = en
       fProj: [['/novedades', 'Novedades'], ['/comunidad', 'Comunidad'], ['/contribuir', 'Contribuir'], ['/licencia', 'Licencia'], ['/nosotros', 'Acerca de'], ['/contacto', 'Contacto']] as [string, string][],
     };
 const p = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-  ['/', t.home],
-  ['/docs', t.docs],
-  ['/aprender', t.learn],
-  ['/playground', t.playground],
-  ['/docs/referencia-lenguaje', t.reference],
+const nav = en ? [
+  ['/aprender', 'Learn'],
+  ['/docs', 'Docs'],
+  ['/playground', 'Playground'],
+  ['/ecosistema', 'Ecosystem'],
+  ['/estado', 'Status'],
+] : [
+  ['/aprender', 'Aprender'],
+  ['/docs', 'Docs'],
+  ['/playground', 'Playground'],
+  ['/ecosistema', 'Ecosistema'],
+  ['/estado', 'Estado'],
 ];
 const activo = (href: string) => {
   const target = norm(L(href));
@@ -100,6 +106,7 @@ const jsonld = {
   <meta name="twitter:description" content={descripcion}>
   <meta name="theme-color" content="#070D0B">
   <meta name="color-scheme" content="dark light">
+  <meta name="basilisco-version" content={VERSION}>
   {umamiSrc && umamiId && <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
   <link rel="icon" type="image/jpeg" href="/basil.jpeg">
@@ -274,7 +281,7 @@ const jsonld = {
     (function () {
       ['doc-version-nav', 'doc-version-side'].forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.addEventListener('change', function () { if (el.value !== '0.8.1') window.location.href = document.documentElement.lang === 'en' ? '/en/versiones' : '/versiones'; });
+        if (el) { var cv = el.options[0] ? el.options[0].value : ''; el.addEventListener('change', function () { if (el.value !== cv) window.location.href = document.documentElement.lang === 'en' ? '/en/versiones' : '/versiones'; }); }
       });
       var toggle = document.getElementById('theme-toggle');
       if (!toggle) return;

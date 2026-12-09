@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import nexo from '../data/nexo.json';
+const v = nexo.version;
 ---
 <Base titulo="Estado" descripcion="Estado público del proyecto BASILISCO: versión, perfil de referencia, madurez por áreas y limitaciones conocidas.">
   <div class="page-head">
@@ -9,7 +11,7 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <div class="kpi-row">
-    <div class="kpi"><strong>0.8.1</strong><span>Línea actual (0.x)</span></div>
+    <div class="kpi"><strong>{v}</strong><span>Línea actual (0.x)</span></div>
     <div class="kpi"><strong>Fases 00–15</strong><span>Cerradas con autorización humana</span></div>
     <div class="kpi"><strong>Fase 16</strong><span>No autorizada / no iniciada</span></div>
     <div class="kpi"><strong>Apache-2.0</strong><span>Código abierto en GitHub</span></div>
@@ -43,6 +45,6 @@ import Base from '../layouts/Base.astro';
     <div class="panel"><h3>Playground web</h3><p>Sin runtime ejecutable integrado en el navegador. No se ofrece ejecución simulada.</p><p><span class="tag pl">Pendiente</span></p></div>
   </div>
 
-  <div class="callout"><span class="callout-icon">◆</span><p>Limitaciones reales: sin cancelación/timeout de tareas; FFI sin callbacks/structs C/varargs ni sandbox; backends nativo/WASM experimentales (subconjunto); registry remoto verificado en aislamiento (no servicio público productivo por defecto); extensión VS Code 0.3.2 publicada (0.4.0 LSP/DAP en preparación). <strong>0.8.1</strong> es la versión publicada actual; <strong>0.8.0</strong> queda como versión anterior.</p></div>
+  <div class="callout"><span class="callout-icon">◆</span><p>Limitaciones reales: sin cancelación/timeout de tareas; FFI sin callbacks/structs C/varargs ni sandbox; backends nativo/WASM experimentales (subconjunto); registry remoto verificado en aislamiento (no servicio público productivo por defecto); extensión VS Code 0.3.2 publicada (0.4.0 LSP/DAP en preparación). <strong>{v}</strong> es la versión publicada actual; <strong>0.8.0</strong> queda como versión anterior.</p></div>
   <p><a class="text-link" href="/roadmap">Ver hoja de ruta →</a> · <a class="text-link" href="/docs">Ir a documentación →</a></p>
 </Base>

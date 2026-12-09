@@ -1,0 +1,17 @@
+---
+const { estado = 'experimental', label } = Astro.props;
+const map = {
+  garantizado: { text: label || 'Garantizado', cls: 'ok' },
+  experimental: { text: label || 'Experimental', cls: 'exp' },
+  'no-certificado': { text: label || 'No certificado', cls: 'nocert' },
+};
+const s = map[estado] || map.experimental;
+---
+<span class:list={['estado-badge', `estado-${s.cls}`]}><span class="estado-dot" aria-hidden="true"></span>{s.text}</span>
+<style>
+  .estado-badge { display:inline-flex; align-items:center; gap:.4rem; font: 600 .72rem var(--font-ui); padding:.22rem .6rem; border-radius:999px; border:1px solid var(--border); color: var(--muted); background: transparent; }
+  .estado-dot { width:7px; height:7px; border-radius:50%; background: currentColor; flex:0 0 auto; }
+  .estado-ok { color: var(--estado-garantizado); border-color: color-mix(in srgb, var(--estado-garantizado) 35%, transparent); background: color-mix(in srgb, var(--estado-garantizado) 8%, transparent); }
+  .estado-exp { color: var(--estado-experimental); border-color: color-mix(in srgb, var(--estado-experimental) 35%, transparent); background: color-mix(in srgb, var(--estado-experimental) 8%, transparent); }
+  .estado-nocert { color: var(--estado-no-certificado); border-color: color-mix(in srgb, var(--estado-no-certificado) 35%, transparent); background: color-mix(in srgb, var(--estado-no-certificado) 8%, transparent); }
+</style>

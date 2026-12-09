@@ -262,8 +262,6 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 .not-found p { color: var(--muted); }
 .not-found .actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
 .cta-band { background: var(--surface); color: var(--text); border-radius: 28px; padding: 3.5rem 2rem; margin: 3.5rem 0; text-align: center; position: relative; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--sh-lg); }
-.cta-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(56,232,146,.2), transparent 70%); pointer-events: none; }
-.cta-band::after { content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(56,232,146,.48), transparent); }
 .cta-band > * { position: relative; }
 .cta-band h2 { color: var(--text); margin-top: 0; font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
 .cta-band p { color: var(--muted); margin: .75rem auto 1.75rem; max-width: 56ch; font-size: 1rem; }
@@ -345,7 +343,6 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 .link-card .meta { margin-top: .9rem; color: var(--accent-light); font-size: .85rem; font-weight: 600; }
 .hero-rich { padding: 5.5rem 0 4rem; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); gap: 3rem 3.5rem; align-items: center; position: relative; }
 .hero-rich::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--border); }
-.hero-rich::before { content: ''; position: absolute; top: -6rem; left: -15%; width: 70%; height: 140%; background: radial-gradient(ellipse at 30% 40%, rgba(56,232,146,.22), transparent 55%), radial-gradient(ellipse at 70% 20%, rgba(220,194,122,.1), transparent 45%); pointer-events: none; }
 .hero-rich h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: .98; letter-spacing: -.055em; margin-bottom: .2rem; max-width: 11ch; }
 .hero-rich h1 em { display: block; font-size: .52em; line-height: 1.1; letter-spacing: -.03em; margin-top: .35rem; color: var(--muted); font-family: 'Inter', system-ui, sans-serif; font-weight: 500; }
 .hero-rich .hero-sub { max-width: 54ch; font-size: 1.1rem; line-height: 1.75; color: var(--muted); margin-top: 1.25rem; }
