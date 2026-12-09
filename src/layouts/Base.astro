@@ -96,7 +96,7 @@ const jsonld = {
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content={full}>
   <meta name="twitter:description" content={descripcion}>
-  <meta name="theme-color" content="#080C0B">
+  <meta name="theme-color" content="#060B09">
   <meta name="color-scheme" content="dark light">
   {umamiSrc && umamiId && <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
@@ -110,7 +110,7 @@ const jsonld = {
       var theme = stored || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7F5' : '#080C0B');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F8F6' : '#060B09');
     })();
   </script>
 </head>
@@ -280,7 +280,7 @@ const jsonld = {
         var light = document.documentElement.getAttribute('data-theme') === 'light';
         toggle.setAttribute('aria-pressed', String(light));
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', light ? '#F4F7F5' : '#080C0B');
+        if (meta) meta.setAttribute('content', light ? '#F5F8F6' : '#060B09');
       };
       sync();
       toggle.addEventListener('click', function () {
