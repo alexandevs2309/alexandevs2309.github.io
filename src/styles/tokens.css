@@ -1,0 +1,130 @@
+/* BASILISCO — tokens (fuente única). "Sello y Escama"
+   Roles semánticos ligados al lenguaje y a su estado de verificación.
+   Paleta derivada de la mascota (basil.jpeg / mascota-hero.jpg): obsidiana + esmeralda + oro.
+   Validado en contraste WCAG AA (scripts/check-contrast.mjs). */
+:root {
+  color-scheme: dark;
+  /* Base oscura (abismo / tinta / musgo) */
+  --abismo: #070D0B;
+  --tinta: #0E1613;
+  --musgo: #16231E;
+  --borde: #26382F;
+  --borde-fuerte: #4A7260;
+  /* Texto */
+  --texto: #EFE9D6;
+  --texto-2: #A9B6AE;
+  --texto-3: #7F8F88;
+  /* Marca / acentos */
+  --esmeralda: #14A56F;   /* acción / garantizado */
+  --jade: #5EDDAA;        /* acento claro, keywords */
+  --oro: #D9B04A;         /* sello / verificado / versión (solo detalle) */
+  --oro-palido: #F0D58A;  /* strings / realce fino */
+  --cian: #6DB9CF;        /* experimental */
+  --carmin: #D2483B;      /* no certificado / error */
+
+  /* Semánticos */
+  --estado-garantizado: var(--esmeralda);
+  --estado-experimental: var(--cian);
+  --estado-no-certificado: var(--carmin);
+  --sello: var(--oro);
+
+  /* Superficies (mapeo de uso) */
+  --bg: var(--abismo);
+  --bg-elev: var(--tinta);
+  --surface: #111A17;
+  --surface-2: var(--musgo);
+  --surface-3: #0B1412;
+  --border: var(--borde);
+  --border-strong: var(--borde-fuerte);
+
+  /* Texto (mapeo) */
+  --text: var(--texto);
+  --muted: var(--texto-2);
+  --muted-2: var(--texto-3);
+  --accent: var(--esmeralda);
+  --accent-light: var(--jade);
+  --accent-soft: rgba(20, 165, 111, 0.14);
+  --accent-softer: rgba(20, 165, 111, 0.08);
+  --secondary: var(--oro);
+  --secondary-soft: rgba(217, 176, 74, 0.12);
+
+  --ok: var(--estado-garantizado);
+  --warn: var(--estado-experimental);
+  --exp: var(--estado-experimental);
+  --plan: #8A9A93;
+  --danger: var(--estado-no-certificado);
+
+  /* Código */
+  --code-bg: #0A1210;
+  --code-bg-2: #060D0B;
+  --code-fg: #E6ECE7;
+  --code-muted: #7E8F88;
+  --code-kw: var(--jade);
+  --code-fn: #D7E2DC;
+  --code-str: var(--oro-palido);
+  --code-num: var(--cian);
+  --code-com: #72827B;
+  --code-err: var(--carmin);
+
+  --max: 76rem;
+  --content: 72ch;
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  --sh: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.18);
+  --sh-lg: 0 16px 40px rgba(0,0,0,.24);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --abismo: #F5F1E4; /* pergamino */
+  --tinta: #FFFDF6;  /* marfil */
+  --musgo: #EBE6D6;
+  --borde: #D6CFB8;
+  --borde-fuerte: #7A7F72;
+  --texto: #10201A;
+  --texto-2: #42554C;
+  --texto-3: #5A6B62;
+  --esmeralda: #0B7A52;
+  --jade: #0A6A49;
+  --oro: #8A6410;
+  --oro-palido: #7A5A12;
+  --cian: #19657B;
+  --carmin: #B3352A;
+
+  --bg: #F5F1E4;
+  --bg-elev: #FFFDF6;
+  --surface: #FFFDF6;
+  --surface-2: #F0EBDD;
+  --surface-3: #EBE6D6;
+  --border: #D6CFB8;
+  --border-strong: #BDB59A;
+  --text: #10201A;
+  --muted: #42554C;
+  --muted-2: #5A6B62;
+  --accent: #0B7A52;
+  --accent-light: #0A6A49;
+  --accent-soft: rgba(11, 122, 82, 0.1);
+  --accent-softer: rgba(11, 122, 82, 0.05);
+  --secondary: #8A6410;
+  --secondary-soft: rgba(138, 100, 16, 0.1);
+  --ok: #0B7A52;
+  --warn: #1F7A94;
+  --exp: #1F7A94;
+  --plan: #5A6B62;
+  --danger: #B3352A;
+  --code-bg: #101A17;
+  --code-bg-2: #0A1412;
+  --code-fg: #E8ECE8;
+  --code-muted: #9AA8A2;
+  --code-kw: #7EDDB8;
+  --code-fn: #E6ECE8;
+  --code-str: #F0D58A;
+  --code-num: #9AD6E6;
+  --code-com: #8A9A93;
+  --code-err: #E07A70;
+  --sh: 0 1px 2px rgba(16,32,26,.06), 0 8px 20px rgba(16,32,26,.06);
+  --sh-lg: 0 16px 36px rgba(16,32,26,.1);
+}

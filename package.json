@@ -1,1 +1,14 @@
-{"name":"basilisco-web","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^7.4.12"}}
+{
+  "name": "basilisco-web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-contrast.mjs && astro build",
+    "preview": "astro preview",
+    "check:contrast": "node scripts/check-contrast.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.12"
+  }
+}
