@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import nexo from '../data/nexo.json';
+const VERSION = nexo.version;
 interface Props {
   titulo: string;
   descripcion: string;
@@ -13,8 +15,8 @@ const t = en
       home: 'Home', docs: 'Docs', learn: 'Learn', playground: 'Playground', reference: 'Reference',
       skip: 'Skip to content', search: 'Search…', searchLabel: 'Search the site', theme: 'Switch theme',
       explore: 'Explore', resources: 'Resources', project: 'Project',
-      footerDesc: 'Programming language with Spanish syntax, written in Rust and open source (Apache-2.0). Version 0.8.1 (0.x) with transparent architecture and status.',
-      footerBottom: 'BASILISCO 0.8.1 · Open source (Apache-2.0) · Technical content based on verifiable evidence',
+      footerDesc: 'Programming language with Spanish syntax, written in Rust and open source (Apache-2.0). Version {VERSION} (0.x) with transparent architecture and status.',
+      footerBottom: `BASILISCO ${VERSION} · Open source (Apache-2.0) · Technical content based on verifiable evidence`,
       edit: 'Edit this page',
       fExplore: [['/lenguaje', 'The language'], ['/arquitectura', 'Architecture'], ['/estado', 'Status'], ['/roadmap', 'Roadmap']] as [string, string][],
       fLearn: [['/docs', 'Documentation'], ['/buscar', 'Search docs'], ['/ejemplos', 'Examples'], ['/playground', 'Playground'], ['/aprender', 'Guided tutorial']] as [string, string][],
@@ -25,8 +27,8 @@ const t = en
       home: 'Inicio', docs: 'Docs', learn: 'Aprender', playground: 'Playground', reference: 'Referencia',
       skip: 'Saltar al contenido', search: 'Buscar…', searchLabel: 'Buscar en el sitio', theme: 'Cambiar tema',
       explore: 'Explorar', resources: 'Recursos', project: 'Proyecto',
-      footerDesc: 'Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Versión 0.8.1 (0.x) con arquitectura y estado transparentes.',
-      footerBottom: 'BASILISCO 0.8.1 · 0.x en desarrollo · Código abierto (Apache-2.0) · Contenido técnico basado en evidencia verificable',
+      footerDesc: `Lenguaje de programación en español, desarrollado en Rust y de código abierto (Apache-2.0). Versión ${VERSION} (0.x) con arquitectura y estado transparentes.`,
+      footerBottom: `BASILISCO ${VERSION} · 0.x en desarrollo · Código abierto (Apache-2.0) · Contenido técnico basado en evidencia verificable`,
       edit: 'Editar esta página',
       fExplore: [['/lenguaje', 'El lenguaje'], ['/arquitectura', 'Arquitectura'], ['/estado', 'Estado'], ['/roadmap', 'Hoja de ruta']] as [string, string][],
       fLearn: [['/docs', 'Documentación'], ['/buscar', 'Buscar en docs'], ['/ejemplos', 'Ejemplos'], ['/playground', 'Playground'], ['/aprender', 'Tutorial guiado']] as [string, string][],
@@ -70,7 +72,7 @@ const jsonld = {
       name: 'BASILISCO',
       alternateName: 'Basilisco',
       description: en ? 'Programming language with Spanish syntax, developed in Rust.' : 'Lenguaje de programación con sintaxis en español, desarrollado en Rust.',
-      version: '0.8.1',
+      version: VERSION,
       license: 'https://opensource.org/licenses/Apache-2.0',
       programmingLanguage: 'Rust',
       codeRepository: 'https://github.com/alexandevs2309/nexo',
@@ -96,21 +98,21 @@ const jsonld = {
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content={full}>
   <meta name="twitter:description" content={descripcion}>
-  <meta name="theme-color" content="#040A08">
+  <meta name="theme-color" content="#070D0B">
   <meta name="color-scheme" content="dark light">
   {umamiSrc && umamiId && <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
   <link rel="icon" type="image/jpeg" href="/basil.jpeg">
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script is:inline>
     (function () {
       var stored = localStorage.getItem('theme');
-      var theme = stored || 'dark';
+      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var theme = stored || (prefersLight ? 'light' : 'dark');
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F8F6' : '#040A08');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F1E4' : '#070D0B');
     })();
   </script>
 </head>
@@ -119,7 +121,7 @@ const jsonld = {
   <a class="skip" href="#c">{t.skip}</a>
 
   <div class="aviso" role="status">
-    {en ? 'BASILISCO 0.8.1 · 0.x in development · Open source (Apache-2.0)' : 'BASILISCO 0.8.1 · 0.x en desarrollo · Código abierto (Apache-2.0)'}
+    {en ? `BASILISCO ${VERSION} · 0.x in development · Open source (Apache-2.0)` : `BASILISCO ${VERSION} · 0.x en desarrollo · Código abierto (Apache-2.0)`}
   </div>
 
   <header>
@@ -149,7 +151,7 @@ const jsonld = {
           <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
         <select id="doc-version-nav" class="doc-select doc-select--nav" aria-label={en ? 'Documentation version' : 'Versión de la documentación'}>
-          <option value="0.8.1">v0.8.1</option>
+          <option value={VERSION}>v{VERSION}</option>
           <option value="0.8.0">v0.8.0</option>
           <option value="0.7.0">v0.7.0</option>
           <option value="0.6.0">v0.6.0</option>
@@ -280,7 +282,7 @@ const jsonld = {
         var light = document.documentElement.getAttribute('data-theme') === 'light';
         toggle.setAttribute('aria-pressed', String(light));
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', light ? '#F4F8F6' : '#040A08');
+        if (meta) meta.setAttribute('content', light ? '#F5F1E4' : '#070D0B');
       };
       sync();
       toggle.addEventListener('click', function () {
