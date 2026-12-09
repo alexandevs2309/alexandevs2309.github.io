@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Anotado from '../components/Anotado.astro';
 import nexo from '../data/nexo.json';
+import PatronEscamas from '../components/PatronEscamas.astro';
 const v = nexo.version;
 
 const ejemplo: [string, string][] = [
@@ -174,6 +175,8 @@ const ecosistema = [
       <a class="btn ghost" href="/cli">CLI y herramientas</a>
     </div>
   </div>
+
+  <PatronEscamas />
 
   <section>
     <div class="section-head">

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Codigo from '../../components/Codigo.astro';
 import nexo from '../../data/nexo.json';
 const v = nexo.version;
+import PatronEscamas from '../../components/PatronEscamas.astro';
 
 const porQue = [
   { icono: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>', titulo: 'Performance', texto: 'MIR virtual machine by default with a Tree-Walk fallback. Native and WebAssembly backends are experimental to reach more environments.' },
@@ -133,6 +134,8 @@ mostrar promedio([8, 6, 10, 8])`} />
       <a class="btn ghost" href="/en/cli">CLI and tools</a>
     </div>
   </div>
+
+  <PatronEscamas />
 
   <section>
     <div class="section-head">
