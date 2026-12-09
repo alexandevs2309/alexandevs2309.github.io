@@ -1,11 +1,13 @@
 ---
 import DocsShell from '../../components/docs/DocsShell.astro';
+import nexo from '../../data/nexo.json';
+const v = nexo.version;
 ---
 <DocsShell titulo="Preguntas frecuentes" descripcion="Respuestas a preguntas comunes sobre BASILISCO, su estado y alcance." seccion="Referencia" actual="/docs/faq">
   <p slot="lead">Dudas frecuentes sobre versión, disponibilidad, garantías y uso del lenguaje.</p>
 
   <h2>¿Qué versión tiene BASILISCO?</h2>
-  <p>La línea actual publicada es <strong>0.8.1</strong> (código abierto, Apache-2.0). El perfil de conformidad <strong>v0.4</strong> es un subconjunto acotado de referencia; el lenguaje implementado va mucho más allá.</p>
+  <p>La línea actual publicada es <strong>{v}</strong> (código abierto, Apache-2.0). El perfil de conformidad <strong>v0.4</strong> es un subconjunto acotado de referencia; el lenguaje implementado va mucho más allá.</p>
 
   <h2>¿Puedo instalar el intérprete ahora?</h2>
   <p>Sí. El código fuente es abierto en GitHub (Apache-2.0) y se instala con <code>cargo install</code> desde <code>prototipo/</code>. La extensión VS Code aporta soporte de edición. Ver <a href="/docs/instalacion">Instalación</a>.</p>

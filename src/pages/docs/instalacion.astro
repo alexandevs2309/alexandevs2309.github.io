@@ -1,7 +1,8 @@
 ---
 import DocsShell from '../../components/docs/DocsShell.astro';
-import Codigo from '../../components/docs/../../components/Codigo.astro';
+import Codigo from '../../components/Codigo.astro';
 import nexo from '../../data/nexo.json';
+const v = nexo.version;
 ---
 <DocsShell titulo="Instalación" descripcion="Cómo instalar BASILISCO: binario Linux x64, crates.io o código fuente." seccion="Primeros pasos" actual="/docs/instalacion">
   <p slot="lead">BASILISCO es de código abierto. Puedes usar el binario Linux x86_64 verificado (sin Cargo), instalarlo desde crates.io o compilarlo desde el repositorio público. Cargo solo es necesario para crates.io o código fuente.</p>
@@ -9,7 +10,7 @@ import nexo from '../../data/nexo.json';
   <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requisito:</strong> la instalación desde fuente o crates.io requiere Cargo. Para Linux x86_64 hay binario verificado sin Cargo y para Windows x64 hay MSI (build CI) en GitHub Releases. Homebrew/winget/scoop quedan pendientes.</p></div>
 
   <h2>Binarios descargables (sin Cargo)</h2>
-  <p>Descarga directa desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v0.8.1</a>.</p>
+  <p>Descarga directa desde <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v{v}</a>.</p>
 
   <h3>Windows x64 (MSI)</h3>
   <p>Instalador MSI generado por CI (no firmado). Instala <code>bsk.exe</code> y lo agrega al PATH.</p>
@@ -63,8 +64,8 @@ basilisco --version`} titulo="instalar" />
   <h2>Verificación</h2>
   <ul>
     <li><span class="tag ok">Código abierto</span> — repositorio público y versión {nexo.version} en crates.io.</li>
-    <li><span class="tag ok">Disponible</span> — Linux x86_64 (v0.8.1): .tar.gz y .deb con SHA256 y smoke verificado.</li>
-    <li><span class="tag ok">Disponible</span> — Windows x64 (v0.8.1): MSI (build CI) con SHA256 (no firmado).</li>
+    <li><span class="tag ok">Disponible</span> — Linux x86_64 (v{v}): .tar.gz y .deb con SHA256 y smoke verificado.</li>
+    <li><span class="tag ok">Disponible</span> — Windows x64 (v{v}): MSI (build CI) con SHA256 (no firmado).</li>
     <li><span class="tag pl">Por confirmar</span> — binarios instaladores/certificados para macOS y Linux ARM64.</li>
   </ul>
 </DocsShell>

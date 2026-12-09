@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Codigo from '../../../components/Codigo.astro';
 import nexo from '../../../data/nexo.json';
+const v = nexo.version;
 ---
 <Base lang="en" titulo="Installation" descripcion="How to install BASILISCO: Linux x64 binary, crates.io, or source.">
   <div class="page-head">
@@ -13,7 +14,7 @@ import nexo from '../../../data/nexo.json';
   <div class="callout"><span class="callout-icon">ℹ️</span><p><strong>Requirement:</strong> installing from source or crates.io requires Cargo. Linux x86_64 has a verified binary without Cargo and Windows x64 has an MSI (CI build) on GitHub Releases. Homebrew/winget/scoop are still pending.</p></div>
 
   <h2>Downloadable binaries (no Cargo)</h2>
-  <p>Direct download from <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v0.8.1</a>.</p>
+  <p>Direct download from <a href="https://github.com/alexandevs2309/nexo/releases/tag/v0.8.1">GitHub Release v{v}</a>.</p>
 
   <h3>Windows x64 (MSI)</h3>
   <p>MSI installer built by CI (not code-signed). Installs <code>bsk.exe</code> and adds it to PATH.</p>
