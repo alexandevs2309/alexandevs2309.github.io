@@ -393,3 +393,18 @@ pre.plain code { background: none; color: inherit; padding: 0; border: 0; font-s
 header { z-index: 100; }
 .reading-progress { z-index: 120; }
 [hidden] { display: none !important; }
+
+
+/* Estado / sello (reutilizable) */
+.estado-grid { align-items: stretch; }
+.estado-panel { border-top: 3px solid var(--border); }
+.estado-panel-ok { border-top-color: var(--estado-garantizado); }
+.estado-panel-exp { border-top-color: var(--estado-experimental); }
+.estado-panel-nocert { border-top-color: var(--estado-no-certificado); }
+.estado-panel-top { margin-bottom: .75rem; }
+.estado-badge { display:inline-flex; align-items:center; gap:.4rem; font: 600 .72rem var(--font-ui); padding:.22rem .6rem; border-radius:999px; border:1px solid var(--border); }
+.estado-dot { width:7px; height:7px; border-radius:50%; background: currentColor; flex:0 0 auto; }
+.estado-ok { color: var(--estado-garantizado); border-color: color-mix(in srgb, var(--estado-garantizado) 35%, transparent); background: color-mix(in srgb, var(--estado-garantizado) 8%, transparent); }
+.estado-exp { color: var(--estado-experimental); border-color: color-mix(in srgb, var(--estado-experimental) 35%, transparent); background: color-mix(in srgb, var(--estado-experimental) 8%, transparent); }
+.estado-nocert { color: var(--estado-no-certificado); border-color: color-mix(in srgb, var(--estado-no-certificado) 35%, transparent); background: color-mix(in srgb, var(--estado-no-certificado) 8%, transparent); }
+.sello-inline { display:inline-flex; align-items:center; gap:.4rem; color: var(--sello); font: 600 .74rem var(--font-ui); }

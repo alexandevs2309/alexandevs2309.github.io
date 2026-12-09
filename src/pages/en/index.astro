@@ -42,8 +42,10 @@ const ecosistema = [
       </div>
     </div>
     <div class="hero-panel">
-      <img class="hero-mascot" src="/mascota-hero.jpg" alt="" aria-hidden="true" />
-      <div class="mono-label" style="margin:0 0 .6rem .2rem;">Example code (.bsk)</div>
+      <div class="hero-panel-head">
+        <span class="mono-label">promedio.bsk</span>
+        <span class="sello-inline" aria-label="Verified"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="0.8" opacity=".7"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> v0.4 profile verified</span>
+      </div>
       <Codigo titulo="promedio" codigo={`funcion promedio(notas) {
   sea suma = 0
   para cada n en notas {
@@ -53,6 +55,7 @@ const ecosistema = [
 }
 
 mostrar promedio([8, 6, 10, 8])`} />
+      <p class="hero-panel-note">Reference-profile example. Output matches expected behavior.</p>
     </div>
   </section>
 
@@ -61,6 +64,32 @@ mostrar promedio([8, 6, 10, 8])`} />
     <div class="kpi"><strong>Linux/Windows/macOS</strong><span>Downloads available</span></div>
     <div class="kpi"><strong>VM + TW</strong><span>Runtime and tooling</span></div>
     <div class="kpi"><strong>Apache-2.0</strong><span>Open source</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Honest status</h2>
+      <p>What is verified, what is evolving, and what is not certified. No inflated promises.</p>
+    </div>
+    <div class="grid-3 estado-grid">
+      <div class="panel estado-panel estado-panel-ok">
+        <div class="estado-panel-top"><span class="estado-badge estado-ok"><span class="estado-dot" aria-hidden="true"></span>Guaranteed</span></div>
+        <h3>v0.4 profile (subset)</h3>
+        <p>The v0.4 conformance profile defines a bounded subset with expected behavior. It is a verification reference, not the language limit.</p>
+        <p class="estado-meta"><span class="sello-inline"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="0.8" opacity=".7"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Verified profile seal</span></p>
+      </div>
+      <div class="panel estado-panel estado-panel-exp">
+        <div class="estado-panel-top"><span class="estado-badge estado-exp"><span class="estado-dot" aria-hidden="true"></span>Experimental</span></div>
+        <h3>0.8.x line in development</h3>
+        <p>Advanced types, generics, ADTs/traits, concurrency, FFI, native/WASM backends and parts of the ecosystem evolve with coverage varying by area.</p>
+      </div>
+      <div class="panel estado-panel estado-panel-nocert">
+        <div class="estado-panel-top"><span class="estado-badge estado-nocert"><span class="estado-dot" aria-hidden="true"></span>Not certified</span></div>
+        <h3>Outside guarantees</h3>
+        <p>No task cancellation/timeout, FFI without sandbox/callbacks/C structs, and no public productive registry service by default.</p>
+      </div>
+    </div>
+    <p style="margin-top:1rem;"><a class="text-link" href="/en/estado">See full status →</a></p>
   </section>
 
   <section>
