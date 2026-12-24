@@ -145,7 +145,7 @@ export default function Status(): React.JSX.Element {
           </div>
           <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3">
             <p className="m-0 text-body-sm text-basilisco-champagne">
-              <strong>Coherence finding:</strong> the prototype manifest declares <code>0.8.1</code>, but the repo README still mentions <code>0.8.0</code> publication/manifest in some places. For “what is published/certified”, use the release/tag and <code>DEVELOPMENT_STATE.md</code> as reference.
+              <strong>Coherence finding:</strong> the prototype manifest declares <code>0.8.1</code>, the repo README still mentions <code>0.8.0</code> in some places, and crates.io is still at <code>0.8.0</code> (verified via API): 0.8.1 is on GitHub Releases, so <code>cargo install basilisco</code> installs 0.8.0 for now. For “what is published/certified”, use the release/tag and <code>DEVELOPMENT_STATE.md</code> as reference.
             </p>
           </div>
         </section>

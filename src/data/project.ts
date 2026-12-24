@@ -44,7 +44,7 @@ export const CAPABILITIES: Capability[] = [
   { name: 'Concurrencia (tareas + canales FIFO)', state: 'experimental', detail: 'Fase 10 aprobada; sin cancelación/timeout' },
   { name: 'FFI ABI C (escalares y texto)', state: 'experimental', detail: 'Fase 11 aprobada; errores E1070–E1082' },
   { name: 'Backends nativo y WASM', state: 'experimental', detail: 'Cobertura limitada; rechazan FFI (BAS-7124)' },
-  { name: 'E/S de archivos y stdlib en crecimiento', state: 'experimental', detail: 'abrir/escribir_linea/leer_linea/cerrar (prototipo)' },
+  { name: 'E/S de archivos y stdlib en crecimiento', state: 'experimental', detail: 'abrir/escribir_linea/leer_linea/leer_todo/escribir/cerrar y atajos por ruta (prototipo)' },
   { name: 'LSP, DAP, REPL y formateador', state: 'experimental', detail: 'Fase 13 aprobada; VS Code 0.3.2 publicada' },
   { name: 'Cancelación/timeout de tareas', state: 'no-certificado', detail: 'Fuera de garantía en 0.8.1' },
   { name: 'FFI: callbacks, structs C, sandbox', state: 'no-certificado', detail: 'Explícitamente no soportado' },

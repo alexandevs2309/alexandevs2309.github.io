@@ -15,7 +15,7 @@ export default function Install(): React.JSX.Element {
           <span>Linux x86_64 · <span className="text-basilisco-primary">certified</span></span>
           <span>.deb · .tar.gz · .msi</span>
           <span>SHA-256 verified</span>
-          <span className="ml-auto hidden md:inline">No backend · direct download</span>
+          <span className="ml-auto hidden md:inline">Direct download · SHA-256</span>
         </div>
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Installation</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-3">Install BASILISCO {PROJECT.version}</h1>
@@ -36,7 +36,7 @@ export default function Install(): React.JSX.Element {
           </div>
         </div>
 
-        <pre className="code-block mt-6 max-w-4xl overflow-x-auto"><code>{`# With Cargo (requires Rust 1.94+)
+        <pre className="code-block mt-6 max-w-4xl overflow-x-auto"><code>{`# With Cargo (requires Rust 1.94+; crates.io still at 0.8.0)
 cargo install basilisco
 
 # From source

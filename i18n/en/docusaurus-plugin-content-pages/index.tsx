@@ -325,7 +325,7 @@ export default function Home(): React.JSX.Element {
                   <span className="corner-plus corner-plus--bl" aria-hidden="true">+</span>
                   <span className="corner-plus corner-plus--br" aria-hidden="true">+</span>
                   <div className="flex flex-wrap items-center gap-y-4 font-mono">
-                    {['Lexer', 'Parser', 'Semántico', 'HIR', 'MIR', 'VM'].map((s, i, arr) => (
+                    {['Lexer', 'Parser', 'Semantic', 'HIR', 'MIR', 'VM'].map((s, i, arr) => (
                       <React.Fragment key={s}>
                         <span className={`px-4 py-2.5 border text-body-sm font-semibold ${s === 'VM' ? 'border-basilisco-primary bg-basilisco-primary/10 text-primary-deep' : 'border-basilisco-border text-basilisco-champagne bg-basilisco-background/70'}`}>
                           {s}

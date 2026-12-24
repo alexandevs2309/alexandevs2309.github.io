@@ -28,7 +28,7 @@ const EN_STRINGS = {
   tagline: '“A programming language in Spanish. Real engineering. Freedom to build.”',
   meta: `v0.4 profile guaranteed · 0.8.x line experimental · ${PROJECT.license}`,
   versionDoc: `documentation for version ${PROJECT.version}`,
-  built: 'Built with Docusaurus · No backend · EN',
+  built: 'Built with Docusaurus · EN',
 };
 
 const ES_STRINGS = {
@@ -36,7 +36,7 @@ const ES_STRINGS = {
   tagline: '«Un lenguaje de programación en español. Ingeniería real. Libertad para construir.»',
   meta: `Perfil v0.4 garantizado · línea 0.8.x experimental · ${PROJECT.license}`,
   versionDoc: `documentación de la versión ${PROJECT.version}`,
-  built: 'Construido con Docusaurus · Sin backend · ES',
+  built: 'Construido con Docusaurus · ES',
 };
 
 const LABEL_EN: Record<string, string> = {

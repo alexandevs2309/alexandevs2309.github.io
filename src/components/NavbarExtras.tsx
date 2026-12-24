@@ -5,6 +5,7 @@ import { useColorMode } from '@docusaurus/theme-common';
 import { useHistory } from '@docusaurus/router';
 import { Moon, Search, Sun } from 'lucide-react';
 import Translate from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { PROJECT } from '../data/project';
 
 /**
@@ -15,6 +16,8 @@ import { PROJECT } from '../data/project';
  * Registra además el atajo ⌘K / Ctrl+K → /search.
  */
 export function ThemeToggle(): React.JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  const isEn = i18n.currentLocale === 'en';
   const { colorMode, setColorMode } = useColorMode();
   const history = useHistory();
   const searchUrl = useBaseUrl('/search');
@@ -37,8 +40,8 @@ export function ThemeToggle(): React.JSX.Element {
         type="button"
         className="navbar-theme-toggle"
         onClick={() => setColorMode(isDark ? 'light' : 'dark')}
-        aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-        title={isDark ? 'Tema claro' : 'Tema oscuro'}>
+        aria-label={isEn ? (isDark ? 'Switch to light theme' : 'Switch to dark theme') : (isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')}
+        title={isEn ? (isDark ? 'Light theme' : 'Dark theme') : (isDark ? 'Tema claro' : 'Tema oscuro')}>
         {isDark ? <Sun size={17} /> : <Moon size={17} />}
       </button>
     </div>
@@ -47,6 +50,8 @@ export function ThemeToggle(): React.JSX.Element {
 
 /** Píldora de búsqueda estilo React.dev: enlaza a /search y anuncia el atajo ⌘K. */
 export function SearchPill(): React.JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  const isEn = i18n.currentLocale === 'en';
   const searchUrl = useBaseUrl('/search');
   const [shortcut, setShortcut] = useState('⌘K');
 
@@ -58,7 +63,7 @@ export function SearchPill(): React.JSX.Element {
 
   return (
     <div className="navbar__item navbar-search-wrap">
-      <Link className="navbar-search-pill" to={searchUrl} aria-label="Buscar en la documentación">
+      <Link className="navbar-search-pill" to={searchUrl} aria-label={isEn ? 'Search the documentation' : 'Buscar en la documentación'}>
         <Search size={14} />
         <span>
           <Translate id="navbar.search.placeholder" description="Texto de la píldora de búsqueda de la navbar">
@@ -73,10 +78,12 @@ export function SearchPill(): React.JSX.Element {
 
 /** Chip de versión junto a los enlaces: salta al estado del proyecto. */
 export function VersionChip(): React.JSX.Element {
+  const { i18n } = useDocusaurusContext();
+  const isEn = i18n.currentLocale === 'en';
   const statusUrl = useBaseUrl('/status');
   return (
     <div className="navbar__item navbar-version-wrap">
-      <Link className="navbar-version-chip" to={statusUrl} title="Estado del proyecto">
+      <Link className="navbar-version-chip" to={statusUrl} title={isEn ? 'Project status' : 'Estado del proyecto'}>
         v{PROJECT.version}
       </Link>
     </div>

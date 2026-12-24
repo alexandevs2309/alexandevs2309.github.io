@@ -91,7 +91,7 @@ export default function Playground(): React.JSX.Element {
   return (
     <Layout
       title="BASILISCO Playground"
-      description="Editor of real BASILISCO 0.8.1 examples. Real execution via API (bsk-exec) only if PUBLIC_PLAYGROUND_API is configured at build time; no simulated outputs.">
+      description="Editor of real BASILISCO 0.8.1 examples. Real execution via API (bsk-exec on Render; may take a while to wake up); no simulated outputs.">
       <main className="container py-10 md:py-14">
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Playground</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-3">Example editor</h1>

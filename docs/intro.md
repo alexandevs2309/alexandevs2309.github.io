@@ -16,7 +16,7 @@ Por debajo, el proyecto incluye un runtime y un toolchain reales (ejecución por
 
 | Característica | Estado | Detalles |
 |----------------|--------|----------|
-| **Versión actual** | `0.8.1` | Publicada en crates.io y GitHub Releases |
+| **Versión actual** | `0.8.1` | En GitHub Releases (crates.io aún en `0.8.0`: `cargo install basilisco` instala 0.8.0) |
 | **Perfil de conformidad** | `v0.4` | Subconjunto acotado verificado (ADR-0015) |
 | **Ejecución principal** | VM (MIR) | Por defecto; Tree-Walk como fallback (`--motor=arbol`) |
 | **Backends experimentales** | Nativo / WASM | Cobertura limitada; rechazan FFI (BAS-7124) |
