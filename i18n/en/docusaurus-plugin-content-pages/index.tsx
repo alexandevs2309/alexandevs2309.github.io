@@ -390,8 +390,9 @@ export default function Home(): React.JSX.Element {
                       Write your first <span className="font-mono italic text-basilisco-primary not-italic">.bsk</span> today.
                     </h3>
                     <p className="text-body text-basilisco-muted mt-4 max-w-xl mb-0">
-                      The Playground is an editor of verified examples (in-browser execution is not
-                      deployed and is not simulated): copy, save as <code className="text-basilisco-primary">ejemplo.bsk</code>, and
+                      The Playground really runs your code with the BASILISCO CLI through the
+                      <code className="text-basilisco-primary"> bsk-exec</code> service (if it's asleep, it may take a few seconds to wake up).
+                      You can also copy, save as <code className="text-basilisco-primary">ejemplo.bsk</code>, and
                       run it with <code className="text-basilisco-primary">basilisco run ejemplo.bsk</code>.
                     </p>
                   </div>
