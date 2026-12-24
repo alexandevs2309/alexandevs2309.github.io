@@ -143,7 +143,7 @@ export default function Home(): React.JSX.Element {
           <div className="border-b border-basilisco-border">
             <div className="container flex items-center gap-x-8 overflow-x-auto py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-basilisco-muted whitespace-nowrap">
               <span className="flex items-center gap-2"><HexMark size={16} /> Lenguaje</span>
-              <span>Perfil <span className="text-basilisco-primary">v0.4 garantizado</span></span>
+              <span>Perfil <span className="text-basilisco-primary">v0.4 garantizado (subconjunto)</span></span>
               <span>Apache-2.0</span>
               <span>0.x — desarrollo activo</span>
               <span className="ml-auto flex items-center gap-3">

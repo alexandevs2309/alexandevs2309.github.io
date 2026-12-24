@@ -24,16 +24,34 @@ export default function Playground(): React.JSX.Element {
 
   useEffect(() => {
     if (!apiBase) return;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 4000);
-    fetch(`${apiBase}/health`, { signal: ctrl.signal })
-      .then(async (res) => {
+    let cancelled = false;
+    let current: AbortController | null = null;
+    const attempt = async (): Promise<boolean> => {
+      current = new AbortController();
+      const timer = setTimeout(() => current?.abort(), 10000);
+      try {
+        const res = await fetch(`${apiBase}/health`, { signal: current.signal });
         const data = await res.json().catch(() => null);
-        setApiStatus(res.ok && data?.allowExec ? 'en-linea' : 'no-disponible');
-      })
-      .catch(() => setApiStatus('no-disponible'))
-      .finally(() => clearTimeout(timer));
-    return () => { ctrl.abort(); clearTimeout(timer); };
+        // El backend responde { ok: true }; allowExec=false explícito sí bloquea.
+        return res.ok && data?.allowExec !== false;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+    (async () => {
+      // Render (plan gratuito) duerme el servicio: reintentar ~90 s mientras despierta.
+      for (let i = 0; i < 18 && !cancelled; i++) {
+        if (await attempt()) {
+          if (!cancelled) setApiStatus('en-linea');
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+      if (!cancelled) setApiStatus('no-disponible');
+    })();
+    return () => { cancelled = true; current?.abort(); };
   }, [apiBase]);
 
   const run = async () => {
@@ -43,7 +61,7 @@ export default function Playground(): React.JSX.Element {
     setResult(null);
     setNotice(false);
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const timer = setTimeout(() => ctrl.abort(), 120000);
     try {
       const res = await fetch(`${apiBase}/ejecutar`, {
         method: 'POST',
@@ -59,7 +77,7 @@ export default function Playground(): React.JSX.Element {
       setApiStatus('no-disponible');
       setRunError(
         e instanceof Error && e.name === 'AbortError'
-          ? 'Execution exceeded the time limit (15 s).'
+          ? 'Execution exceeded the time limit (120 s).'
           : `Could not execute via ${apiBase}: ${e instanceof Error ? e.message : 'network error'}. Check that the bsk-exec service is deployed and that CORS allows this origin.`,
       );
     } finally {
@@ -105,7 +123,7 @@ export default function Playground(): React.JSX.Element {
                 The output and exit code you see are from the real process.</>
               )}
               {apiStatus === 'comprobando' && (
-                <><strong>Checking the execution service…</strong> If it responds, you will be able to run real code.</>
+                <><strong>Waking up the execution service…</strong> Render sleeps idle services: it may take up to ~1 minute to respond. If it responds, you will be able to run real code.</>
               )}
               {apiStatus === 'no-disponible' && (
                 <><strong>The execution API is configured but is not responding right now.</strong> You can still
