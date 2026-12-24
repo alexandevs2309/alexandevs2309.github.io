@@ -36,7 +36,7 @@ export default function Install(): React.JSX.Element {
           </div>
         </div>
 
-        <pre className="code-block mt-6 max-w-4xl overflow-x-auto"><code>{`# With Cargo (requires Rust 1.94+; crates.io still at 0.8.0)
+        <pre className="code-block mt-6 max-w-4xl overflow-x-auto"><code>{`# With Cargo (requires Rust 1.94+)
 cargo install basilisco
 
 # From source
