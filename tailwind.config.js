@@ -1,0 +1,116 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './src/**/*.{js,jsx,ts,tsx,mdx}',
+    './docs/**/*.{md,mdx}',
+    './blog/**/*.{md,mdx}',
+  ],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        basilisco: {
+          background: 'rgb(var(--color-background-rgb) / <alpha-value>)',
+          surface: 'rgb(var(--color-surface-rgb) / <alpha-value>)',
+          'surface-elevated': 'rgb(var(--color-surface-elevated-rgb) / <alpha-value>)',
+          primary: 'rgb(var(--color-primary-rgb) / <alpha-value>)',
+          'primary-light': 'rgb(var(--color-primary-light-rgb) / <alpha-value>)',
+          'primary-secondary': 'rgb(var(--color-primary-secondary-rgb) / <alpha-value>)',
+          champagne: 'rgb(var(--color-champagne-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--color-muted-rgb) / <alpha-value>)',
+          border: 'rgb(var(--color-border-rgb) / <alpha-value>)',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        editorial: ['var(--font-editorial)', 'Georgia', 'serif'],
+      },
+      fontSize: {
+        'display-xl': ['clamp(3.5rem, 8vw, 6rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(2.5rem, 6vw, 4rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
+        'display-md': ['clamp(2rem, 4vw, 3rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        'display-sm': ['clamp(1.5rem, 3vw, 2.25rem)', { lineHeight: '1.25', letterSpacing: '-0.005em' }],
+        'heading-xl': ['clamp(1.75rem, 3.5vw, 2.5rem)', { lineHeight: '1.3' }],
+        'heading-lg': ['clamp(1.5rem, 3vw, 2rem)', { lineHeight: '1.35' }],
+        'heading-md': ['clamp(1.25rem, 2.5vw, 1.5rem)', { lineHeight: '1.4' }],
+        'heading-sm': ['clamp(1.125rem, 2vw, 1.25rem)', { lineHeight: '1.45' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.7' }],
+        'body': ['1rem', { lineHeight: '1.65' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.6' }],
+        'caption': ['0.75rem', { lineHeight: '1.5' }],
+        'code': ['0.875rem', { lineHeight: '1.6' }],
+      },
+      spacing: {
+        'space-1': '0.25rem',
+        'space-2': '0.5rem',
+        'space-3': '0.75rem',
+        'space-4': '1rem',
+        'space-5': '1.25rem',
+        'space-6': '1.5rem',
+        'space-8': '2rem',
+        'space-10': '2.5rem',
+        'space-12': '3rem',
+        'space-16': '4rem',
+        'space-20': '5rem',
+        'space-24': '6rem',
+        'space-32': '8rem',
+      },
+      borderRadius: {
+        'radius-sm': '0.25rem',
+        'radius-md': '0.375rem',
+        'radius-lg': '0.5rem',
+        'radius-xl': '0.75rem',
+        'radius-2xl': '1rem',
+        'radius-full': '9999px',
+      },
+      boxShadow: {
+        'elevation-1': '0 1px 2px 0 rgb(0 0 0 / 0.3)',
+        'elevation-2': '0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2)',
+        'elevation-3': '0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2)',
+        'elevation-4': '0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.2)',
+        'emerald-glow': '0 0 20px rgb(0 184 137 / 0.15), 0 0 40px rgb(0 184 137 / 0.1)',
+        'emerald-glow-lg': '0 0 40px rgb(0 184 137 / 0.2), 0 0 80px rgb(0 184 137 / 0.15)',
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.4s ease-out',
+        'slide-up': 'slideUp 0.5s ease-out',
+        'slide-down': 'slideDown 0.3s ease-out',
+        'scale-in': 'scaleIn 0.2s ease-out',
+        'pulse-subtle': 'pulseSubtle 2s ease-in-out infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideDown: {
+          '0%': { opacity: '0', transform: 'translateY(-10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        scaleIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        pulseSubtle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+        },
+      },
+      transitionDuration: {
+        'fast': '150ms',
+        'normal': '250ms',
+        'slow': '400ms',
+      },
+      transitionTimingFunction: {
+        'ease-out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'ease-spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+  plugins: [],
+}

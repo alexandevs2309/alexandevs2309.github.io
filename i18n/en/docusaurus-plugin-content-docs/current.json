@@ -1,0 +1,58 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Primeros pasos": {
+    "message": "Getting Started",
+    "description": "The label for category 'Primeros pasos' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Guía del lenguaje": {
+    "message": "Language Guide",
+    "description": "The label for category 'Guía del lenguaje' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Referencia de sintaxis": {
+    "message": "Syntax Reference",
+    "description": "The label for category 'Referencia de sintaxis' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Tipos": {
+    "message": "Types",
+    "description": "The label for category 'Tipos' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Biblioteca estándar": {
+    "message": "Standard Library",
+    "description": "The label for category 'Biblioteca estándar' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Módulos": {
+    "message": "Modules",
+    "description": "The label for category 'Módulos' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Ejecución": {
+    "message": "Runtime",
+    "description": "The label for category 'Ejecución' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Concurrencia": {
+    "message": "Concurrency",
+    "description": "The label for category 'Concurrencia' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.FFI": {
+    "message": "FFI",
+    "description": "The label for category 'FFI' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.CLI y herramientas": {
+    "message": "CLI & Tools",
+    "description": "The label for category 'CLI y herramientas' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Gestión de paquetes": {
+    "message": "Package Management",
+    "description": "The label for category 'Gestión de paquetes' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Configuración": {
+    "message": "Configuration",
+    "description": "The label for category 'Configuración' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Solución de problemas": {
+    "message": "Troubleshooting",
+    "description": "The label for category 'Solución de problemas' in sidebar 'tutorialSidebar'"
+  }
+}

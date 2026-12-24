@@ -1,0 +1,34 @@
+{
+  "title": {
+    "message": "BASILISCO",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "BASILISCO — official emblem",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Documentación": {
+    "message": "Documentation",
+    "description": "Navbar item with label Documentación"
+  },
+  "item.label.Aprender": {
+    "message": "Learn",
+    "description": "Navbar item with label Aprender"
+  },
+  "item.label.Lenguaje": {
+    "message": "Language",
+    "description": "Navbar item with label Lenguaje"
+  },
+  "item.label.Ecosistema": {
+    "message": "Ecosystem",
+    "description": "Navbar item with label Ecosistema"
+  },
+  "item.label.Playground": {
+    "message": "Playground",
+    "description": "Navbar item with label Playground"
+  },
+  "item.label.Descargar": {
+    "message": "Download",
+    "description": "Navbar item with label Descargar"
+  }
+}

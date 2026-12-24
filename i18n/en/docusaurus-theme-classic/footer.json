@@ -1,0 +1,98 @@
+{
+  "link.title.Documentación": {
+    "message": "Documentation",
+    "description": "The title of the footer links column with title=Documentación in the footer"
+  },
+  "link.title.Aprender": {
+    "message": "Learn",
+    "description": "The title of the footer links column with title=Aprender in the footer"
+  },
+  "link.title.Ecosistema": {
+    "message": "Ecosystem",
+    "description": "The title of the footer links column with title=Ecosistema in the footer"
+  },
+  "link.title.Comunidad": {
+    "message": "Community",
+    "description": "The title of the footer links column with title=Comunidad in the footer"
+  },
+  "link.item.label.Introducción": {
+    "message": "Introduction",
+    "description": "The label of footer link with label=Introducción linking to /docs/intro"
+  },
+  "link.item.label.Guía del lenguaje": {
+    "message": "Language guide",
+    "description": "The label of footer link with label=Guía del lenguaje linking to /docs/language-guide/"
+  },
+  "link.item.label.Referencia de sintaxis": {
+    "message": "Syntax reference",
+    "description": "The label of footer link with label=Referencia de sintaxis linking to /docs/syntax-reference/"
+  },
+  "link.item.label.Biblioteca estándar": {
+    "message": "Standard library",
+    "description": "The label of footer link with label=Biblioteca estándar linking to /docs/standard-library/"
+  },
+  "link.item.label.CLI y herramientas": {
+    "message": "CLI & tools",
+    "description": "The label of footer link with label=CLI y herramientas linking to /docs/cli-tools/"
+  },
+  "link.item.label.Instalación": {
+    "message": "Installation",
+    "description": "The label of footer link with label=Instalación linking to /install"
+  },
+  "link.item.label.Estado del proyecto": {
+    "message": "Project status",
+    "description": "The label of footer link with label=Estado del proyecto linking to /status"
+  },
+  "link.item.label.Primeros pasos": {
+    "message": "Getting started",
+    "description": "The label of footer link with label=Primeros pasos linking to /learn/intro"
+  },
+  "link.item.label.Tutorial (cap. 1)": {
+    "message": "Tutorial (ch. 1)",
+    "description": "The label of footer link with label=Tutorial (cap. 1) linking to /learn/introduccion/"
+  },
+  "link.item.label.Ejemplos": {
+    "message": "Examples",
+    "description": "The label of footer link with label=Ejemplos linking to /examples"
+  },
+  "link.item.label.Playground": {
+    "message": "Playground",
+    "description": "The label of footer link with label=Playground linking to /playground"
+  },
+  "link.item.label.CLI (basilisco/bsk)": {
+    "message": "CLI (basilisco/bsk)",
+    "description": "The label of footer link with label=CLI (basilisco/bsk) linking to /ecosystem/cli/"
+  },
+  "link.item.label.Extensión VS Code": {
+    "message": "VS Code extension",
+    "description": "The label of footer link with label=Extensión VS Code linking to /ecosystem/vscode/"
+  },
+  "link.item.label.LSP / DAP": {
+    "message": "LSP / DAP",
+    "description": "The label of footer link with label=LSP / DAP linking to /ecosystem/lsp/"
+  },
+  "link.item.label.Gestor de paquetes": {
+    "message": "Package manager",
+    "description": "The label of footer link with label=Gestor de paquetes linking to /ecosystem/package-manager/"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/alexandevs2309/nexo"
+  },
+  "link.item.label.Reportar problemas": {
+    "message": "Report issues",
+    "description": "The label of footer link with label=Reportar problemas linking to https://github.com/alexandevs2309/nexo/issues"
+  },
+  "link.item.label.Contribuir": {
+    "message": "Contribute",
+    "description": "The label of footer link with label=Contribuir linking to https://github.com/alexandevs2309/nexo/blob/main/CONTRIBUTING.md"
+  },
+  "link.item.label.Licencia Apache-2.0": {
+    "message": "Apache-2.0 license",
+    "description": "The label of footer link with label=Licencia Apache-2.0 linking to https://github.com/alexandevs2309/nexo/blob/main/LICENSE"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 BASILISCO. Built with Docusaurus.",
+    "description": "The footer copyright"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "tutorialSidebar": [
+    "intro",
+    {
+      "type": "category",
+      "label": "Primeros pasos",
+      "link": {
+        "type": "doc",
+        "id": "getting-started/index"
+      },
+      "items": [
+        "getting-started/index",
+        "getting-started/installation",
+        "getting-started/first-program",
+        "getting-started/editor-setup"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Guía del lenguaje",
+      "link": {
+        "type": "doc",
+        "id": "language-guide/index"
+      },
+      "items": [
+        "language-guide/index",
+        "language-guide/syntax-basics",
+        "language-guide/variables-types",
+        "language-guide/control-flow",
+        "language-guide/functions",
+        "language-guide/collections",
+        "language-guide/modules",
+        "language-guide/error-handling",
+        "language-guide/concurrency",
+        "language-guide/ffi",
+        "language-guide/advanced"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Referencia de sintaxis",
+      "link": {
+        "type": "doc",
+        "id": "syntax-reference/index"
+      },
+      "items": [
+        "syntax-reference/index",
+        "syntax-reference/keywords",
+        "syntax-reference/operators",
+        "syntax-reference/literals",
+        "syntax-reference/declarations",
+        "syntax-reference/expressions",
+        "syntax-reference/statements",
+        "syntax-reference/attributes"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Tipos",
+      "link": {
+        "type": "doc",
+        "id": "types/index"
+      },
+      "items": [
+        "types/index",
+        "types/primitives",
+        "types/arrays",
+        "types/lists",
+        "types/structs",
+        "types/enums",
+        "types/generics",
+        "types/traits",
+        "types/pattern-matching"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Biblioteca estándar",
+      "link": {
+        "type": "doc",
+        "id": "standard-library/index"
+      },
+      "items": [
+        "standard-library/index",
+        "standard-library/io",
+        "standard-library/text",
+        "standard-library/math",
+        "standard-library/collections",
+        "standard-library/concurrency",
+        "standard-library/ffi"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Módulos",
+      "link": {
+        "type": "doc",
+        "id": "modules/index"
+      },
+      "items": [
+        "modules/index",
+        "modules/imports",
+        "modules/packages",
+        "modules/lockfile",
+        "modules/publishing"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Ejecución",
+      "link": {
+        "type": "doc",
+        "id": "runtime/index"
+      },
+      "items": [
+        "runtime/index",
+        "runtime/vm",
+        "runtime/tree-walk",
+        "runtime/native-backend",
+        "runtime/wasm-backend",
+        "runtime/optimization"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Concurrencia",
+      "link": {
+        "type": "doc",
+        "id": "concurrency/index"
+      },
+      "items": [
+        "concurrency/index",
+        "concurrency/tasks",
+        "concurrency/channels",
+        "concurrency/synchronization",
+        "concurrency/limitations"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "FFI",
+      "link": {
+        "type": "doc",
+        "id": "ffi/index"
+      },
+      "items": [
+        "ffi/index",
+        "ffi/c-abi",
+        "ffi/types",
+        "ffi/limitations"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "CLI y herramientas",
+      "link": {
+        "type": "doc",
+        "id": "cli-tools/index"
+      },
+      "items": [
+        "cli-tools/index",
+        "cli-tools/commands",
+        "cli-tools/configuration",
+        "cli-tools/doctor",
+        "cli-tools/self-update"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Gestión de paquetes",
+      "link": {
+        "type": "doc",
+        "id": "package-management/index"
+      },
+      "items": [
+        "package-management/index",
+        "package-management/bpk-format",
+        "package-management/remote-registry",
+        "package-management/signatures"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Configuración",
+      "link": {
+        "type": "doc",
+        "id": "configuration/index"
+      },
+      "items": [
+        "configuration/index",
+        "configuration/basilisco-toml",
+        "configuration/environment",
+        "configuration/editor"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Solución de problemas",
+      "link": {
+        "type": "doc",
+        "id": "troubleshooting/index"
+      },
+      "items": [
+        "troubleshooting/index",
+        "troubleshooting/common-errors",
+        "troubleshooting/performance",
+        "troubleshooting/migration"
+      ]
+    }
+  ]
+}

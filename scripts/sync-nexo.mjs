@@ -1,6 +1,8 @@
-// Genera src/data/nexo.json a partir del repo nexo (fuente de verdad).
+// Genera src/data/nexo.json desde el repo nexo (fuente de verdad) y comprueba
+// que la versión coincida con la curada en src/data/project.ts.
+// Portado de la web anterior, con guarda anti-deriva añadida.
 // Uso: node scripts/sync-nexo.mjs  (o NEXO_PATH=/ruta/a/nexo node ...)
-// En CI: checkout de nexo junto al sitio y ejecutar este script antes de build.
+// En CI: checkout de nexo junto al sitio y ejecutar este script antes del build.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,3 +54,16 @@ const data = {
 mkdirSync(join(root, 'src', 'data'), { recursive: true });
 writeFileSync(join(root, 'src', 'data', 'nexo.json'), JSON.stringify(data, null, 2) + '\n');
 console.log(`nexo.json generado: version=${version} rust=${rustVersion ?? '?'} cli=${cli.length}`);
+
+// Guarda anti-deriva: project.ts es el espejo curado que usa la web.
+const projectPath = join(root, 'src', 'data', 'project.ts');
+const projectSrc = readFileSync(projectPath, 'utf8');
+const projectVersion = projectSrc.match(/version:\s*'([^']+)'/)?.[1] ?? null;
+if (projectVersion && projectVersion !== version) {
+  console.error(
+    `Deriva de versión: nexo=${version} pero src/data/project.ts declara ${projectVersion}. ` +
+    'Actualiza project.ts (versión, capacidades y changelog) antes de publicar.',
+  );
+  process.exit(1);
+}
+console.log('project.ts en sincronía con nexo.');
