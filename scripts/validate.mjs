@@ -41,7 +41,7 @@ for (const r of REQUIRED_ROUTES) ok(existsSync(join(BUILD, r)), `Ruta: /${r}`);
 const sitemap = existsSync(join(BUILD, 'sitemap.xml')) ? readFileSync(join(BUILD, 'sitemap.xml'), 'utf8') : '';
 const urlCount = (sitemap.match(/<loc>/g) ?? []).length;
 ok(urlCount >= 100, `Sitemap con >=100 URLs (reales: ${urlCount})`);
-ok(sitemap.includes('https://alexandevs2309.github.io/install'), 'Sitemap incluye /install con dominio canónico');
+ok(sitemap.includes('https://basilisco.lat/install'), 'Sitemap incluye /install con dominio canónico');
 
 /** Recolecta hrefs/srcs internos de los HTML clave y verifica que el destino exista en build/. */
 function* htmlFiles(dir) {
