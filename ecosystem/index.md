@@ -10,14 +10,14 @@ Cada herramienta muestra su **estado verificado**. Lo experimental se etiqueta c
 | Herramienta | Estado | Dónde |
 |-------------|--------|-------|
 | CLI `basilisco`/`bsk` | Estable (núcleo 0.8.1) | [CLI](/ecosystem/cli/) |
-| Extensión VS Code | Publicada 0.3.2 · local 0.4.0 sin publicar | [VS Code](/ecosystem/vscode/) |
+| Extensión VS Code | Publicada 0.4.0 | [VS Code](/ecosystem/vscode/) |
 | LSP | Experimental | [LSP](/ecosystem/lsp/) |
 | DAP (`bas-dap`) | Experimental | [DAP](/ecosystem/dap/) |
 | Gestor de paquetes | Estable (local) | [Paquetes](/ecosystem/package-manager/) |
 | Registro remoto | Experimental, solo aislado | [Registro](/ecosystem/remote-registry/) |
 | Formateador | Estable | [Formatter](/ecosystem/formatter/) |
 | REPL | Experimental | [REPL](/ecosystem/repl/) |
-| Playground en navegador | No desplegado (ver aviso) | [Playground](/playground) |
+| Playground en navegador | Disponible vía `bsk-exec` en Render (puede tardar al despertar) | [Playground](/playground) |
 
 ## Instalación rápida del toolchain
 

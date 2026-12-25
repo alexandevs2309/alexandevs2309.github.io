@@ -5,7 +5,7 @@ description: 'Extensión oficial de BASILISCO en VS Code Marketplace: sintaxis, 
 
 # Extensión de VS Code
 
-> **Estado verificado:** Publicada en VS Code Marketplace (**v0.3.2**). Versión local 0.4.0 existe en el repo pero **no está publicada**.
+> **Estado verificado:** Publicada en VS Code Marketplace (**v0.4.0**). La versión del repo (`editors/vscode-basilisco/`) también es 0.4.0.
 
 La extensión oficial de BASILISCO para VS Code **sí está disponible** en Marketplace.
 
@@ -14,7 +14,7 @@ La extensión oficial de BASILISCO para VS Code **sí está disponible** en Mark
 - **Marketplace:** [alexandevs.basilisco](https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco)
 - **ID:** `alexandevs.basilisco`
 - **Publicador:** `alexandevs`
-- **Versión publicada:** `0.3.2`
+- **Versión publicada:** `0.4.0`
 
 ```bash
 code --install-extension alexandevs.basilisco

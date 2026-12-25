@@ -12,7 +12,7 @@ Inventario verificado del repositorio `alexandevs2309/nexo` (implementación en 
 - Motores: **VM (MIR)** por defecto, **Tree-Walk** con `--motor=arbol`; backends nativo/WASM experimentales que rechazan FFI (BAS-7124).
 - CLI `basilisco`/`bsk` con 30+ comandos verificados en `prototipo/src/cli.rs`; extensiones `.bsk` (canónica), `.nexo` (legada), `.nx` (rechazada, exit 2).
 - Concurrencia (tareas + canales FIFO, fase 10) y FFI ABI C escalar/texto (fase 11, errores E1070–E1082): experimentales, con limitaciones documentadas.
-- Extensión VS Code `alexandevs.basilisco`: publicada **0.3.2**; local 0.4.0 sin publicar.
+- Extensión VS Code `alexandevs.basilisco`: publicada **0.4.0** en Marketplace (verificado vía API; el repo trae 0.4.0).
 - Instalación: Linux x86_64 `.deb` certificado (smoke test); Linux ARM64, macOS ARM64 y Windows x64 como CI builds sin certificar (macOS/Windows sin firmar); macOS Intel y Windows ARM64 no disponibles; Homebrew/apt/winget/Scoop planificados.
 
 Cada afirmación publicada en la web procede de esa evidencia. Las capacidades se clasifican en tres

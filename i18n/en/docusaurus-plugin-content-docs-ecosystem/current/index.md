@@ -10,14 +10,14 @@ Each tool shows its **verified status**. Experimental items are labeled as such;
 | Tool | Status | Where |
 |------|--------|-------|
 | `basilisco`/`bsk` CLI | Stable (0.8.1 core) | [CLI](/ecosystem/cli/) |
-| VS Code extension | Published 0.3.2 · local 0.4.0 unpublished | [VS Code](/ecosystem/vscode/) |
+| VS Code extension | Published 0.4.0 | [VS Code](/ecosystem/vscode/) |
 | LSP | Experimental | [LSP](/ecosystem/lsp/) |
 | DAP (`bas-dap`) | Experimental | [DAP](/ecosystem/dap/) |
 | Package manager | Stable (local) | [Packages](/ecosystem/package-manager/) |
 | Remote registry | Experimental, isolated only | [Registry](/ecosystem/remote-registry/) |
 | Formatter | Stable | [Formatter](/ecosystem/formatter/) |
 | REPL | Experimental | [REPL](/ecosystem/repl/) |
-| In-browser playground | Not deployed (see notice) | [Playground](/playground) |
+| In-browser playground | Available via `bsk-exec` on Render (may take a while to wake up) | [Playground](/playground) |
 
 ## Quick toolchain install
 
