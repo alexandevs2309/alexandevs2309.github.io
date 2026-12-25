@@ -23,7 +23,7 @@ Cada herramienta muestra su **estado verificado**. Lo experimental se etiqueta c
 
 ```bash
 # Linux/macOS
-curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash
+curl -fsSL https://basilisco.lat/get-basilisco.sh | bash
 # o con Cargo (Rust 1.94+)
 cargo install basilisco
 basilisco doctor

@@ -44,7 +44,7 @@ Formato de los guiones: **Tiempo | En pantalla | Dices**.
 | Tiempo | En pantalla | Dices |
 |--------|-------------|-------|
 | 0:00 | Portada / código oculto | «Vas a ejecutar tu primer programa en BASILISCO en menos de un minuto, sin instalar nada y sin conocer nada antes. Solo necesitas el navegador.» |
-| 0:15 | Abres `alexandevs2309.github.io` → botón **Pruébalo sin instalar** | «Entramos en la web oficial y pulsamos **Pruébalo sin instalar**. Esto es el Playground: un editor en el navegador que ejecuta programas BASILISCO de verdad.» |
+| 0:15 | Abres `basilisco.lat` → botón **Pruébalo sin instalar** | «Entramos en la web oficial y pulsamos **Pruébalo sin instalar**. Esto es el Playground: un editor en el navegador que ejecuta programas BASILISCO de verdad.» |
 | 0:40 | Playground cargando; si tarda, se ve «Despertando el servicio…» | «Si es la primera vez, puede tardar hasta un minuto: el servidor duerme cuando nadie lo usa y despierta con tu visita. Es normal, espera a que diga “Ejecución real disponible”.» |
 | 1:00 | Escribes el código línea a línea | «Escribo una sola línea: `mostrar "Hola desde BASILISCO"`. `mostrar` significa “imprime esto”. Y el texto va entre comillas dobles, como en casi todos los lenguajes.» |
 | 1:25 | Pulsas Ejecutar; aparece la salida | «Ejecuto… y ahí está: “Hola desde BASILISCO”. Acabas de ejecutar un programa real, compilado en un servidor, sin tocar tu ordenador.» |
@@ -85,7 +85,7 @@ Formato de los guiones: **Tiempo | En pantalla | Dices**.
 | Tiempo | En pantalla | Dices |
 |--------|-------------|-------|
 | 0:00 | Terminal vacía | «Ya ejecutaste tu primer programa en el navegador. Ahora lo mismo, pero en tu ordenador: instalar BASILISCO y correr un archivo tuyo.» |
-| 0:20 | Pegues el comando de instalación (Linux/macOS) | «En Linux o macOS, este comando descarga el instalador oficial y lo ejecuta: `curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh \| bash`. En Windows, el equivalente en PowerShell está en la misma página de descargas.» |
+| 0:20 | Pegues el comando de instalación (Linux/macOS) | «En Linux o macOS, este comando descarga el instalador oficial y lo ejecuta: `curl -fsSL https://basilisco.lat/get-basilisco.sh \| bash`. En Windows, el equivalente en PowerShell está en la misma página de descargas.» |
 | 0:50 | `basilisco --version` → `BASILISCO 0.8.1` | «Verifico que quedó instalado: imprimo la versión. También puedes usar el alias corto `bsk`: misma herramienta, nombre más corto.» |
 | 1:20 | Creas `hola.bsk` con el `mostrar` del episodio 1 | «Creo el archivo `hola.bsk` con la misma línea del episodio anterior. La extensión importa: `.bsk` es la canónica.» |
 | 1:50 | `basilisco run hola.bsk` → sale el saludo | «Ejecuto con `run`… y sale mi saludo, ejecutado en local. Esto es todo: BASILISCO es un archivo de texto y un comando.» |

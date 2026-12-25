@@ -67,7 +67,7 @@ Features that evolve with variable coverage by area:
 
 ```bash
 # Install on Linux/macOS
-curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash
+curl -fsSL https://basilisco.lat/get-basilisco.sh | bash
 
 # Or with Cargo (requires Rust 1.94+)
 cargo install basilisco

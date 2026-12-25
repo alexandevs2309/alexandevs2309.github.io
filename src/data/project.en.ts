@@ -20,8 +20,8 @@ export const PROJECT = {
   marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco',
   vscodePublishedVersion: '0.4.0',
   vscodeId: 'alexandevs.basilisco',
-  installScriptSh: 'curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash',
-  installScriptPs: 'irm https://alexandevs2309.github.io/get-basilisco.ps1 | iex',
+  installScriptSh: 'curl -fsSL https://basilisco.lat/get-basilisco.sh | bash',
+  installScriptPs: 'irm https://basilisco.lat/get-basilisco.ps1 | iex',
 } as const;
 
 export type CapabilityState = 'estable' | 'experimental' | 'no-certificado';

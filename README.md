@@ -1,10 +1,9 @@
 # BASILISCO — Sitio web oficial
 
 Plataforma web oficial de **BASILISCO**, lenguaje de programación de código abierto desarrollado en
-español y construido con Rust. Esta web es un repositorio **independiente**: no modifica el
-repositorio del lenguaje (`alexandevs2309/nexo`) ni la web anterior
-(`alexandevs2309/alexandevs2309.github.io`) hasta que exista autorización para sustituir la
-publicación.
+español y construido con Rust. Se publica en **`https://basilisco.lat`** mediante GitHub Pages
+con dominio personalizado. Este repositorio es **independiente** del repositorio del lenguaje
+(`alexandevs2309/nexo`).
 
 > **Versión del lenguaje documentada:** 0.8.1 · **Perfil garantizado:** v0.4 · **Estado:** 0.x en desarrollo
 > Todo el contenido técnico procede del inventario verificado del repositorio del lenguaje
@@ -68,10 +67,11 @@ localhost, reinicia el dev server tras `npm run clear`.
   idioma en la navbar (ver «i18n en localhost» arriba para el flujo de desarrollo).
 - **Bundler webpack**: Rspack/SWC (`@docusaurus/faster`) producía SIGBUS en el entorno de build;
   la configuración desactiva explícitamente `future.faster` con justificación.
-- **Playground sin ejecución falsa**: el runtime no está desplegado como servicio web; el editor
-  muestra ejemplos verificados y las instrucciones locales exactas.
-- **GitHub Pages**: `baseUrl: '/'` asume el sitio de usuario `alexandevs2309.github.io`. Si se
-  despliega como sitio de proyecto, ajusta `baseUrl` a `/<repo>/`.
+- **Playground con ejecución real**: `PUBLIC_PLAYGROUND_API` apunta a
+  `https://playground.basilisco.lat` (API `playground-server/` en el VPS, sin dependencia de
+  Render); el editor también ofrece ejemplos verificados y ejecución local.
+- **Dominio propio**: `url: 'https://basilisco.lat'` y `baseUrl: '/'` con `static/CNAME`; el
+  sitio estático se publica en GitHub Pages y los instaladores se sirven desde `basilisco.lat`.
 
 Ver detalles en `INFORME_ARQUITECTURA.md` y resultados de pruebas en `INFORME_VALIDACION.md`.
 

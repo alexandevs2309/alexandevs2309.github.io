@@ -67,7 +67,7 @@ Funcionalidades que evolucionan con cobertura variable por área:
 
 ```bash
 # Instalar en Linux/macOS
-curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash
+curl -fsSL https://basilisco.lat/get-basilisco.sh | bash
 
 # O con Cargo (requiere Rust 1.94+)
 cargo install basilisco

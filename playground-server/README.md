@@ -37,7 +37,7 @@ Con Docker (compila el CLI desde `alexandevs2309/nexo`):
 
 ```sh
 docker build -t bsk-exec playground-server
-docker run -p 8787:8787 -e ALLOW_EXEC=1 -e CORS_ORIGIN=https://alexandevs2309.github.io bsk-exec
+docker run -p 8787:8787 -e ALLOW_EXEC=1 -e CORS_ORIGIN=https://basilisco.lat bsk-exec
 ```
 
 El `render.yaml` de la raíz del sitio define el servicio equivalente en Render.

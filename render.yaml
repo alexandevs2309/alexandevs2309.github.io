@@ -9,6 +9,6 @@ services:
       - key: ALLOW_EXEC
         value: "1"
       - key: CORS_ORIGIN
-        value: "https://alexandevs2309.github.io"
+        value: "https://basilisco.lat"
       - key: EXEC_TIMEOUT_MS
         value: "5000"

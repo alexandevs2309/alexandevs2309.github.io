@@ -21,7 +21,7 @@ Requires **Rust 1.94+** to build from source. Prebuilt binaries do not require R
 
   <div className="terminal-window mb-5">
     <div className="terminal-header"><span className="text-caption font-mono text-basilisco-muted">Quick install (Linux / macOS)</span></div>
-    <div className="terminal-body"><code>curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash</code></div>
+    <div className="terminal-body"><code>curl -fsSL https://basilisco.lat/get-basilisco.sh | bash</code></div>
   </div>
 
   <div className="terminal-window mb-5">
@@ -93,7 +93,7 @@ sudo mv bsk /usr/local/bin/
 
   <div className="terminal-window mb-5">
     <div className="terminal-header"><span className="text-caption font-mono text-basilisco-muted">Quick install (macOS)</span></div>
-    <div className="terminal-body"><code>curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash</code></div>
+    <div className="terminal-body"><code>curl -fsSL https://basilisco.lat/get-basilisco.sh | bash</code></div>
   </div>
 
   <div className="terminal-window mb-5">
@@ -137,7 +137,7 @@ xattr -d com.apple.quarantine bsk
 
   <div className="terminal-window mb-5">
     <div className="terminal-header"><span className="text-caption font-mono text-basilisco-muted">Quick install (PowerShell)</span></div>
-    <div className="terminal-body"><code>irm https://alexandevs2309.github.io/get-basilisco.ps1 | iex</code></div>
+    <div className="terminal-body"><code>irm https://basilisco.lat/get-basilisco.ps1 | iex</code></div>
   </div>
 
   <div className="terminal-window mb-5">

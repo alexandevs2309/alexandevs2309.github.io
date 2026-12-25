@@ -23,7 +23,7 @@ Each tool shows its **verified status**. Experimental items are labeled as such;
 
 ```bash
 # Linux/macOS
-curl -fsSL https://alexandevs2309.github.io/get-basilisco.sh | bash
+curl -fsSL https://basilisco.lat/get-basilisco.sh | bash
 # or with Cargo (Rust 1.94+)
 cargo install basilisco
 basilisco doctor
