@@ -8,6 +8,20 @@ description: 'Escribe, ejecuta, analiza y formatea tu primer programa BASILISCO 
 
 Esta guía te lleva desde un archivo vacío hasta un programa BASILISCO ejecutado y verificado. El objetivo no es solo “imprimir algo”, sino entender el flujo real de trabajo: escribir, ejecutar, analizar y formatear.
 
+## 0) Empieza con una sola línea (sin instalar)
+
+En el [Playground](/playground), escribe esto y ejecútalo:
+
+```bsk
+mostrar "Hola, BASILISCO"
+```
+
+Salida esperada: `Hola, BASILISCO`. Eso ya es un programa completo: una instrucción `mostrar` con un texto entre comillas. Si el servicio está dormido, la primera ejecución puede tardar ~1 minuto.
+
+En local es lo mismo: guarda esa línea en `hola.bsk` y ejecuta `basilisco run hola.bsk` (si aún no instalaste, sigue [Instalación](./installation.md)).
+
+Ahora sí, convirtamos ese saludo en una función con nombre:
+
 ## 1) Crea un archivo
 
 Crea un archivo llamado `hola.bsk`:
@@ -108,18 +122,6 @@ Aquí `sea resultado = ...` usa inferencia de tipo (el compilador deduce el tipo
 | `.nexo` | ⚠️ Legada | Se acepta, pero emite advertencia |
 | `.nx` | ❌ No soportada | Falla (código de salida 2) |
 
-## Elegir motor de ejecución
-
-Por defecto BASILISCO ejecuta con la **VM (MIR)**. Puedes usar Tree-Walk como motor alternativo:
-
-```bash
-basilisco run --motor=vm hola.bsk
-basilisco run --motor=arbol hola.bsk
-```
-
-- **VM/MIR**: ruta principal por defecto.
-- **Tree-Walk**: fallback/interprete alternativo (útil para comparar comportamiento).
-
 ## Errores comunes al empezar
 
 ### 1. Extensión incorrecta
@@ -158,6 +160,19 @@ basilisco run hola.bsk
 ```
 
 Este flujo te da feedback rápido y reduce errores tontos.
+
+## Motores de ejecución (opcional, solo en local)
+
+Por defecto BASILISCO ejecuta con la **VM (MIR)**. Puedes usar Tree-Walk como motor alternativo:
+
+```bash
+basilisco run --motor=vm hola.bsk
+basilisco run --motor=arbol hola.bsk
+```
+
+- **VM/MIR**: ruta principal por defecto.
+- **Tree-Walk**: fallback/interprete alternativo (útil para comparar comportamiento).
+
 
 ## Siguiente paso
 

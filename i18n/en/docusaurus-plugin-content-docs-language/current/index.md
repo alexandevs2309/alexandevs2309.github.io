@@ -5,7 +5,7 @@ description: 'Philosophy, Spanish syntax, type system, concurrency, FFI, and exe
 
 # The BASILISCO language
 
-BASILISCO is an open-source programming language **in Spanish**, implemented in Rust, with a VM over MIR, a Tree-Walk fallback, static typing with inference, modules, task/channel-based concurrency, and FFI to C (experimental).
+BASILISCO is an open-source programming language **in Spanish**: you write `funcion`, `sea`, `si`, `mientras`, and `mostrar`, and the program does what you read. This section describes the language piece by piece (syntax, types, variables, functions…); the technical execution map is in [Execution](/language/execution/).
 
 > **Documented version:** 0.8.1 · **Guaranteed profile:** v0.4 (bounded subset) · **Overall status:** 0.x in active development.
 
@@ -32,13 +32,15 @@ BASILISCO is an open-source programming language **in Spanish**, implemented in 
 funcion promedio(notas) {
   sea suma = 0
   sea cuenta = 0
-  para cada n en notas {
-    suma = suma + n
+  sea i = 0
+  mientras i < longitud(notas) {
+    suma = suma + notas[i]
     cuenta = cuenta + 1
+    i = i + 1
   }
   retornar suma / cuenta
 }
 mostrar promedio([8, 6, 10, 8])
 ```
 
-The output is `8`. This is the main example from the previous website and is kept because it is runnable with 0.8.1 (`para cada` is experimental).
+The output is `8` (verified on 0.8.1). It only uses stable v0.4-profile constructs: `mientras`, indexing, and `longitud`.

@@ -210,10 +210,10 @@ export default function Home(): React.JSX.Element {
                     reales (CLI y editor) mientras el lenguaje evoluciona con transparencia.
                   </p>
                   <div className="flex flex-wrap gap-3 mt-7">
-                    <Link className="btn-primary" to="/docs/getting-started/installation">
-                      Empezar <ArrowRight size={16} />
+                    <Link className="btn-primary" to="/playground">
+                      Pruébalo sin instalar <ArrowRight size={16} />
                     </Link>
-                    <Link className="btn-secondary" to="/docs/intro">Explorar documentación</Link>
+                    <Link className="btn-secondary" to="/learn/intro">Empieza el tutorial</Link>
                     <a className="btn-ghost" href={PROJECT.repoUrl} target="_blank" rel="noopener noreferrer">
                       <Github size={16} /> GitHub
                     </a>

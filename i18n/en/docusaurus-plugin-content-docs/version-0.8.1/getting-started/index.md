@@ -8,7 +8,11 @@ description: 'Start here: installation, your first program, and editor setup'
 
 > **Status:** Stable (v0.4 profile)
 
-This section brings together the minimum path to work with BASILISCO 0.8.1: install the toolchain, run your first `.bsk` file, and connect your editor.
+This section brings together the minimum path to work with BASILISCO 0.8.1: try code in the Playground with nothing installed, run your first `.bsk` file, and connect your editor.
+
+## Start with no installation (2 minutes)
+
+Open the [Playground](/playground), paste `mostrar "Hola desde BASILISCO"`, and run it. Installation (next pages) is only needed when you want to continue on your machine — you can skip it at first.
 
 ## Key concepts
 

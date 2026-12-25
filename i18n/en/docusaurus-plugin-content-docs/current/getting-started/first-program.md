@@ -8,6 +8,20 @@ description: 'Write, run, analyze, and format your first BASILISCO program step 
 
 This guide takes you from an empty file to a running, verified BASILISCO program. The goal is not just to "print something", but to understand the real workflow: write, run, analyze, and format.
 
+## 0) Start with a single line (no installation)
+
+In the [Playground](/playground), write this and run it:
+
+```bsk
+mostrar "Hola, BASILISCO"
+```
+
+Expected output: `Hola, BASILISCO`. That is already a complete program: a `mostrar` instruction with a text in quotes. If the service is asleep, the first run may take ~1 minute.
+
+Locally it is the same: save that line as `hola.bsk` and run `basilisco run hola.bsk` (if you have not installed yet, see [Installation](./installation.md)).
+
+Now let us turn that greeting into a named function:
+
 ## 1) Create a file
 
 Create a file named `hola.bsk`:
@@ -108,18 +122,6 @@ Here `sea resultado = ...` uses type inference (the compiler deduces the type).
 | `.nexo` | ⚠️ Legacy | Accepted, but emits a warning |
 | `.nx` | ❌ Not supported | Fails (exit code 2) |
 
-## Choose execution engine
-
-By default BASILISCO runs with the **VM (MIR)**. You can use Tree-Walk as an alternative engine:
-
-```bash
-basilisco run --motor=vm hola.bsk
-basilisco run --motor=arbol hola.bsk
-```
-
-- **VM/MIR**: default main path.
-- **Tree-Walk**: fallback/alternative interpreter (useful to compare behavior).
-
 ## Common beginner mistakes
 
 ### 1. Wrong extension
@@ -158,6 +160,19 @@ basilisco run hola.bsk
 ```
 
 This gives you fast feedback and reduces silly mistakes.
+
+## Execution engines (optional, local only)
+
+By default BASILISCO runs with the **VM (MIR)**. You can use Tree-Walk as an alternative engine:
+
+```bash
+basilisco run --motor=vm hola.bsk
+basilisco run --motor=arbol hola.bsk
+```
+
+- **VM/MIR**: default main path.
+- **Tree-Walk**: fallback/alternative interpreter (useful to compare behavior).
+
 
 ## Next step
 

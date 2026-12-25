@@ -6,6 +6,8 @@ description: 'Instalar BASILISCO 0.8.1 en Linux, macOS o Windows y verificarlo c
 
 # Capítulo 2: Instalación
 
+> **¿Solo quieres probar?** Sáltate este capítulo: el [Playground](/playground) ejecuta código real sin instalar nada. Vuelve aquí cuando quieras BASILISCO en tu máquina.
+
 > **Estado:** Disponible: .deb/.tar.gz Linux (certificado), CI builds macOS ARM64/Windows x64, cargo, fuente
 
 ## Objetivo

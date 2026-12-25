@@ -5,7 +5,7 @@ description: 'Filosofía, sintaxis española, sistema de tipos, concurrencia, FF
 
 # El lenguaje BASILISCO
 
-BASILISCO es un lenguaje de programación de código abierto **en español**, implementado en Rust, con VM sobre MIR, Tree-Walk de respaldo, tipado estático con inferencia, módulos, concurrencia por tareas/canales y FFI hacia C (experimental).
+BASILISCO es un lenguaje de programación open source **en español**: escribes `funcion`, `sea`, `si`, `mientras` y `mostrar`, y el programa hace lo que lees. Esta sección describe el lenguaje por piezas (sintaxis, tipos, variables, funciones…); el mapa técnico de ejecución está en [Ejecución](/language/execution/).
 
 > **Versión documentada:** 0.8.1 · **Perfil garantizado:** v0.4 (subconjunto acotado) · **Estado general:** 0.x en desarrollo activo.
 
@@ -32,13 +32,15 @@ BASILISCO es un lenguaje de programación de código abierto **en español**, im
 funcion promedio(notas) {
   sea suma = 0
   sea cuenta = 0
-  para cada n en notas {
-    suma = suma + n
+  sea i = 0
+  mientras i < longitud(notas) {
+    suma = suma + notas[i]
     cuenta = cuenta + 1
+    i = i + 1
   }
   retornar suma / cuenta
 }
 mostrar promedio([8, 6, 10, 8])
 ```
 
-La salida es `8`. Este es el ejemplo principal de la web anterior y se conserva porque es ejecutable con 0.8.1 (`para cada` es experimental).
+La salida es `8` (verificado en 0.8.1). Usa solo construcciones estables del perfil v0.4: `mientras`, índices y `longitud`.

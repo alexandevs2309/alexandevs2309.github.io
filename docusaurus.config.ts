@@ -165,11 +165,6 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: '/language/',
-          label: 'Lenguaje',
-          position: 'left',
-        },
-        {
           to: '/ecosystem/',
           label: 'Ecosistema',
           position: 'left',

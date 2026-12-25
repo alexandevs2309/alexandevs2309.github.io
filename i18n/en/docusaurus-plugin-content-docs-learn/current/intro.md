@@ -1,19 +1,37 @@
 ---
 sidebar_position: 0
 title: 'Learn BASILISCO'
-description: 'A progressive 14-chapter path built only with real BASILISCO 0.8.1 capabilities'
+description: 'Start with no installation in the Playground and follow a progressive 14-chapter path with runnable examples'
 ---
 
 # Learn BASILISCO
 
-A progressive **14-chapter** path. Each chapter includes an objective, an explanation, a runnable example, the expected output, and common mistakes. The status (stable/experimental) is marked in each chapter: nothing experimental is presented as guaranteed.
+## Start with no installation (2 minutes)
 
-## Path
+Open the [Playground](/playground), paste this, and run it:
 
-1. [Introduction](/learn/introduccion/) — What BASILISCO is and its real status
-2. [Installation](/learn/instalacion/) — Binaries, cargo, and verification
-3. [First program](/learn/primer-programa/) — `run`, `analizar`, `formatear`
-4. [Basic syntax](/learn/sintaxis-basica/) — Keywords and decimal literals
+```bsk
+mostrar "Hola desde BASILISCO"
+```
+
+Expected output:
+
+```text
+Hola desde BASILISCO
+```
+
+You need no account and nothing installed. (If the service is asleep, the first run may take ~1 minute to wake up.)
+
+When you want to continue on your machine, chapter 2 installs the tool (CLI). **You can skip it for now** and come back later.
+
+## How the path is organized
+
+There are **14 chapters**. Each includes a goal, a brief explanation, a runnable example, the expected output, and common mistakes. We only mark experimental features where it matters: what you learn first works as-is.
+
+1. [Introduction](/learn/introduccion/) — Your first program, line by line
+2. [Installation](/learn/instalacion/) — Install the tool when you want (optional at first)
+3. [First program](/learn/primer-programa/) — From one line to a function
+4. [Basic syntax](/learn/sintaxis-basica/) — Keywords and literals
 5. [Variables and types](/learn/variables-tipos/) — `sea`/`var`/`const`
 6. [Conditionals](/learn/condicionales/) — `si`/`sino si`/`sino`
 7. [Loops](/learn/bucles/) — `mientras` and `para cada` (experimental)
@@ -25,4 +43,4 @@ A progressive **14-chapter** path. Each chapter includes an objective, an explan
 13. [Concurrency](/learn/concurrencia/) — Tasks and channels
 14. [Interoperability](/learn/interop/) — FFI with C
 
-Prefer to see before you read? Open the [Playground](/playground) (example editor; in-browser execution is not deployed, see its notice) or the [Examples](/examples) page.
+Already programming and looking for a specific fact? Go straight to the [Documentation](/docs/intro) (reference) or [Examples](/examples).

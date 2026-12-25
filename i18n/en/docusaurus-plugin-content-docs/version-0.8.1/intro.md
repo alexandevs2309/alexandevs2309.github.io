@@ -8,11 +8,25 @@ description: 'Welcome to the official BASILISCO documentation'
 
 **BASILISCO** is an open-source programming language in Spanish, built with Rust. It is in active development (0.x): you can already write programs, use the CLI and editor, and follow its progress with transparent stable-vs-experimental status.
 
+## Start in 2 minutes (nothing to install)
+
+Open the [Playground](/playground), paste this, and run it:
+
+```bsk
+mostrar "Hola desde BASILISCO"
+```
+
+Expected output:
+
+```text
+Hola desde BASILISCO
+```
+
+No account and nothing to install (if the service is asleep, the first run may take ~1 minute). Want to learn step by step? Follow the [Learn](/learn/intro) path. Prefer to install now? See [Installation](./getting-started/installation.md) below.
+
 ## What is BASILISCO
 
-BASILISCO aims to offer a modern, clear programming experience in Spanish — not only in keywords, but also in philosophy, messages, and documentation.
-
-Under the hood, the project includes a real runtime and toolchain (VM execution with a Tree-Walk fallback, static typing with inference, modules, and tools like CLI, formatter, LSP/DAP, and a VS Code extension). Technical details live in the reference and runtime sections.
+BASILISCO aims to offer a modern, clear programming experience in Spanish — not only in keywords, but also in philosophy, messages, and documentation. Underneath there is a real runtime and tooling (CLI, editor, and VM execution); technical details live in the reference and in [Project status](/status).
 
 | Feature | Status | Details |
 |---------|--------|---------|
@@ -29,7 +43,7 @@ BASILISCO is in the **0.x (active development)** phase. This means:
 ### ✅ Guaranteed (v0.4 Profile)
 The **v0.4 profile** defines a bounded subset of the language with expected, verified behavior. It is the verification reference, not the limit of the language. It includes:
 - Basic syntax, variables, functions, control flow
-- Primitive types (`entero`, `texto`, `real`, `nulo`)
+- Primitive types (`entero`, `decimal`, `real`, `texto`, `logico`, `nulo`)
 - Modules and basic imports
 - Core CLI (`run`, `analizar`, `formatear`, `inicializar`, `probar`, `instalar`)
 

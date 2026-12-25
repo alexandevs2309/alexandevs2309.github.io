@@ -12,7 +12,8 @@ Esta sección es el punto de entrada recomendado para empezar a usar BASILISCO 0
 
 Sigue este orden si es tu primera vez:
 
-1. **[Instalación](./installation.md)**: instala los binarios `basilisco` y `bsk`, o compila desde fuente.
+0. **[Playground](/playground)** (sin instalar nada): escribe y ejecuta tu primer `mostrar` en el navegador en 2 minutos. Esto es lo primero que deberías hacer.
+1. **[Instalación](./installation.md)** (cuando quieras seguir en tu máquina; puedes saltarla al principio): instala los binarios `basilisco` y `bsk`, o compila desde fuente.
 2. **[Primer programa](./first-program.md)**: crea un archivo `.bsk`, ejecútalo, analízalo y formátalo.
 3. **[Configuración del editor](./editor-setup.md)**: conecta VS Code o cualquier editor con soporte LSP.
 

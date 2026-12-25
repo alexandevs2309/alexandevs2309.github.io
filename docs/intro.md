@@ -8,11 +8,25 @@ description: 'Bienvenido a la documentación oficial de BASILISCO'
 
 **BASILISCO** es un lenguaje de programación open source en español, construido con Rust. Está en desarrollo activo (0.x): ya puedes escribir programas, usar la CLI y el editor, y seguir su evolución con transparencia sobre qué está estable y qué es experimental.
 
+## Empieza en 2 minutos (sin instalar nada)
+
+Abre el [Playground](/playground), pega esto y pulsa ejecutar:
+
+```bsk
+mostrar "Hola desde BASILISCO"
+```
+
+Salida esperada:
+
+```text
+Hola desde BASILISCO
+```
+
+Sin cuenta y sin instalar nada (si el servicio está dormido, la primera vez puede tardar ~1 minuto). ¿Quieres aprender con calma? Sigue la ruta de [Aprender](/learn/intro). ¿Prefieres instalar ya? Ve a [Instalación](./getting-started/installation.md) más abajo.
+
 ## Qué es BASILISCO
 
-BASILISCO busca ofrecer una experiencia de programación moderna y clara en español — no solo en las palabras clave, sino también en la filosofía, los mensajes y la documentación.
-
-Por debajo, el proyecto incluye un runtime y un toolchain reales (ejecución por VM con respaldo Tree-Walk, tipado estático con inferencia, módulos, y herramientas como CLI, formateador, LSP/DAP y extensión de VS Code). Los detalles técnicos están en la referencia y en la sección de runtime.
+BASILISCO busca ofrecer una experiencia de programación moderna y clara en español — no solo en las palabras clave, sino también en la filosofía, los mensajes y la documentación. Por debajo hay un runtime y herramientas reales (CLI, editor y ejecución por VM); los detalles técnicos están en la referencia y en [Estado del proyecto](/status).
 
 | Característica | Estado | Detalles |
 |----------------|--------|----------|
@@ -29,7 +43,7 @@ BASILISCO se encuentra en fase **0.x (desarrollo activo)**. Esto significa:
 ### ✅ Garantizado (Perfil v0.4)
 El **perfil v0.4** define un subconjunto acotado del lenguaje con comportamiento esperado y verificado. Es la referencia de verificación, no el límite del lenguaje. Incluye:
 - Sintaxis básica, variables, funciones, control de flujo
-- Tipos primitivos (`entero`, `texto`, `real`, `nulo`)
+- Tipos primitivos (`entero`, `decimal`, `real`, `texto`, `logico`, `nulo`)
 - Módulos e imports básicos
 - CLI core (`run`, `analizar`, `formatear`, `inicializar`, `probar`, `instalar`)
 
