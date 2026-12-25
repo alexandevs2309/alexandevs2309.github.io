@@ -391,7 +391,7 @@ export default function Home(): React.JSX.Element {
                     </h3>
                     <p className="text-body text-basilisco-muted mt-4 max-w-xl mb-0">
                       El Playground ejecuta tu código de verdad con el CLI BASILISCO mediante el servicio
-                      <code className="text-basilisco-primary"> bsk-exec</code> (si está dormido, puede tardar unos segundos en despertar).
+                      <code className="text-basilisco-primary"> bsk-exec</code>.
                       También puedes copiar, guardar como <code className="text-basilisco-primary">ejemplo.bsk</code> y
                       ejecutarlo con <code className="text-basilisco-primary">basilisco run ejemplo.bsk</code>.
                     </p>

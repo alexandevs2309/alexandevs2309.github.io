@@ -109,7 +109,7 @@ export default function Playground(): React.JSX.Element {
   return (
     <Layout
       title="Playground BASILISCO"
-      description="Editor de ejemplos reales de BASILISCO 0.8.1. Ejecución real vía API (bsk-exec en Render; puede tardar al despertar); sin resultados simulados.">
+      description="Editor de ejemplos reales de BASILISCO 0.8.1. Ejecución real del CLI BASILISCO en el navegador, sin resultados simulados.">
       <main className="container py-10 md:py-14">
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Playground</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-3">Editor de ejemplos</h1>
@@ -123,7 +123,7 @@ export default function Playground(): React.JSX.Element {
                 La salida y el código de salida que veas son los del proceso real.</>
               )}
               {apiStatus === 'comprobando' && (
-                <><strong>Despertando el servicio de ejecución…</strong> Render duerme los servicios inactivos: puede tardar hasta ~1 minuto en responder. Si responde, podrás ejecutar el código real.</>
+                <><strong>Comprobando el servicio de ejecución…</strong> Un momento, se está verificando la disponibilidad de la API antes de habilitar la ejecución real.</>
               )}
               {apiStatus === 'no-disponible' && (
                 <><strong>La API de ejecución está configurada pero no responde ahora.</strong> Puedes seguir

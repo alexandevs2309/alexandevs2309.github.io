@@ -90,10 +90,9 @@ const config: Config = {
   },
 
   // URL del API de ejecución del Playground (playground-server/), definida en
-  // compilación. Por defecto apunta al servicio Render desplegado (bsk-exec).
-  // Se puede sobreescribir con PUBLIC_PLAYGROUND_API en el entorno de build.
+  // compilación. Se puede sobreescribir con PUBLIC_PLAYGROUND_API en el entorno de build.
   customFields: {
-    playgroundApi: process.env.PUBLIC_PLAYGROUND_API ?? 'https://nexo-5lfy.onrender.com',
+    playgroundApi: process.env.PUBLIC_PLAYGROUND_API ?? 'https://playground.basilisco.lat',
   },
 
   presets: [
