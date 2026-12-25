@@ -1,21 +1,26 @@
 ---
 sidebar_position: 4
 title: 'Math and decimals'
-description: 'BASILISCO 0.8.1 numeric model: scaled decimal real, built-in math functions, and real examples'
+description: 'BASILISCO 0.8.1 numeric model: entero, exact scale-9 decimal, and binary real (f64), with verified examples'
 ---
 
 # Math and decimals
 
 > **Status:** Stable (v0.4 profile) for the documented decimal model. Built-in math functions are available in the 0.8.x prototype.
 
-BASILISCO represents the `real` type as a **scaled decimal** (an integer multiplied by a power of 10). This avoids typical binary floating-point surprises in common decimal calculations.
+BASILISCO has three distinct numeric types:
 
-## What "scaled decimal" means
+- **`entero`** (`i64`): signed 64-bit integer; overflow is an error.
+- **`decimal`** (`DECIMAL(28,9)`): fixed scale 9, exact arithmetic within range. Literals with a dot and **no** exponent are `decimal` (`42.5`, `0.1`).
+- **`real`** (`f64`, binary IEEE-754): literals **with** an exponent are `real` (`1e10`, `2.5e-3`, `0.1e0`), with the usual binary floating-point artifacts.
 
-Instead of storing `0.1` as an approximate binary value (as many languages do with binary IEEE-754), BASILISCO uses an exact decimal representation for the values handled by this model.
+They are distinct types with no implicit conversion on assignment: `var r: real = 3.14` fails with E1004 (expected `real`, got `decimal`).
+
+## Exact decimal vs. binary real (verified)
 
 ```bsk
-mostrar 0.1 + 0.2   # 0.3
+mostrar 0.1 + 0.2       # 0.3                   (decimal: exact)
+mostrar 0.1e0 + 0.2e0   # 0.30000000000000004   (real f64: binary)
 ```
 
 ## Basic arithmetic
@@ -33,14 +38,14 @@ The prototype exposes native math builtins. Names match the current implementati
 
 | Function | Usage | Description |
 |----------|-------|-------------|
-| `abs(x)` | `abs(integer|real)` | Absolute value. |
-| `max(a, b)` | `max(integer|real, integer|real)` | Larger of two values. |
-| `min(a, b)` | `min(integer|real, integer|real)` | Smaller of two values. |
-| `raiz(x)` | `raiz(real/integer)` | Square root. |
+| `abs(x)` | `abs(entero|decimal|real)` | Absolute value. |
+| `max(a, b)` | `max(entero|decimal|real, ...)` | Larger of two values. |
+| `min(a, b)` | `min(entero|decimal|real, ...)` | Smaller of two values. |
+| `raiz(x)` | `raiz(decimal|real)` | Square root. |
 | `potencia(base, exp)` | `potencia(base, exponent)` | Power. |
-| `redondear(x)` | `redondear(real)` | Rounding. |
-| `piso(x)` | `piso(real)` | Floor. |
-| `techo(x)` | `techo(real)` | Ceiling. |
+| `redondear(x)` | `redondear(decimal|real)` | Rounding. |
+| `piso(x)` | `piso(decimal|real)` | Floor. |
+| `techo(x)` | `techo(decimal|real)` | Ceiling. |
 
 > **Note:** exact signatures/type checks follow the 0.8.1 prototype behavior. If an edge case matters, verify with `basilisco analizar` and a small example.
 
@@ -75,21 +80,21 @@ mostrar texto(n)
 
 ## Limitations
 
-- **Not binary IEEE-754:** do not expect binary artifacts like `0.30000000000000004`.
+- **`decimal` is not binary, but `real` is:** `0.1 + 0.2` (decimal) gives exact `0.3`; `0.1e0 + 0.2e0` (real) gives `0.30000000000000004`.
 - **Decimal model, not symbolic math:** precision depends on the scaled-decimal representation.
 - **Small math surface:** no built-in trigonometry, logarithms, or statistics stdlib is documented in 0.8.1.
 - **For C/libm:** if you need C math functions, use [FFI](./ffi.md) (experimental).
 
 ## Common mistakes
 
-- **Expecting binary rounding:** binary float mental models do not apply.
+- **Confusing `decimal` with `real`:** `var r: real = 3.14` fails (E1004); use `3.14e0` or `a_real("3.14")`. And `entero(x)` is not a function: no such conversion exists.
 - **Confusing `real` and `entero`:** they are different types.
 - **Not validating conversions:** `a_entero("abc")` fails; validate input.
 - **Problematic divisions:** test scale/periodic divisions before depending on them.
 
 ## Practical notes
 
-- Use `real` for decimal values where human decimal expectations matter.
+- Use `decimal` for exact values (money, measurements) and `real` when you need exponents/`f64` magnitudes.
 - When comparing engines, VM and Tree-Walk should agree on the supported subset.
 - Validate with:
 

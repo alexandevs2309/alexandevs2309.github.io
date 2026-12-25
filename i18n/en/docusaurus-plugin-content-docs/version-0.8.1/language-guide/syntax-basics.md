@@ -61,22 +61,20 @@ sea funcion = "clave"     # Reserved keyword
 ```bsk
 sea decimal = 42
 sea negativo = -17
-sea grande = 1_000_000    # Visual separator (ignored)
-sea hex = 0xFF            # Hexadecimal
-sea bin = 0b1010          # Binary
-sea oct = 0o755           # Octal
+sea grande = 9000000000000000000
 ```
 
-### Reals (Decimal, not IEEE-754)
+Signed 64-bit (`i64`); out-of-range literals are overflow errors. No hex/oct/bin forms or `_` separators.
+
+### Decimal and Real
 
 ```bsk
-sea pi = 3.14159
-sea negativo = -2.5
-sea cientifico = 1.5e10   # Scientific notation
-sea con_separador = 1_000.50
+sea pi_aprox = 3.14159    # decimal (exact, scale 9)
+sea precio = 19.99        # decimal (exact, scale 9)
+sea cientifico = 1.5e10   # real (f64, scientific notation)
 ```
 
-> **Note**: BASILISCO uses arbitrary-precision decimal arithmetic (scaled integer), not `f64`. It avoids binary floating-point errors.
+> **Note**: `decimal` is exact fixed-scale arithmetic; `real` is binary IEEE-754 (`f64`). `0.1 + 0.2` (decimal) gives `0.3`, while `0.1e0 + 0.2e0` (real) gives `0.30000000000000004`.
 
 ### Text
 
@@ -84,11 +82,9 @@ sea con_separador = 1_000.50
 sea simple = "Hola"
 sea con_escapes = "Línea 1\nLínea 2\tTab"
 sea unicode = "🐍 BASILISCO 🇪🇸"
-sea multilinea = "Línea 1\
-Línea 2"    # Line continuation (no actual line break)
 ```
 
-Escape sequences: `\n` `\t` `\r` `\\` `\"` `\u{XXXX}`
+Escape sequences: `\n` `\t` `\\` `\"` (no `\r` or `\u{...}`)
 
 ### Booleans
 

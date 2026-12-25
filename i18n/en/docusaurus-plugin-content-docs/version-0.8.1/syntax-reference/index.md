@@ -45,7 +45,7 @@ iniciar_tarea  esperar_tarea  crear_canal  enviar  recibir  cerrar_canal
 | Precedence | Operators | Associativity |
 |------------|-----------|---------------|
 | 1 | `.` `[]` `()` | Left |
-| 2 | `-` (unary) `no` | Right |
+| 2 | `no` | Right |
 | 3 | `**` | Right |
 | 4 | `*` `/` `%` | Left |
 | 5 | `+` `-` | Left |
@@ -59,11 +59,14 @@ iniciar_tarea  esperar_tarea  crear_canal  enviar  recibir  cerrar_canal
 ## Literals
 
 ```bsk
-# Integers
-42          -17         1_000_000   0xFF        0b1010      0o755
+# Integers (64-bit)
+42          -17
 
-# Reals
-3.14        -2.5        1.5e10      1_000.50
+# Decimals (exact, scale 9)
+3.14        -2.5
+
+# Reals (f64, with exponent)
+1.5e10      2.0e-3
 
 # Text
 "hola"      "línea 1\nlínea 2"      "🐍"        "con \"comillas\""

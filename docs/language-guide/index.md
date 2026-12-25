@@ -17,7 +17,7 @@ BASILISCO 0.8.1 es un lenguaje en español con estos pilares prácticos:
 - **Sintaxis canónica en `.bsk`**: archivos fuente con extensión `.bsk`.
 - **Motor por defecto VM (MIR)**: es el camino de ejecución principal.
 - **Tree-Walk como fallback**: útil para compatibilidad y diagnóstico, pero no es el objetivo principal de optimización.
-- **Tipos numéricos con semántica propia**: `entero` de precisión arbitraria y `real` decimal (no punto flotante binario IEEE-754).
+- **Tipos numéricos precisos**: `entero` de 64 bits, `decimal` exacto de escala 9 y `real` binario IEEE-754 (`f64`).
 - **Modelo de características por niveles**: hay un núcleo estable (Perfil v0.4) y varias áreas experimentales en 0.8.x.
 
 ## Estructura de la guía
@@ -107,7 +107,7 @@ Este ejemplo usa solo características del núcleo: funciones, `sea`, `si/sino`,
 ## Notas importantes de realidad 0.8.1
 
 - **VM por defecto, Tree-Walk fallback**: si documentas comportamiento, asume VM como referencia principal.
-- **`real` es decimal, no `f64` binario**: evita esperar errores típicos de punto flotante binario.
+- **`decimal` exacto, `real` binario**: `0.1 + 0.2` (decimal) da `0.3`; `0.1e0 + 0.2e0` (real) da `0.30000000000000004`.
 - **Concurrencia limitada**: no hay cancelación ni timeout; diseñar tareas que terminen y canales con protocolo claro.
 - **FFI mínimo y no seguro por sandbox**: solo ABI C con tipos escalares/texto soportados por el puente.
 - **Backends nativo/WASM**: experimentales y con rechazos explícitos para FFI y concurrencia.

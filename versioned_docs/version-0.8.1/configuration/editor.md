@@ -15,8 +15,8 @@ Esta página es la referencia de configuración del editor para BASILISCO 0.8.1.
 - **Nombre**: BASILISCO
 - **ID**: `alexandevs.basilisco`
 - **Publicador**: `alexandevs`
-- **Versión publicada en Marketplace**: `0.3.2`
-- **Versión local en repo (no publicada)**: `0.4.0`
+- **Versión publicada en Marketplace**: `0.4.0`
+- **Versión en repo**: `0.4.0`
 
 ### Ajustes disponibles
 

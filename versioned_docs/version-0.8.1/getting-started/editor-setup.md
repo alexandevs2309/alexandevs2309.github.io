@@ -18,10 +18,10 @@ Busca en el Marketplace la extensión **BASILISCO** (o abre el enlace directo):
 
 - **ID**: `alexandevs.basilisco`
 - **Publicador**: `alexandevs`
-- **Versión publicada en Marketplace**: `0.3.2`
-- **Versión local en el repositorio (no publicada)**: `0.4.0`
+- **Versión publicada en Marketplace**: `0.4.0` (verificado vía API de Marketplace, 2026-12-24)
+- **Versión en el repositorio**: `0.4.0` (`editors/vscode-basilisco/`)
 
-La extensión **sí está publicada** en Marketplace (versión 0.3.2). La versión 0.4.0 solo existe localmente en `editors/vscode-basilisco/` del repositorio principal y esa **0.4.0 no está publicada**; si instalas desde Marketplace, obtendrás la 0.3.2.
+La extensión **sí está publicada** en Marketplace: la versión vigente es **0.4.0** (la misma que trae el repositorio en `editors/vscode-basilisco/`); si instalas desde Marketplace, obtendrás la 0.4.0.
 
 ### 2. Asegura que el binario esté disponible
 

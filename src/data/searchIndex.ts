@@ -449,7 +449,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "Tipos primitivos",
     "url": "/docs/types/primitives",
-    "desc": "entero, real decimal, texto, booleano y nulo",
+    "desc": "entero, decimal, real, texto, logico y nulo",
     "section": "docs"
   },
   {

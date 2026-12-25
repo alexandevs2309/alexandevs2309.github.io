@@ -88,7 +88,7 @@ You can also use an absolute path:
 
 Notes:
 - `basilisco.path` is deprecated (old alias of `executable`).
-- Official extension is `alexandevs.basilisco` (0.3.2 published; 0.4.0 local not published).
+- Official extension is `alexandevs.basilisco` (0.4.0 published on the Marketplace).
 
 ## 4) System environment
 

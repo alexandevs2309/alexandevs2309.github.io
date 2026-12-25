@@ -8,13 +8,13 @@ description: 'Set up your editor for BASILISCO'
 
 ## VS Code (recommended)
 
-The official BASILISCO extension **is published** on the Marketplace (v0.3.2).
+The official BASILISCO extension **is published** on the Marketplace (v0.4.0, verified via the Marketplace API on 2026-12-24).
 
 - **Marketplace:** [alexandevs.basilisco](https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco)
 - **ID**: `alexandevs.basilisco`
 - **Publisher**: `alexandevs`
-- **Published version**: 0.3.2
-- **Local version (not published)**: 0.4.0 (exists in the repo, not on Marketplace)
+- **Published version**: 0.4.0
+- **Repo version**: 0.4.0 (`editors/vscode-basilisco/`)
 
 ### Features
 
@@ -104,7 +104,7 @@ basilisco lsp
 
 | Version | Status | Differences |
 |---------|--------|-------------|
-| 0.3.2 | Published (Marketplace) | Syntax + local capabilities only |
-| 0.4.0 | Local (not published) | Includes unreleased LSP/DAP improvements |
+| 0.4.0 | Published (Marketplace, current) | Syntax, LSP/DAP, formatting |
+| 0.3.2 | Published (previous) | Syntax + local capabilities only |
 
-Version 0.4.0 is in `editors/vscode-basilisco/` of the main repository.
+Version 0.4.0 is both on the Marketplace and in `editors/vscode-basilisco/` of the main repository.

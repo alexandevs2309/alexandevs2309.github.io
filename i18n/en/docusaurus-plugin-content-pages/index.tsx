@@ -54,7 +54,7 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 
 const KEYWORDS = [
   'funcion', 'sea', 'retornar', 'mostrar', 'si · sino si', 'mientras', 'para cada',
-  'usar · publico', 'entero', 'real decimal', 'texto', 'coincidir',
+  'usar · publico', 'entero', 'exact decimal', 'texto', 'coincidir',
   'intentar · rescatar', 'run', 'analizar', 'formatear', 'bsk',
 ];
 

@@ -1,20 +1,20 @@
 ---
 sidebar_position: 4
 title: 'Literales'
-description: 'Enteros, reales decimales, texto, booleanos y nulo'
+description: 'Enteros de 64 bits, decimales exactos, reales binarios, texto, booleanos y nulo'
 ---
 
 # Literales
 
 > **Estado:** Estable (perfil v0.4)
 
-Los reales de BASILISCO son **decimales de precisión arbitraria** (entero escalado), no `f64`: evitan los errores clásicos del punto flotante binario.
+BASILISCO distingue `decimal` (escala fija 9, exacto: `3.14`) de `real` (binario `f64`: `1.5e10`). Son tipos distintos sin conversión implícita.
 
 ## Conceptos clave
 
-- Entero: `42`, `-17`, `0xFF`, `0b1010`, con separador `1_000_000`
-- Real decimal: `3.14`, `1.5e10`
-- Texto UTF-8 entre comillas dobles, con escapes `\n`, `\t`, `\"`, `\u{...}`
+- Entero de 64 bits con signo: `42`, `-17` (el desbordamiento es error; sin hex/bin/oct ni separadores `_`)
+- Decimal exacto (escala 9): `3.14`, `-0.5` · Real binario (`f64`): `1.5e10`, `2.0e-3`
+- Texto UTF-8 entre comillas dobles, con escapes `\n`, `\t`, `\"`, `\\`
 - Booleanos `verdadero`/`falso` y el literal `nulo`
 
 ## Ejemplo

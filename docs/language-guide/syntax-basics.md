@@ -115,48 +115,38 @@ Notas:
 
 ### Enteros (`entero`)
 
-Los enteros son de **precisión arbitraria** (con signo). No se limitan a 32/64 bits.
+Los enteros son de **64 bits con signo** (`i64`). Un literal fuera de rango es error de desbordamiento.
 
 ```bsk
 sea decimal = 42
 sea negativo = -17
 sea cero = 0
-sea grande = 100000000000000000000
-
-# Bases alternativas
-sea hex = 0xFF          # 255
-sea bin = 0b1010        # 10
-sea oct = 0o755         # 493
-
-# Separador visual (si está soportado por el lexer; mejora legibilidad)
-sea millon = 1_000_000
+sea grande = 9000000000000000000
 ```
+
+Sin bases alternativas (hex/oct/bin) ni separadores `_`: el lexer solo acepta dígitos decimales.
 
 Notas y edge cases:
 
 - El signo `-` en `-17` es un literal/expresión numérica negativa en contexto normal.
 - La división entre enteros produce `real` o entero según la operación definida por el runtime; si necesitas un resultado entero específico, sé explícito en la lógica.
-- Evita asumir desbordamiento de 64 bits: la semántica es de entero grande.
+- El desbordamiento de 64 bits es error, no un valor envolvente ni precisión arbitraria.
 
 ### Reales (`real`)
 
-`real` usa **aritmética decimal de precisión arbitraria** (representación decimal), no IEEE-754 binario. Esto reduce sorpresas típicas como `0.1 + 0.2 != 0.3`.
+`real` es **punto flotante binario IEEE-754** (`f64`): los literales con exponente son `real`. La aritmética decimal exacta es el tipo `decimal` (escala fija 9): `0.1 + 0.2` da `0.3`, mientras que `0.1e0 + 0.2e0` da `0.30000000000000004`.
 
 ```bsk
-sea pi = 3.14159
-sea negativo = -2.5
-sea medio = 0.5
-sea cientifico = 1.5e10
-sea cientifico_neg = 2.0e-3
-
-# Separador visual
-sea precio = 1_000.50
+sea cientifico = 1.5e10      # real (f64)
+sea cientifico_neg = 2.0e-3  # real (f64)
+sea pi_aprox = 3.14159       # decimal exacto (escala 9)
+sea precio = 19.99           # decimal exacto
 ```
 
-Cuándo usar `real`:
+Cuándo usar cada uno:
 
-- Valores con parte fraccionaria (precios, medidas, proporciones).
-- Cálculos donde importa la precisión decimal humana.
+- `decimal`: valores exactos (precios, medidas, dinero).
+- `real`: magnitudes con exponente o cálculos `f64`.
 
 Cuándo preferir `entero`:
 
@@ -179,10 +169,10 @@ Secuencias de escape soportadas:
 |--------|-------------|
 | `\n` | Nueva línea |
 | `\t` | Tabulación |
-| `\r` | Retorno de carro |
 | `\\` | Barra invertida literal |
 | `\"` | Comilla doble |
-| `\u{XXXX}` | Punto de código Unicode (forma hexadecimal) |
+
+No hay escapes `\r` ni `\u{...}`: el lexer los rechaza como no soportados.
 
 ```bsk
 sea multilinea_logica = "Linea 1\nLinea 2"

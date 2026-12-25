@@ -66,8 +66,9 @@ sea g = { x: 1 }    # { x: entero } (anonymous struct)
 
 | Type | Keyword | Description | Example |
 |------|---------|-------------|---------|
-| Integer | `entero` | Arbitrary precision, signed | `42`, `-17`, `0xFF` |
-| Real | `real` | Arbitrary-precision decimal | `3.14`, `1.5e10` |
+| Integer | `entero` | Signed 64-bit (`i64`) | `42`, `-17` |
+| Decimal | `decimal` | Fixed scale-9 decimal, exact | `3.14`, `-0.5` |
+| Real | `real` | Binary64 floating point (`f64`) | `1.5e10`, `2.0e-3` |
 | Text | `texto` | UTF-8 string | `"hola"`, `"🐍"` |
 | Boolean | `booleano` | `verdadero` / `falso` | `verdadero` |
 | Null | `nulo` | Absence of value | `nulo` |
@@ -96,15 +97,16 @@ funcion procesar(datos: lista<entero>) -> entero {
 
 ```bsk
 sea entero_valor = 42
-sea real_valor = real(entero_valor)      # 42.0
 sea texto_valor = texto(entero_valor)    # "42"
 
-sea real_valor = 3.14
-sea entero_truncado = entero(real_valor) # 3 (truncates, does not round)
+sea decimal_valor = a_decimal("3.14")    # decimal
+sea real_valor = a_real("3.14")          # real (f64)
 
 sea texto_num = "123"
-sea parseado = entero(texto_num)         # 123 (fails if not valid)
+sea parseado = a_entero(texto_num)       # 123 (fails if not valid)
 ```
+
+> `real(x)` and `entero(x)` are not functions (they are type names): converting uses `a_entero`/`a_decimal`/`a_real`/`texto`.
 
 ## Compile-time type checking
 

@@ -1,21 +1,26 @@
 ---
 sidebar_position: 4
 title: 'Matemáticas y decimales'
-description: 'Modelo numérico de BASILISCO 0.8.1: decimal escalado para real, funciones matemáticas integradas y ejemplos reales'
+description: 'Modelo numérico de BASILISCO 0.8.1: entero, decimal exacto de escala 9 y real binario (f64), con ejemplos verificados'
 ---
 
 # Matemáticas y decimales
 
 > **Estado:** Estable (perfil v0.4) para el modelo decimal documentado. Las funciones matemáticas integradas están disponibles en el prototipo 0.8.x.
 
-BASILISCO representa el tipo `real` como **decimal escalado** (un entero multiplicado por una potencia de 10). Este diseño evita los errores típicos del punto flotante binario en cálculos decimales comunes.
+BASILISCO tiene tres tipos numéricos distintos:
 
-## Qué significa "decimal escalado"
+- **`entero`** (`i64`): entero con signo de 64 bits; el desbordamiento es error.
+- **`decimal`** (`DECIMAL(28,9)`): escala fija 9, aritmética exacta dentro del rango. Los literales con punto y **sin** exponente son `decimal` (`42.5`, `0.1`).
+- **`real`** (`f64`, IEEE-754 binario): los literales **con** exponente son `real` (`1e10`, `2.5e-3`, `0.1e0`), con los artefactos propios del punto flotante binario.
 
-En lugar de almacenar `0.1` como un binario aproximado (como hacen muchos lenguajes con IEEE-754 binario), BASILISCO usa una representación decimal exacta para los valores que maneja en este modelo.
+Son tipos distintos sin conversión implícita al asignar: `var r: real = 3.14` falla con E1004 (se esperaba `real`, se obtuvo `decimal`).
+
+## Decimal exacto vs. real binario (verificado)
 
 ```bsk
-mostrar 0.1 + 0.2   # 0.3
+mostrar 0.1 + 0.2       # 0.3                   (decimal: exacto)
+mostrar 0.1e0 + 0.2e0   # 0.30000000000000004   (real f64: binario)
 ```
 
 ## Aritmética básica
@@ -33,14 +38,14 @@ El prototipo expone funciones matemáticas nativas (builtins). Nombres según la
 
 | Función | Firma (uso) | Descripción |
 |---------|-------------|-------------|
-| `abs(x)` | `abs(entero|real)` | Valor absoluto. |
-| `max(a, b)` | `max(entero|real, entero|real)` | Mayor de dos valores. |
-| `min(a, b)` | `min(entero|real, entero|real)` | Menor de dos valores. |
-| `raiz(x)` | `raiz(real/entero)` | Raíz cuadrada. |
+| `abs(x)` | `abs(entero|decimal|real)` | Valor absoluto. |
+| `max(a, b)` | `max(entero|decimal|real, ...)` | Mayor de dos valores. |
+| `min(a, b)` | `min(entero|decimal|real, ...)` | Menor de dos valores. |
+| `raiz(x)` | `raiz(decimal|real)` | Raíz cuadrada. |
 | `potencia(base, exp)` | `potencia(base, exponente)` | Potencia. |
-| `redondear(x)` | `redondear(real)` | Redondeo. |
-| `piso(x)` | `piso(real)` | Redondeo hacia abajo. |
-| `techo(x)` | `techo(real)` | Redondeo hacia arriba. |
+| `redondear(x)` | `redondear(decimal|real)` | Redondeo. |
+| `piso(x)` | `piso(decimal|real)` | Redondeo hacia abajo. |
+| `techo(x)` | `techo(decimal|real)` | Redondeo hacia arriba. |
 
 > **Nota:** las firmas exactas y validaciones de tipo siguen el comportamiento del prototipo 0.8.1. Si un caso límite importa para tu programa, compruébalo con `basilisco analizar` y un ejemplo pequeño.
 
@@ -75,21 +80,21 @@ mostrar texto(n)
 
 ## Limitaciones
 
-- **No es IEEE-754 binario:** no esperes artefactos binarios como `0.30000000000000004`.
+- **`decimal` no es binario, pero `real` sí:** `0.1 + 0.2` (decimal) da `0.3` exacto; `0.1e0 + 0.2e0` (real) da `0.30000000000000004`.
 - **Modelo decimal, no matemática simbólica:** la precisión depende de la representación decimal escalada.
 - **Superficie matemática acotada:** no hay trigonometría, logaritmos ni funciones estadísticas integradas documentadas como stdlib en 0.8.1.
 - **Para C/libm:** si necesitas funciones de C, usa [FFI](./ffi.md) (experimental).
 
 ## Errores comunes
 
-- **Esperar redondeo binario:** los tests mentales de float binario no aplican.
+- **Confundir `decimal` con `real`:** `var r: real = 3.14` falla (E1004); usa `3.14e0` o `a_real("3.14")`. Y `entero(x)` no es una función: no existe conversión con ese nombre.
 - **Confundir `real` con `entero`:** son tipos distintos.
 - **No validar conversiones:** `a_entero("abc")` falla; valida la entrada.
 - **Divisiones problemáticas:** prueba divisiones con escala o periodicidad antes de depender de ellas.
 
 ## Notas prácticas
 
-- Usa `real` para valores decimales donde la expectativa humana importa.
+- Usa `decimal` para valores exactos (dinero, medidas) y `real` cuando necesitas exponentes/magnitudes `f64`.
 - Si comparas motores, VM y Tree-Walk deben coincidir en el subconjunto soportado.
 - Valida con:
 

@@ -107,45 +107,47 @@ La inferencia no elimina el tipado: el valor sigue teniendo un tipo. Si intentas
 
 | Tipo | Palabra clave | Descripción | Ejemplos |
 |------|---------------|-------------|----------|
-| Entero | `entero` | Entero con signo de precisión arbitraria | `0`, `42`, `-17`, `0xFF` |
-| Real | `real` | Decimal de precisión arbitraria | `3.14`, `-0.5`, `1.5e10` |
+| Entero | `entero` | Entero con signo de 64 bits (`i64`) | `0`, `42`, `-17` |
+| Decimal | `decimal` | Decimal de escala fija 9, exacto | `3.14`, `-0.5` |
+| Real | `real` | Punto flotante binario de 64 bits (`f64`) | `1.5e10`, `2.0e-3` |
 | Texto | `texto` | Cadena UTF-8 | `"hola"`, `"🐍"` |
 | Booleano | `booleano` | Valor lógico | `verdadero`, `falso` |
 | Nulo | `nulo` | Ausencia de valor | `nulo` |
 
 ### `entero`
 
-- Precisión arbitraria: no asumas límite de 32 o 64 bits.
+- 64 bits con signo: un literal fuera de rango es error de desbordamiento.
 - Adecuado para contadores, tamaños, índices y cálculos exactos enteros.
 
 ```bsk
 sea pequeno = 10
-sea grande = 999999999999999999999999
+sea grande = 9000000000000000000
 sea negativo = -500
 ```
 
-### `real`
+### `decimal` y `real`
 
-- Es **decimal**, no punto flotante binario IEEE-754.
-- Adecuado para valores decimales donde la representación decimal importa.
+- `decimal` es exacto (escala fija 9): `19.99` es `decimal`, y `0.1 + 0.2` da `0.3`.
+- `real` es punto flotante binario IEEE-754 (`f64`): los literales con exponente (`1.5e10`) son `real`, y `0.1e0 + 0.2e0` da `0.30000000000000004`.
+- Son tipos distintos sin conversión implícita: `var r: real = 3.14` falla (E1004). Usa `3.14e0` o `a_real("3.14")` para un `real`, y `a_decimal("3.14")` para un `decimal`.
 
 ```bsk
 sea precio = 19.99
-sea tasa = 0.21
-sea total = precio * (1.0 + tasa)
-mostrar total
+mostrar precio * 3   # 59.97 (decimal exacto)
+sea cientifico = 1.5e10
+mostrar cientifico   # real (f64)
 ```
 
 Nota importante:
 
-- No escribas código que dependa de artefactos binarios típicos de `f64`.
-- Aun así, valida precisión/escala según tu dominio (dinero, mediciones, etc.).
+- No asumas artefactos de `f64` en el tipo `decimal`, ni exactitud decimal en `real`.
+- Valida precisión/escala según tu dominio (dinero, mediciones, etc.).
 
 ### `texto`
 
 - Cadena UTF-8.
 - Se escribe entre comillas dobles.
-- Soporta escapes como `\n`, `\t`, `\"`, `\\`, `\u{...}`.
+- Soporta escapes como `\n`, `\t`, `\"` y `\\` (no `\u{...}` ni `\r`).
 
 ```bsk
 sea nombre = "Ana"

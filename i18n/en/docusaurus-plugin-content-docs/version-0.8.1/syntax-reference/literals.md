@@ -1,20 +1,20 @@
 ---
 sidebar_position: 4
 title: 'Literals'
-description: 'Integers, decimal reals, text, booleans, and null'
+description: '64-bit integers, exact decimals, binary reals, text, booleans, and null'
 ---
 
 # Literals
 
 > **Status:** Stable (v0.4 profile)
 
-BASILISCO reals are **arbitrary-precision decimals** (scaled integer), not `f64`: they avoid the classic binary floating-point errors.
+BASILISCO distinguishes `decimal` (fixed scale 9, exact: `3.14`) from `real` (binary `f64`: `1.5e10`). They are distinct types with no implicit conversion.
 
 ## Key concepts
 
-- Integer: `42`, `-17`, `0xFF`, `0b1010`, with separator `1_000_000`
-- Decimal real: `3.14`, `1.5e10`
-- UTF-8 text in double quotes, with escapes `\n`, `\t`, `\"`, `\u{...}`
+- Signed 64-bit integer: `42`, `-17` (overflow is an error; no hex/bin/oct or `_` separators)
+- Exact decimal (scale 9): `3.14`, `-0.5` · Binary real (`f64`): `1.5e10`, `2.0e-3`
+- UTF-8 text in double quotes, with escapes `\n`, `\t`, `\"`, `\\`
 - Booleans `verdadero`/`falso` and the `nulo` literal
 
 ## Example

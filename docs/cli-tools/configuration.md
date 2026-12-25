@@ -88,7 +88,7 @@ También puedes usar una ruta absoluta:
 
 Notas:
 - `basilisco.path` está deprecado (alias antiguo de `executable`).
-- La extensión oficial es `alexandevs.basilisco` (0.3.2 publicada; 0.4.0 local no publicada).
+- La extensión oficial es `alexandevs.basilisco` (0.4.0 publicada en Marketplace).
 
 ## 4) Configuración por entorno (sistema)
 
