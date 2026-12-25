@@ -14,7 +14,7 @@ A task runs a function in the background and delivers its result with `esperar_t
 
 - Creation with `iniciar_tarea(funcion)`
 - Blocking wait with `esperar_tarea`
-- No cancellation or timeout
+- No forced cancellation (`cancelar_tarea` marking only, in next) and no timeout in `esperar_tarea`
 
 ## Example
 

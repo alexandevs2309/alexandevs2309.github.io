@@ -50,14 +50,14 @@ El **perfil v0.4** define un subconjunto acotado del lenguaje con comportamiento
 ### ⚠️ Experimental (Línea 0.8.x)
 Funcionalidades que evolucionan con cobertura variable por área:
 - Tipos avanzados: genéricos, structs, enums/ADTs, traits, `coincidir`
-- Concurrencia: tareas, canales FIFO (sin cancelación/timeout)
+- Concurrencia: tareas y canales FIFO; en next, cancelación cooperativa, timeout en `recibir` y join explícito (en desarrollo)
 - FFI: ABI C con escalares y texto (sin callbacks, structs C, sandbox)
 - Backends nativo y WASM (rechazan FFI)
 - `para cada`, `intentar`/`rescatar`, E/S de archivos, `arreglo<T,N>`
 - LSP, DAP, REPL, formateador, extensión VS Code
 
 ### ❌ No certificado (Fuera de garantía)
-- Cancelación/timeout de tareas
+- Cancelación/timeout de tareas (en la 0.8.1 publicada; next añade formas limitadas)
 - FFI con callbacks, structs C, variadics, punteros opacos, buffers crudos, sandbox
 - Servicio de registro remoto público productivo (verificado solo en aislamiento)
 - Binarios macOS Intel, Windows ARM64 (no certificados)

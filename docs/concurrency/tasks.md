@@ -15,8 +15,8 @@ Una tarea es una ejecución en segundo plano de una función. En BASILISCO 0.8.1
 - **`iniciar_tarea(funcion)`**: inicia la ejecución de una función como tarea.
 - **`esperar_tarea(tarea)`**: bloquea hasta obtener el resultado de la tarea.
 - **Propagación de errores**: si la tarea falla, el error se propaga al esperar.
-- **Sin cancelación**: no hay API para cancelar una tarea en curso.
-- **Sin timeout**: `esperar_tarea` no acepta timeout.
+- **Cancelación cooperativa (next)**: `cancelar_tarea(tarea)` marca la tarea; no mata el hilo ni hay puntos de cancelación en bucles. En 0.8.1 no existe.
+- **Sin timeout en `esperar_tarea`**: sigue sin aceptar timeout (el timeout de `recibir` es de canales).
 
 ## Crear una tarea
 
@@ -101,7 +101,7 @@ Estas ausencias son parte del diseño experimental actual; diseña tu código as
 - Espera siempre las tareas cuyo resultado o error te importe.
 - Usa canales para señalizar progreso o datos, y `esperar_tarea` para la finalización.
 - Diseña funciones de tarea con salidas claras (valor de retorno o error).
-- Evita depender de cancelación implícita: estructura el flujo para que termine por sí mismo.
+- Evita depender de cancelación implícita: estructura el flujo para que termine por sí mismo (o marca la tarea con `cancelar_tarea` en next).
 
 ## Limitaciones y estado
 
@@ -112,8 +112,8 @@ Estas ausencias son parte del diseño experimental actual; diseña tu código as
 ## Errores comunes
 
 - **Olvidar `esperar_tarea`**: puedes perder el resultado o no observar un error.
-- **Asumir cancelación**: si la tarea no termina, no hay mecanismo estándar de cancelarla en 0.8.1.
-- **Asumir timeout**: `esperar_tarea` esperará hasta que la tarea termine.
+- **Asumir cancelación forzosa**: no existe ni en next; `cancelar_tarea` solo marca, y sin puntos de cancelación en bucles una tarea larga puede no detenerse.
+- **Asumir timeout en `esperar_tarea`**: esperará hasta que la tarea termine (el timeout es de `recibir`, en next).
 - **Lanzar tareas sin coordinación**: usa canales/cierre para coordinar productores y consumidores.
 
 ## Ver también

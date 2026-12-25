@@ -50,14 +50,14 @@ The **v0.4 profile** defines a bounded subset of the language with expected, ver
 ### ⚠️ Experimental (0.8.x line)
 Features that evolve with variable coverage by area:
 - Advanced types: generics, structs, enums/ADTs, traits, `coincidir`
-- Concurrency: tasks, FIFO channels (no cancellation/timeout)
+- Concurrency: tasks and FIFO channels; next adds cooperative cancellation, a `recibir` timeout, and explicit join (in development)
 - FFI: C ABI with scalars and text (no callbacks, C structs, sandbox)
 - Native and WASM backends (reject FFI)
 - `para cada`, `intentar`/`rescatar`, file I/O, `arreglo<T,N>`
 - LSP, DAP, REPL, formatter, VS Code extension
 
 ### ❌ Not certified (Outside guarantee)
-- Task cancellation/timeout
+- Task cancellation/timeout (in published 0.8.1; next adds limited forms)
 - FFI with callbacks, C structs, variadics, opaque pointers, raw buffers, sandbox
 - Production public remote registry service (verified only in isolation)
 - macOS Intel, Windows ARM64 binaries (not certified)

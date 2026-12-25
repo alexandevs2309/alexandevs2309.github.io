@@ -138,6 +138,7 @@ intentar {
 - **No user-managed opaque pointers as high-level objects** (pass/receive only).
 - **No managed raw buffers.**
 - **No sandbox:** FFI has process access.
+- **Per-context registry (next):** each execution context (task) has its own library-id space, propagated to child tasks; outside a managed context the global registry is the fallback. In 0.8.1 the registry was process-global.
 - **Native/WASM backends reject FFI** (BAS-7124).
 
 ## Engine/backend compatibility

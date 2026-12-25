@@ -99,7 +99,7 @@ mostrar esperar_tarea(t)  # fin
 
 - **Canales acotados configurables**: no hay configuración de capacidad/buffer documentada para este subconjunto.
 - **`select`**: no puedes multiplexar la espera sobre múltiples canales.
-- **Timeout en `recibir`**: la recepción no tiene timeout configurable.
+- **Timeout en `recibir`**: en 0.8.1 no es configurable; en next, `recibir(canal, timeout_ms?)`.
 - **Semánticas avanzadas no documentadas**: evita asumir comportamiento fuera de FIFO + cierre + drenaje.
 
 ## Buenas prácticas
@@ -121,7 +121,7 @@ mostrar esperar_tarea(t)  # fin
 - **No cerrar el canal**: el consumidor puede quedar sin señal de finalización.
 - **Cerrar desde múltiples sitios sin coordinación**: aunque es idempotente, complica el razonamiento.
 - **Asumir `select`**: no existe; estructura el flujo con un solo canal o coordinación explícita.
-- **Asumir timeout**: `recibir` no tiene timeout en 0.8.1.
+- **Asumir timeout en 0.8.1**: `recibir` no tiene timeout en la versión publicada (en next sí, con segundo argumento).
 - **Asumir canales con capacidad configurable**: no está disponible en este subconjunto.
 
 ## Ver también

@@ -121,7 +121,7 @@ mostrar esperar_tarea(t)  # done
 - **Not closing the channel**: consumer may have no termination signal.
 - **Closing from multiple uncoordinated sites**: although idempotent, it makes reasoning harder.
 - **Assuming `select`**: it doesn't exist; structure flow with one channel or explicit coordination.
-- **Assuming timeout**: `recibir` has no timeout in 0.8.1.
+- **Assuming a 0.8.1 timeout**: `recibir` has no timeout in the published version (next adds `recibir(canal, timeout_ms?)`).
 - **Assuming configurable-capacity channels**: not available in this subset.
 
 ## See also

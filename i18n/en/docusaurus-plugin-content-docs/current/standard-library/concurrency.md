@@ -110,8 +110,8 @@ para cada _ en 1..=5 {
 
 ## Limitations (important)
 
-- **No task cancellation.**
-- **No timeout** in `esperar_tarea`/`recibir`.
+- **No forced cancellation** (`cancelar_tarea` in next only marks the task; no cancellation points in user loops).
+- **Timeout only on `recibir`** and only in next (`recibir(canal, timeout_ms?)`); `esperar_tarea` still has none.
 - **No multiplexing** (`select`).
 - **No support in native/WASM backends** (concurrency is intended for VM/Tree-Walk in 0.8.1).
 - **Not v0.4 profile:** behavior may change.
@@ -122,7 +122,7 @@ para cada _ en 1..=5 {
 - **Deadlock by wait order:** two tasks waiting on each other or waiting for a send that never happens.
 - **Forgetting to close channel:** consumer may block waiting for more messages.
 - **Sending to closed channel:** produces an error.
-- **Assuming `select` or timeout:** they don't exist in 0.8.1.
+- **Assuming `select`:** it doesn't exist. **Assuming an `esperar_tarea` timeout:** neither does (the timeout is on `recibir`, next only).
 - **Using concurrency on unsupported backend:** don't assume support in native/WASM.
 
 ## Practical notes

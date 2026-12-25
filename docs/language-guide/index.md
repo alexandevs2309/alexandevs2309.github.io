@@ -108,7 +108,7 @@ Este ejemplo usa solo características del núcleo: funciones, `sea`, `si/sino`,
 
 - **VM por defecto, Tree-Walk fallback**: si documentas comportamiento, asume VM como referencia principal.
 - **`decimal` exacto, `real` binario**: `0.1 + 0.2` (decimal) da `0.3`; `0.1e0 + 0.2e0` (real) da `0.30000000000000004`.
-- **Concurrencia limitada**: no hay cancelación ni timeout; diseñar tareas que terminen y canales con protocolo claro.
+- **Concurrencia limitada**: sin cancelación forzosa ni timeout en `esperar_tarea` (next añade marca de cancelación y timeout en `recibir`); diseña tareas que terminen y canales con protocolo claro.
 - **FFI mínimo y no seguro por sandbox**: solo ABI C con tipos escalares/texto soportados por el puente.
 - **Backends nativo/WASM**: experimentales y con rechazos explícitos para FFI y concurrencia.
 

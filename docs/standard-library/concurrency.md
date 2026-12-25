@@ -16,9 +16,11 @@ BASILISCO 0.8.1 expone concurrencia basada en **tareas** y **canales FIFO**. El 
 |---------|-----------|--------|
 | `iniciar_tarea(funcion() { ... })` | Inicia una tarea y devuelve un handle | Experimental |
 | `esperar_tarea(tarea)` | Espera el resultado de una tarea | Experimental |
+| `cancelar_tarea(tarea)` | Marca la tarea para cancelación (next; no mata el hilo) | Experimental |
+| `esperar_todas_tareas()` | Join explícito de las tareas del contexto (next) | Experimental |
 | `crear_canal()` / `crear_canal(capacidad)` | Crea un canal FIFO | Experimental |
 | `enviar(canal, valor)` | Envía un valor al canal | Experimental |
-| `recibir(canal)` | Recibe un valor del canal | Experimental |
+| `recibir(canal)` / `recibir(canal, timeout_ms?)` | Recibe un valor; timeout opcional en next | Experimental |
 | `cerrar_canal(canal)` | Cierra el canal | Experimental |
 
 ## Tareas
@@ -110,8 +112,8 @@ para cada _ en 1..=5 {
 
 ## Limitaciones (importantes)
 
-- **Sin cancelación de tareas.**
-- **Sin timeout** en `esperar_tarea`/`recibir`.
+- **Sin cancelación forzosa** (`cancelar_tarea` en next solo marca; sin puntos de cancelación en bucles).
+- **Timeout solo en `recibir`** y solo en next (`recibir(canal, timeout_ms?)`); `esperar_tarea` sigue sin timeout.
 - **Sin multiplexado** (`select`).
 - **Sin soporte en backends nativo/WASM** (la concurrencia está pensada para VM/Tree-Walk en 0.8.1).
 - **No es perfil v0.4:** comportamiento sujeto a cambios.
@@ -122,7 +124,7 @@ para cada _ en 1..=5 {
 - **Deadlock por orden de espera:** dos tareas esperando mutuamente o esperando un envío que nunca ocurre.
 - **Olvidar cerrar canal:** el consumidor puede quedar bloqueado esperando más mensajes.
 - **Enviar a canal cerrado:** produce error.
-- **Asumir `select` o timeout:** no existen en 0.8.1.
+- **Asumir `select`:** no existe. **Asumir timeout en `esperar_tarea`:** tampoco; el timeout es de `recibir` y solo en next.
 - **Usar concurrencia en backend no soportado:** en nativo/WASM no se debe asumir soporte.
 
 ## Notas prácticas

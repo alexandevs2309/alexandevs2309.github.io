@@ -119,9 +119,9 @@ Semántica importante (0.8.1):
 
 - `cerrar_canal` es idempotente (cerrar dos veces no debería ser un problema).
 - Enviar a un canal cerrado es un error.
-- Recibir de un canal cerrado y vacío bloquea en el modelo actual (no hay `select`/timeout). Por eso hay que diseñar un protocolo de fin claro.
+- Recibir de un canal cerrado y vacío bloquea en el modelo actual (no hay `select`; el timeout de `recibir` solo existe en next). Por eso hay que diseñar un protocolo de fin claro.
 
-> **Limitación práctica:** como no existe `select` ni timeout, evita diseños donde un consumidor pueda quedar esperando indefinidamente un canal cerrado/vacío.
+> **Limitación práctica:** como no existe `select` y el timeout de `esperar_tarea` tampoco, evita diseños donde un consumidor pueda quedar esperando indefinidamente un canal cerrado/vacío (en next, `recibir` con timeout ayuda, pero no sustituye un protocolo de cierre).
 
 ## Patrón: productor / consumidor
 
@@ -232,13 +232,13 @@ mientras verdadero {
 
 | Limitación | Impacto | Mitigación |
 |------------|---------|------------|
-| Sin cancelación de tareas | No puedes parar una tarea desde fuera | Diseña tareas cortas y cooperativas |
-| Sin timeout | Una espera puede bloquear indefinidamente | Usa protocolos de fin y evita bloqueos innecesarios |
+| Sin cancelación forzosa | `cancelar_tarea` (next) solo marca: no puedes parar una tarea en bucle desde fuera | Diseña tareas cortas y cooperativas |
+| Timeout limitado | `esperar_tarea` sin timeout; `recibir` con timeout solo en next | Usa protocolos de fin y evita bloqueos innecesarios |
 | Sin `select` | No puedes esperar múltiples canales a la vez | Un canal por protocolo o multiplexar mensajes etiquetados |
 | Cierre de canal con receptor bloqueado | `recibir` puede quedar bloqueado | Usar centinela antes de cerrar / diseñar protocolo |
 | Sin prioridad de tareas | No hay scheduling por prioridad | Separar cargas fuera del runtime |
 
-No hay API certificada de cancelación ni timeout en 0.8.1. No las inventes en código.
+En 0.8.1 no hay API certificada de cancelación ni timeout. En next (en desarrollo) llegan la cancelación cooperativa y el timeout de `recibir`: no las uses como si estuvieran en la versión publicada.
 
 ## Paridad entre motores
 
@@ -255,7 +255,7 @@ No hay API certificada de cancelación ni timeout en 0.8.1. No las inventes en c
 
 - **Esperar de un canal sin protocolo de fin**: puede bloquear.
 - **Olvidar esperar tareas**: pierdes resultados o errores.
-- **Asumir cancelación/timeout**: no existe en 0.8.1.
+- **Asumir cancelación forzosa o timeout en `esperar_tarea`**: no existe ni en next; el timeout es de `recibir`.
 - **Usar concurrencia en nativo/WASM**: se rechaza.
 - **Compartir estado mutable sin disciplina**: prefiere mensajes por canal.
 

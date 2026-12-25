@@ -202,7 +202,7 @@ intentar {
 }
 ```
 
-Ver [Concurrencia](./concurrency.md) para limitaciones (sin cancelación/timeout).
+Ver [Concurrencia](./concurrency.md) para limitaciones (cancelación forzosa y timeout en `esperar_tarea` no disponibles).
 
 ## Patrón `Resultado` (experimental)
 

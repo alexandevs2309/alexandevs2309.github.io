@@ -13,7 +13,7 @@ BASILISCO 0.8.1 incluye un modelo de concurrencia **CSP simplificado** basado en
 - **Tareas**: unidades de ejecución lanzadas con `iniciar_tarea` y esperadas con `esperar_tarea`.
 - **Canales FIFO**: comunicación entre tareas con `crear_canal`, `enviar`, `recibir` y `cerrar_canal`.
 
-El objetivo de este subconjunto es ofrecer coordinación básica y predecible. No es un runtime de concurrencia completo: faltan cancelación, timeouts, `select` y canales acotados configurables.
+El objetivo de este subconjunto es ofrecer coordinación básica y predecible. No es un runtime de concurrencia completo: en 0.8.1 faltaban cancelación y timeouts (next añade cancelación cooperativa, timeout en `recibir` y join explícito), y siguen faltando `select` y canales acotados configurables.
 
 ## Conceptos clave
 
@@ -21,7 +21,9 @@ El objetivo de este subconjunto es ofrecer coordinación básica y predecible. N
 - **`esperar_tarea(tarea)`**: espera el resultado; también propaga errores de la tarea.
 - **`crear_canal()`**: crea un canal FIFO.
 - **`enviar(canal, valor)`**: envía un valor al canal.
-- **`recibir(canal)`**: recibe el siguiente valor disponible.
+- **`recibir(canal)`**: recibe el siguiente valor disponible. En `next` acepta un segundo argumento opcional: `recibir(canal, timeout_ms)`.
+- **`cancelar_tarea(tarea)`** (next): marca la tarea para cancelación; no mata su hilo.
+- **`esperar_todas_tareas()`** (next): join explícito de todas las tareas pendientes del contexto.
 - **`cerrar_canal(canal)`**: cierra el canal (cierre idempotente).
 - **Paridad TW↔VM**: el subconjunto soportado busca el mismo comportamiento entre Tree-Walk y VM.
 
@@ -89,8 +91,8 @@ mostrar esperar_tarea(productor)  # listo
 
 ## Limitaciones importantes (0.8.1)
 
-- Sin cancelación de tareas.
-- Sin timeout en `esperar_tarea` o `recibir`.
+- Sin cancelación forzosa de tareas (en next, `cancelar_tarea` solo marca; sin puntos de cancelación en bucles).
+- Sin timeout en `esperar_tarea`; el timeout de `recibir` solo existe en next.
 - Sin multiplexado (`select`).
 - Sin canales acotados configurables.
 - Sin soporte en backends nativo/WASM.
@@ -99,8 +101,8 @@ Ver [Limitaciones de concurrencia](./limitations.md).
 
 ## Errores comunes
 
-- **Esperar que `recibir` tenga timeout**: no existe timeout en el modelo actual.
-- **Diseñar con cancelación**: no hay cancelación de tareas; diseña cierres y finalización explícita.
+- **Esperar timeout en `esperar_tarea`**: no existe (en next, el timeout es solo de `recibir`).
+- **Diseñar con cancelación forzosa**: no existe; `cancelar_tarea` (next) solo marca la tarea.
 - **Olvidar cerrar el canal**: el consumidor puede no tener una señal clara de fin.
 - **Usar concurrencia en nativo/WASM**: esos backends la rechazan.
 - **Asumir `select`**: no está disponible en 0.8.1.

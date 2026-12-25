@@ -6,7 +6,7 @@ description: 'Tasks, FIFO channels, patterns, and limitations'
 
 # Concurrency
 
-> ⚠️ **Experimental in 0.8.x** — Task-based concurrency and FIFO channels. No cancellation/timeout. TW/VM parity on the supported subset.
+> ⚠️ **Experimental in 0.8.x** — Task-based concurrency and FIFO channels. No forced cancellation; `esperar_tarea` has no timeout (next adds cooperative cancellation and a `recibir` timeout). TW/VM parity on the supported subset.
 
 ## Concurrency model
 
@@ -220,7 +220,7 @@ mientras verdadero {
 
 | Limitation | Description | Workaround |
 |------------|-------------|------------|
-| **No cancellation** | No `cancelar_tarea` or timeout | Design tasks to finish quickly |
+| **No forced cancellation** | `cancelar_tarea` (next) only marks the task; no timeout on `esperar_tarea` | Design tasks to finish quickly |
 | **No `select`** | Cannot multiplex multiple channels | Use a single channel with an enum/tagged union |
 | **No bounded channels with backpressure** | Full buffer blocks the sender | Size buffers appropriately |
 | **No task priority** | All tasks are equal | Separate into processes if needed |

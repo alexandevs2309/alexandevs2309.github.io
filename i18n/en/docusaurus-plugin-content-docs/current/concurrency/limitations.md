@@ -12,8 +12,8 @@ We document the limitations instead of hiding them.
 
 ## Key concepts
 
-- No task cancellation
-- No timeout in `esperar_tarea`/`recibir`
+- No forced cancellation (`cancelar_tarea` in next only marks the task)
+- No timeout in `esperar_tarea`; `recibir` timeout only in next (`recibir(canal, timeout_ms?)`)
 - No multiplexing (`select`)
 - No support on native/WASM backends
 

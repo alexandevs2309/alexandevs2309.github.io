@@ -138,6 +138,7 @@ intentar {
 - **Sin punteros opacos gestionados por el usuario como objetos de alto nivel** (solo pasar/recibir).
 - **Sin buffers crudos gestionados.**
 - **Sin sandbox:** la FFI tiene acceso al proceso.
+- **Registro por contexto (next):** cada contexto de ejecución (tarea) tiene su propio espacio de ids de biblioteca, propagado a tareas hijas; fuera de un contexto gestionado se usa el registro global como fallback. En 0.8.1 el registro era global por proceso.
 - **Backends nativo/WASM rechazan FFI** (BAS-7124).
 
 ## Compatibilidad por motor/backend

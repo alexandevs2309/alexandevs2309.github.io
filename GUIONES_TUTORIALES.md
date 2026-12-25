@@ -32,7 +32,7 @@ Formato de los guiones: **Tiempo | En pantalla | Dices**.
 | 8 | Módulos: reparte tu programa | «Un archivo por tema, y cada uno exporta lo suyo.» | `usar "lib/saludos.bsk" { saludar }` con `publico` | Importar algo no `publico` |
 | 9 | Errores con `intentar`/`rescatar` (experimental) | «Que falle sin romperse: captura el error y decide.» | Dividir entre cero dentro de `intentar` | Olvidar cerrar el bloque |
 | 10 | Avanzado: structs, genéricos y `coincidir` (experimental) | «Tipos con nombre propio y decisiones por forma.» | `tipo Opcion<T>` + `coincidir` (verificar contra 0.8.1 antes de grabar) | Caso sin cubrir en `coincidir` |
-| 11 | Concurrencia: tareas y canales (experimental) | «Dos cosas a la vez, hablando por un canal.» | `crear_canal`, `iniciar_tarea`, `enviar`, `recibir`, `cerrar_canal` | No cerrar el canal (el receptor espera para siempre) |
+| 11 | Concurrencia: tareas y canales (experimental) | «Dos cosas a la vez, hablando por un canal.» | `crear_canal`, `iniciar_tarea`, `enviar`, `recibir`, `cerrar_canal` (+ next: `cancelar_tarea`, timeout en `recibir`, `esperar_todas_tareas`) | No cerrar el canal (el receptor espera para siempre) |
 | 12 | Interoperabilidad: llama a C con FFI (experimental) | «Usa una librería C desde BASILISCO.» | `cargar_ffi`/`llamar_ffi`/`descargar_ffi` | Nombre de biblioteca incorrecto |
 
 ---
@@ -257,7 +257,7 @@ salga bien. Estructura sugerida:
 | 0:30 | `crear_canal(2)`, dos `enviar`, dos `recibir` → `10`, `20` | «Primero lo simple: creo un canal con espacio para dos mensajes, envío el 10 y el 20, y los recibo en orden. Primero en entrar, primero en salir: una cola.» |
 | 1:50 | Lanza una tarea que envía y cierra el canal | «Ahora una tarea en segundo plano produce los valores y cierra el canal al terminar. Cerrar el canal es la señal de “no hay más”. Este modelo es experimental en 0.8.x: lo marcamos y seguimos.» |
 | 3:00 | Espera la tarea y muestra el resultado | «Y espero a la tarea para recoger su resultado y enterarme si falló. Canal para los datos, espera para el final: dos señales distintas.» |
-| 3:50 | Limitaciones en una frase | «Lo que hoy no hay, para que no lo busques: no hay cancelación ni timeouts, ni forma de esperar varios canales a la vez. Diseña protocolos simples y cierra siempre el canal.» |
+| 3:50 | Limitaciones en una frase | «Lo que sigue sin haber, para que no lo busques: cancelación forzosa (marcar una tarea no la mata), timeout en `esperar_tarea`, ni forma de esperar varios canales a la vez. En desarrollo (next) sí hay cancelación cooperativa, timeout en `recibir` y join explícito; lo marco como experimental. Diseña protocolos simples y cierra siempre el canal.» |
 | 4:30 | Cierre | «Productor, consumidor, cierre explícito. Último episodio de la serie: hablar con C.» |
 
 Código del episodio (verificado):

@@ -8,7 +8,7 @@ description: 'Tasks and FIFO channels'
 
 > **Status:** Experimental (0.8.x, phase 10 approved)
 
-Simplified CSP model: lightweight tasks and FIFO channels with no cancellation, no timeouts, no configurable bounded channels, and no `select`.
+Simplified CSP model: lightweight tasks and FIFO channels. In 0.8.1 there is no cancellation or timeout; next adds cooperative cancellation (`cancelar_tarea`), a `recibir` timeout, and explicit join (`esperar_todas_tareas`). Still no `select` or configurable bounded channels.
 
 ## Key concepts
 
