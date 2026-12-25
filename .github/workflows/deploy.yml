@@ -30,7 +30,7 @@ jobs:
       - name: Build de producción
         run: npm run build
         env:
-          PUBLIC_PLAYGROUND_API: https://nexo-5lfy.onrender.com
+          PUBLIC_PLAYGROUND_API: https://playground.basilisco.lat
       - name: Validar rutas y enlaces internos
         run: npm run validate
       - uses: actions/configure-pages@v5

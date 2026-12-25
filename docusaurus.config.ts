@@ -58,7 +58,7 @@ const config: Config = {
     },
   },
 
-  url: 'https://alexandevs2309.github.io',
+  url: 'https://basilisco.lat',
   baseUrl: '/',
 
   organizationName: 'alexandevs2309',
