@@ -272,7 +272,15 @@
   .terminal-dot-maximize { @apply bg-emerald-500/80; }
 
   .terminal-body {
-    @apply p-5 text-code leading-relaxed;
+    @apply p-5 text-code leading-relaxed overflow-x-auto;
+  }
+
+  /* Evita que comandos largos o celdas de grid fuercen scroll horizontal en móvil */
+  .grid > * {
+    min-width: 0;
+  }
+  .terminal-window {
+    max-width: 100%;
   }
 
   .badge {
