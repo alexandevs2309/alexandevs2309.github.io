@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexandevs2309.github.io/sitemap.xml
+Sitemap: https://basilisco.lat/sitemap.xml
