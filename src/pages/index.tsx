@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -138,6 +139,29 @@ export default function Home(): React.JSX.Element {
       <Layout
         title="BASILISCO — Lenguaje de programación en español"
         description="BASILISCO 0.8.1: lenguaje de programación en español, open source y en desarrollo. Escribe código claro, pruébalo rápido y usa herramientas reales.">
+        <Head>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              name: PROJECT.name,
+              description: PROJECT.tagline,
+              applicationCategory: 'DeveloperApplication',
+              operatingSystem: 'Linux, macOS, Windows',
+              softwareVersion: PROJECT.version,
+              license: PROJECT.license,
+              url: 'https://basilisco.lat/',
+              codeRepository: PROJECT.repoUrl,
+              downloadUrl: PROJECT.releasesUrl,
+              sameAs: [
+                PROJECT.repoUrl,
+                PROJECT.cratesUrl,
+                PROJECT.docsRsUrl,
+                PROJECT.marketplaceUrl,
+              ],
+            })}
+          </script>
+        </Head>
         <main>
           {/* ——— RIEL META ——— */}
           <div className="border-b border-basilisco-border">
