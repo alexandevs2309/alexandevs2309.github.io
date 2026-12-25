@@ -28,13 +28,35 @@ BASILISCO's FFI (Foreign Function Interface) lets you load shared C libraries an
 | `puntero` | `void*` | Opaque, pass/receive only. |
 | `vacio` | `void` | Return type only. |
 
-## Basic example (libm)
+## Minimal example (Linux)
+
+Example C library:
+
+```c
+// ffi_ejemplo.c
+long long sumar(long long a, long long b) { return a + b; }
+double al_cuadrado(double x) { return x * x; }
+```
+
+Build:
+
+```bash
+cc -shared -fPIC -o libffi_ejemplo.so ffi_ejemplo.c
+```
+
+Use from BASILISCO:
 
 ```bsk
-sea m = cargar_ffi("m")
-mostrar llamar_ffi(m, "sqrt", [64.0], "real")   # 8.0
-descargar_ffi(m)
+funcion main() -> entero {
+  sea lib = cargar_ffi("./libffi_ejemplo.so")
+  sea r_entero = llamar_ffi(lib, "sumar", [20, 22], "entero")
+  sea r_real = llamar_ffi(lib, "al_cuadrado", [64.0], "real")
+  descargar_ffi(lib)
+  retornar 0
+}
 ```
+
+> The argument list is a BASILISCO `[...]` literal (array/list): `[64.0]` is a valid one-element `real` list. This construction is verified in the prototype tests (`prototipo/tests/ffi.rs`, `reales`/`area_circulo` cases).
 
 ## Text example (libc)
 

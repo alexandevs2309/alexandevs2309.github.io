@@ -28,13 +28,35 @@ La FFI (Foreign Function Interface) de BASILISCO permite cargar bibliotecas C co
 | `puntero` | `void*` | Opaco, solo pasar/recibir. |
 | `vacio` | `void` | Solo como tipo de retorno. |
 
-## Ejemplo básico (libm)
+## Ejemplo mínimo (Linux)
+
+Biblioteca C de ejemplo:
+
+```c
+// ffi_ejemplo.c
+long long sumar(long long a, long long b) { return a + b; }
+double al_cuadrado(double x) { return x * x; }
+```
+
+Compilación:
+
+```bash
+cc -shared -fPIC -o libffi_ejemplo.so ffi_ejemplo.c
+```
+
+Uso desde BASILISCO:
 
 ```bsk
-sea m = cargar_ffi("m")
-mostrar llamar_ffi(m, "sqrt", [64.0], "real")   # 8.0
-descargar_ffi(m)
+funcion main() -> entero {
+  sea lib = cargar_ffi("./libffi_ejemplo.so")
+  sea r_entero = llamar_ffi(lib, "sumar", [20, 22], "entero")
+  sea r_real = llamar_ffi(lib, "al_cuadrado", [64.0], "real")
+  descargar_ffi(lib)
+  retornar 0
+}
 ```
+
+> La lista de argumentos es un literal `[...]` de BASILISCO (arreglo/lista): `[64.0]` es una lista válida de un elemento `real`. Esta construcción está verificada en las pruebas del prototipo (`prototipo/tests/ffi.rs`, casos `reales`/`area_circulo`).
 
 ## Ejemplo con texto (libc)
 
