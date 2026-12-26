@@ -17,9 +17,20 @@ Cada push a `main` dispara la CI (`.github/workflows/deploy.yml`: `typecheck` + 
 | `static/get-basilisco.sh` y `static/get-basilisco.ps1` | `VERSION` por defecto (si cambia el patrón de assets, revisar el nombre) |
 | `docs/` e `i18n/` (ES y EN) | Comandos de instalación y menciones a la versión |
 | `versioned_docs/version-X.Y.Z/` + `versions.json` | Nueva versión documentada con `npm run docusaurus docs:version X.Y.Z`; ajustar `lastVersion` / `includeCurrentVersion` en `docusaurus.config.ts` |
-| `scripts/validate.mjs` | `REQUIRED_ROUTES` (si cambian rutas versionadas) y la comprobación de versión en `home.includes('X.Y.Z')` |
+| `scripts/validate.mjs` | Solo `REQUIRED_ROUTES` si cambian rutas versionadas; la versión se comprueba automáticamente contra `src/data/project.ts` |
 | `static/llms.txt` | Versión, enlaces y notas de precisión |
 | `src/pages/index.tsx` | JSON-LD `SoftwareApplication` → `softwareVersion` (usa `PROJECT.version`, ya se sincroniza solo) |
+
+Bump automatizado (sin inventar hashes: exige el `.sha256` del release y aborta si falta algún asset):
+
+```bash
+# Descargar los .sha256 del release X.Y.Z y concatenarlos en hashes.sha256
+node scripts/bump-version.mjs X.Y.Z hashes.sha256
+```
+
+Después revisa **a mano** las afirmaciones de garantía/certificación en `src/data/project*.ts`
+(p. ej. «Fuera de garantía en …» / «Outside guarantee in …»), las notas de estado de
+capacidades, las docs versionadas y los cambios reales del release antes de subir.
 
 Comprobación local antes de subir:
 
@@ -42,7 +53,7 @@ docker stop bsk-exec && docker rm bsk-exec
 curl -sS https://playground.basilisco.lat/health
 curl -sS -X POST https://playground.basilisco.lat/ejecutar \
   -H 'Content-Type: application/json' \
-  -d '{"code":"mostrar 2"}'
+  -d '{"codigo":"mostrar 2"}'
 ```
 
 No tocar la config de Nginx ni el contenedor de AURON.
