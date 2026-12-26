@@ -128,11 +128,11 @@ const config: Config = {
       { property: 'og:site_name', content: 'BASILISCO' },
       { property: 'og:title', content: 'BASILISCO - Lenguaje de programación en español' },
       { property: 'og:description', content: 'Un lenguaje de programación en español. Ingeniería real. Libertad para construir.' },
-      { property: 'og:image', content: '/img/og-basilisco.png' },
+      { property: 'og:image', content: 'https://basilisco.lat/img/og-basilisco.png' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'BASILISCO - Lenguaje de programación en español' },
       { name: 'twitter:description', content: 'Un lenguaje de programación en español. Ingeniería real. Libertad para construir.' },
-      { name: 'twitter:image', content: '/img/og-basilisco.png' },
+      { name: 'twitter:image', content: 'https://basilisco.lat/img/og-basilisco.png' },
     ],
     colorMode: {
       defaultMode: 'dark',
