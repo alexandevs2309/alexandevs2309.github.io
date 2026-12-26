@@ -68,16 +68,23 @@ for (const file of ['src/data/project.ts', 'src/data/project.en.ts']) {
     s = s.replaceAll(`basilisco_${old}_`, `basilisco_${ver}_`);
     s = s.replaceAll(`basilisco-${old}-`, `basilisco-${ver}-`);
     s = s.replaceAll(`Verified with ${old}`, `Verified with ${ver}`);
-    // Sustituir cada sha256 por el asset declarado en el bloque anterior
-    return s.replace(/(url: '[^']*\/([^/'"]+)'[\s\S]*?)sha256: '[a-fA-F0-9]{64}'/g, (full, head, asset) =>
-      hashes.has(asset) ? `${head}sha256: '${hashes.get(asset)}'` : full,
-    );
+    // Cada sha256 se empareja con el `url` de su MISMO bloque de objeto
+    const updated = s.replace(/\{[^{}]*\}/g, (block) => {
+      const m = block.match(/url: '[^']*\/([^/'"]+)'/);
+      if (!m || !hashes.has(m[1])) return block;
+      return block.replace(/sha256: '[a-fA-F0-9]{64}'/, `sha256: '${hashes.get(m[1])}'`);
+    });
+    for (const asset of assets) {
+      if (!updated.includes(`/${asset}'`) || !updated.includes(`sha256: '${hashes.get(asset)}'`)) {
+        throw new Error(`No se pudo sincronizar sha256 de ${asset} en ${file}`);
+      }
+    }
+    return updated;
   });
 }
 
 replace('static/get-basilisco.sh', (s) => s.replace(`BASILISCO_VERSION:-v${old}`, `BASILISCO_VERSION:-v${ver}`));
 replace('static/get-basilisco.ps1', (s) => s.replace(`else { 'v${old}' }`, `else { 'v${ver}' }`));
-replace('scripts/validate.mjs', (s) => s.replace(`home.includes('${old}')`, `home.includes('${ver}')`));
 replace('static/llms.txt', (s) => s.replace(`Versión actual: ${old}`, `Versión actual: ${ver}`));
 
 console.log(`Preparado ${old} -> ${ver}`);
