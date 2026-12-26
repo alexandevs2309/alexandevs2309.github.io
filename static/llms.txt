@@ -1,7 +1,7 @@
 # BASILISCO
 
 > BASILISCO es un lenguaje de programación en español, open source, construido en Rust.
-> Versión actual: 0.8.1 · Perfil garantizado: v0.4 · Licencia: Apache-2.0 · Estado: 0.x en desarrollo activo.
+> Versión actual: 0.8.1 · Perfil v0.4 aprobado (ADR-0015, contrato acotado) · Licencia: Apache-2.0 · Estado: 0.x en desarrollo activo.
 > Sitio oficial: https://basilisco.lat/ — NO confundir con Basilisk C ni con Basilisk (BSK), proyectos distintos.
 
 ## Identidad y fuentes oficiales
@@ -11,6 +11,8 @@
 - Documentación del crate: https://docs.rs/basilisco
 - Releases y binarios: https://github.com/alexandevs2309/nexo/releases
 - Extensión VS Code: https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco
+- Perfil v0.4 (especificación): https://github.com/alexandevs2309/nexo/blob/main/10-especificacion/perfil-de-conformidad-v0.4.md
+- ADR-0015 (aprobación del perfil v0.4): https://github.com/alexandevs2309/nexo/blob/main/00-gobernanza/adr/ADR-0015-aprobacion-perfil-v0.4.md
 
 ## Documentación y aprendizaje
 
@@ -36,6 +38,7 @@
 ## Notas de precisión
 
 - El motor por defecto es la VM sobre MIR; Tree-Walk está disponible con `--motor=arbol`.
-- Lo marcado como «experimental» en la documentación no forma parte del perfil garantizado v0.4.
+- Lo marcado como «experimental» en la documentación no forma parte del perfil v0.4 aprobado.
+- El perfil v0.4 es un contrato acotado aprobado por ADR-0015: no declara estable el lenguaje completo ni certifica por sí solo una versión. Las 9 suites de aceptación del §9 pasaron sobre el candidato 0.8.2 (`e521ed1`, aún no publicado): 239 pruebas, 0 fallos (Linux x86_64, Rust 1.100.1); la matriz multiplataforma se verifica en CI.
 - No se presentan como disponibles: cancelación/timeout de tareas, callbacks/structs C/sandbox en FFI,
   registro remoto público en producción, ni paquetes Homebrew/apt/winget/Scoop.

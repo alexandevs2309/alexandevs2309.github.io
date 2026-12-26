@@ -12,7 +12,7 @@ export default function Status(): React.JSX.Element {
     'no-certificado': CAPABILITIES.filter((c) => c.state === 'no-certificado'),
   } as const;
   const titles: Record<string, string> = {
-    estable: 'Implementado y garantizado (perfil v0.4)',
+    estable: 'Implementado y verificado (perfil v0.4 aprobado)',
     experimental: 'Experimental (línea 0.8.x)',
     'no-certificado': 'Limitaciones conocidas / no certificado',
   };
@@ -34,7 +34,7 @@ export default function Status(): React.JSX.Element {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-basilisco-border border border-basilisco-border mt-8">
           {[
             ['Versión', PROJECT.version],
-            ['Perfil garantizado', PROJECT.profile],
+            ['Perfil aprobado (ADR-0015)', PROJECT.profile],
             ['Licencia', PROJECT.license],
             ['MSRV (fuente/cargo)', PROJECT.msrv],
           ].map(([k, v]) => (

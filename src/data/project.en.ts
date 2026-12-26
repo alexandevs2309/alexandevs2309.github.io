@@ -33,7 +33,7 @@ export interface Capability {
 }
 
 export const CAPABILITIES: Capability[] = [
-  { name: 'Lexer, parser, and semantic analysis', state: 'estable', detail: 'v0.4 profile verified' },
+  { name: 'Lexer, parser, and semantic analysis', state: 'estable', detail: 'v0.4 profile approved (ADR-0015)' },
   { name: 'MIR-based VM (default engine)', state: 'estable', detail: 'Verified CFG, limits, and basic optimizer' },
   { name: 'Tree-Walk interpreter', state: 'estable', detail: 'Fallback with --motor=arbol' },
   { name: 'Primitive types and basic control flow', state: 'estable', detail: 'entero, decimal, real, texto, logico, nulo' },

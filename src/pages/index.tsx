@@ -73,7 +73,7 @@ const SPECIMEN_NOTES = [
   {
     ref: 'c',
     title: 'para cada — iteración (experimental)',
-    text: 'Recorre la lista sin índices manuales. Es extensión experimental de la línea 0.8.x: el perfil garantizado v0.4 se construye con mientras.',
+    text: 'Recorre la lista sin índices manuales. Es extensión experimental de la línea 0.8.x: el perfil v0.4 aprobado se construye con mientras.',
   },
   {
     ref: 'd',
@@ -88,7 +88,7 @@ const STATUS_ROWS = [
     badge: 'badge-stable',
     badgeLabel: 'Garantizado',
     title: 'Perfil v0.4',
-    text: 'Subconjunto acotado con comportamiento esperado (ADR-0015). Es la referencia de verificación, no el límite del lenguaje: sintaxis básica, tipos primitivos, módulos y CLI núcleo.',
+    text: 'Contrato acotado aprobado por ADR-0015 y verificado por 9 suites de aceptación: sintaxis básica, tipos primitivos, arreglos/listas, funciones y CLI núcleo. No declara estable el lenguaje completo; módulos y concurrencia quedan fuera del perfil.',
   },
   {
     n: '02',
@@ -167,7 +167,7 @@ export default function Home(): React.JSX.Element {
           <div className="border-b border-basilisco-border">
             <div className="container flex items-center gap-x-8 overflow-x-auto py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-basilisco-muted whitespace-nowrap">
               <span className="flex items-center gap-2"><HexMark size={16} /> Lenguaje</span>
-              <span>Perfil <span className="text-basilisco-primary">v0.4 garantizado (subconjunto)</span></span>
+              <span>Perfil <span className="text-basilisco-primary">v0.4 aprobado (ADR-0015)</span></span>
               <span>Apache-2.0</span>
               <span>0.x — desarrollo activo</span>
               <span className="ml-auto flex items-center gap-3">

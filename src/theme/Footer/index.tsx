@@ -34,7 +34,7 @@ const EN_STRINGS = {
 const ES_STRINGS = {
   alt: 'Emblema oficial de BASILISCO',
   tagline: '«Un lenguaje de programación en español. Ingeniería real. Libertad para construir.»',
-  meta: `Perfil v0.4 garantizado · línea 0.8.x experimental · ${PROJECT.license}`,
+  meta: `Perfil v0.4 aprobado (ADR-0015) · línea 0.8.x experimental · ${PROJECT.license}`,
   versionDoc: `documentación de la versión ${PROJECT.version}`,
   built: 'Construido con Docusaurus · ES',
 };

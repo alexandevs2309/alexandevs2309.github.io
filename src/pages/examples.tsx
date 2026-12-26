@@ -101,7 +101,7 @@ export default function Examples(): React.JSX.Element {
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-3">Código real, salidas reales</h1>
         <p className="text-body-lg text-basilisco-muted max-w-3xl mb-10">
           Cada ejemplo se ejecuta con <code className="text-basilisco-primary">basilisco run archivo.bsk</code>.
-          El distintivo indica si pertenece al perfil garantizado v0.4 o a la línea experimental 0.8.x.
+          El distintivo indica si pertenece al perfil v0.4 aprobado (ADR-0015) o a la línea experimental 0.8.x.
           También disponibles en el <Link to="/playground" className="link">Playground</Link> (sin ejecución remota).
         </p>
         <div className="border-t border-basilisco-border">
