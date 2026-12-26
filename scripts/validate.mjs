@@ -31,6 +31,7 @@ const REQUIRED_ROUTES = [
   'docs/intro/index.html',
   'docs/next/intro/index.html',
   'robots.txt',
+  'llms.txt',
   'sitemap.xml',
   'img/logo.svg',
   'img/favicon.svg',

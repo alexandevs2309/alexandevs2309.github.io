@@ -1,0 +1,41 @@
+# BASILISCO
+
+> BASILISCO es un lenguaje de programación en español, open source, construido en Rust.
+> Versión actual: 0.8.1 · Perfil garantizado: v0.4 · Licencia: Apache-2.0 · Estado: 0.x en desarrollo activo.
+> Sitio oficial: https://basilisco.lat/ — NO confundir con Basilisk C ni con Basilisk (BSK), proyectos distintos.
+
+## Identidad y fuentes oficiales
+
+- Repositorio del lenguaje: https://github.com/alexandevs2309/nexo
+- Crate: https://crates.io/crates/basilisco
+- Documentación del crate: https://docs.rs/basilisco
+- Releases y binarios: https://github.com/alexandevs2309/nexo/releases
+- Extensión VS Code: https://marketplace.visualstudio.com/items?itemName=alexandevs.basilisco
+
+## Documentación y aprendizaje
+
+- Introducción: https://basilisco.lat/docs/intro/
+- Instalación: https://basilisco.lat/docs/getting-started/installation/
+- Guía del lenguaje: https://basilisco.lat/docs/language-guide/
+- Referencia de sintaxis: https://basilisco.lat/docs/syntax-reference/
+- Runtime (VM sobre MIR y Tree-Walk): https://basilisco.lat/docs/runtime/
+- Ruta de aprendizaje: https://basilisco.lat/learn/intro
+- Ejemplos: https://basilisco.lat/examples/
+- Novedades: https://basilisco.lat/novedades/
+- Estado del proyecto: https://basilisco.lat/status/
+- Glosario: https://basilisco.lat/glosario/
+
+## Instalación y ejecución
+
+- Instalador Linux/macOS: `curl -fsSL https://basilisco.lat/get-basilisco.sh | bash`
+- Instalador Windows (PowerShell): `irm https://basilisco.lat/get-basilisco.ps1 | iex`
+- Descargas y SHA-256: https://basilisco.lat/install/
+- Playground (ejecución real con `bsk` 0.8.1): https://basilisco.lat/playground
+- API del Playground: https://playground.basilisco.lat/health y POST /ejecutar
+
+## Notas de precisión
+
+- El motor por defecto es la VM sobre MIR; Tree-Walk está disponible con `--motor=arbol`.
+- Lo marcado como «experimental» en la documentación no forma parte del perfil garantizado v0.4.
+- No se presentan como disponibles: cancelación/timeout de tareas, callbacks/structs C/sandbox en FFI,
+  registro remoto público en producción, ni paquetes Homebrew/apt/winget/Scoop.
