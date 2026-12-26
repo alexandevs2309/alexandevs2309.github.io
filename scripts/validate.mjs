@@ -77,7 +77,17 @@ ok(broken.length === 0, `Enlaces y recursos internos en HTML resuelven (${checke
 if (broken.length) console.log(broken.slice(0, 20).join('\n'));
 
 const home = existsSync(join(BUILD, 'index.html')) ? readFileSync(join(BUILD, 'index.html'), 'utf8') : '';
-ok(home.includes('BASILISCO') && home.includes('0.8.1'), 'Home contiene marca y versión verificada 0.8.1');
+const currentVersion = (readFileSync(resolve('src/data/project.ts'), 'utf8').match(/version: '([^']+)'/) ?? [])[1];
+ok(Boolean(currentVersion), `Versión legible en src/data/project.ts (${currentVersion})`);
+if (currentVersion) {
+  ok(home.includes('BASILISCO') && home.includes(currentVersion), `Home contiene marca y versión ${currentVersion}`);
+  ok(readFileSync(resolve('static/get-basilisco.sh'), 'utf8').includes(`BASILISCO_VERSION:-v${currentVersion}`),
+    `Instalador .sh apunta a v${currentVersion}`);
+  ok(readFileSync(resolve('static/get-basilisco.ps1'), 'utf8').includes(`'v${currentVersion}'`),
+    `Instalador .ps1 apunta a v${currentVersion}`);
+  ok(readFileSync(resolve('static/llms.txt'), 'utf8').includes(`Versión actual: ${currentVersion}`),
+    `llms.txt declara ${currentVersion}`);
+}
 ok(!home.includes('YOUR_APP_ID'), 'Sin claves falsas de Algolia en el HTML');
 
 console.log(failures === 0 ? '\nVALIDACIÓN OK' : `\nVALIDACIÓN CON ${failures} FALLO(S)`);
