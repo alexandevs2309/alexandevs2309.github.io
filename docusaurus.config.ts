@@ -44,7 +44,7 @@ const basiliscoPrismLight: PrismTheme = {
 const config: Config = {
   title: 'BASILISCO',
   tagline: 'Un lenguaje de programación en español. Ingeniería real. Libertad para construir.',
-  favicon: 'img/favicon.svg',
+  favicon: 'img/favicon-32.png',
 
   future: {
     v4: true,
@@ -128,11 +128,11 @@ const config: Config = {
       { property: 'og:site_name', content: 'BASILISCO' },
       { property: 'og:title', content: 'BASILISCO - Lenguaje de programación en español' },
       { property: 'og:description', content: 'Un lenguaje de programación en español. Ingeniería real. Libertad para construir.' },
-      { property: 'og:image', content: '/img/og-basilisco.svg' },
+      { property: 'og:image', content: '/img/og-basilisco.png' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'BASILISCO - Lenguaje de programación en español' },
       { name: 'twitter:description', content: 'Un lenguaje de programación en español. Ingeniería real. Libertad para construir.' },
-      { name: 'twitter:image', content: '/img/og-basilisco.svg' },
+      { name: 'twitter:image', content: '/img/og-basilisco.png' },
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -302,6 +302,23 @@ const config: Config = {
   scripts: [],
 
   headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        href: '/favicon.ico',
+        sizes: 'any',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/png',
+        href: '/img/favicon-192.png',
+        sizes: '192x192',
+      },
+    },
     {
       tagName: 'link',
       attributes: {
