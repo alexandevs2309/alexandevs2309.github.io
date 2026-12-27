@@ -7,7 +7,7 @@
     "start": "docusaurus start",
     "start:es": "docusaurus start --locale es",
     "start:en": "docusaurus start --locale en",
-    "build": "node scripts/check-contrast.mjs && docusaurus build",
+    "build": "node scripts/check-contrast.mjs && docusaurus build && node scripts/fix-seo-slashes.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
