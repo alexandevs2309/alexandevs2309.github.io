@@ -65,8 +65,9 @@ export const PLATFORM_BUILDS: PlatformBuild[] = [
   {
     platform: 'Linux x86_64',
     format: '.deb',
-    state: 'Not published in 0.8.2 (use .tar.gz)',
-    sha256: '—',
+    state: 'CI build (not certified)',
+    sha256: '331c6dbb03bf72188e6356d9d66daf3a70c1bad9375617e15cd8bb2bb5e7e40a',
+    url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco_0.8.2_amd64.deb',
   },
   {
     platform: 'Linux x86_64',
