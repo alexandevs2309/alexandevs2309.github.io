@@ -1,14 +1,14 @@
 ---
 sidebar_position: 2
 title: 'ABI C'
-description: 'Convención ABI C usada por la FFI de BASILISCO 0.8.1: escalares, texto como cadena C y reglas de frontera'
+description: 'Convención ABI C usada por la FFI de BASILISCO 0.8.2: escalares, texto como cadena C y reglas de frontera'
 ---
 
 # ABI C
 
 > **Estado:** Experimental (0.8.x)
 
-La FFI de BASILISCO usa la **convención de llamada C** del sistema para invocar funciones nativas. Esto permite interoperar con bibliotecas compartidas que exportan símbolos C, siempre dentro del subconjunto de tipos soportado por 0.8.1.
+La FFI de BASILISCO usa la **convención de llamada C** del sistema para invocar funciones nativas. Esto permite interoperar con bibliotecas compartidas que exportan símbolos C, siempre dentro del subconjunto de tipos soportado por 0.8.2.
 
 ## Conceptos clave
 
@@ -73,9 +73,9 @@ La FFI no puede adivinar la firma real de la función C. Tú debes declarar corr
 - qué tipo tiene cada argumento;
 - qué tipo de retorno esperas.
 
-Una declaración incorrecta puede producir un error explícito (E1070–E1082 según el caso) o, en general en FFI nativa, comportamiento inseguro. Por eso el subconjunto de 0.8.1 es pequeño y estricto.
+Una declaración incorrecta puede producir un error explícito (E1070–E1082 según el caso) o, en general en FFI nativa, comportamiento inseguro. Por eso el subconjunto de 0.8.2 es pequeño y estricto.
 
-## Restricciones de ABI en 0.8.1
+## Restricciones de ABI en 0.8.2
 
 No están soportados en la frontera:
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: 'Optimización'
-description: 'Optimizador básico de la VM en BASILISCO 0.8.1: qué hace, cuándo actúa y qué garantías no promete'
+description: 'Optimizador básico de la VM en BASILISCO 0.8.2: qué hace, cuándo actúa y qué garantías no promete'
 ---
 
 # Optimización
@@ -12,7 +12,7 @@ La VM de BASILISCO aplica **optimizaciones básicas** sobre MIR después de la v
 
 ## Qué optimiza (a alto nivel)
 
-La documentación de 0.8.1 describe el optimizador como:
+La documentación de 0.8.2 describe el optimizador como:
 
 - **Básico** (no un optimizador agresivo de nivel industrial).
 - **Conservador** (prioriza preservar semántica).

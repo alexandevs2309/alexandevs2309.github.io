@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Text'
-description: 'UTF-8 text in BASILISCO 0.8.1: literals, concatenation, conversion, and built-in text functions available in the prototype'
+description: 'UTF-8 text in BASILISCO 0.8.2: literals, concatenation, conversion, and built-in text functions available in the prototype'
 ---
 
 # Text
 
 > **Status:** Usable core for basic text; built-in text functions available in the 0.8.x prototype.
 
-In BASILISCO, text is handled as UTF-8 strings. Besides literals and concatenation, the 0.8.1 prototype exposes built-in functions for common operations.
+In BASILISCO, text is handled as UTF-8 strings. Besides literals and concatenation, the 0.8.2 prototype exposes built-in functions for common operations.
 
 ## Basics
 
@@ -25,7 +25,7 @@ mostrar "Hello, " + name
 mostrar "n=" + texto(42)
 ```
 
-## Built-in text functions (0.8.1 prototype)
+## Built-in text functions (0.8.2 prototype)
 
 Real names exposed by the prototype (per evaluator/stdlib implementation):
 
@@ -49,7 +49,7 @@ Real names exposed by the prototype (per evaluator/stdlib implementation):
 | `a_decimal(text)` / `a_real(text)` | `a_real("3.14")` | Text to real/decimal. |
 | `texto(value)` | `texto(3.14)` | Value to text. |
 
-> **Precision note:** the table reflects real 0.8.1 prototype names. Some signatures/edge details (e.g. `posicion` return when not found) may vary; validate with a small example on your installed version.
+> **Precision note:** the table reflects real 0.8.2 prototype names. Some signatures/edge details (e.g. `posicion` return when not found) may vary; validate with a small example on your installed version.
 
 ## Examples
 

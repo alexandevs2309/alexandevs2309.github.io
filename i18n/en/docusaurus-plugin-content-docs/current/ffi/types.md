@@ -8,7 +8,7 @@ description: 'BASILISCO ↔ C mapping'
 
 > **Status:** Experimental (0.8.x)
 
-Only scalar types and text cross the boundary in 0.8.1.
+Only scalar types and text cross the boundary in 0.8.2.
 
 ## Key concepts
 

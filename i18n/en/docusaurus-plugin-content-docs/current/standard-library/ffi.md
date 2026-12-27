@@ -1,14 +1,14 @@
 ---
 sidebar_position: 7
 title: 'FFI (stdlib)'
-description: 'BASILISCO 0.8.1 C FFI bridge: cargar_ffi, llamar_ffi, descargar_ffi, supported types, E1070-E1082 errors, and limitations'
+description: 'BASILISCO 0.8.2 C FFI bridge: cargar_ffi, llamar_ffi, descargar_ffi, supported types, E1070-E1082 errors, and limitations'
 ---
 
 # FFI (stdlib)
 
 > **Status:** Experimental (0.8.x, phase 11 approved). Not guaranteed.
 
-BASILISCO's FFI (Foreign Function Interface) lets you load shared C libraries and call functions from BASILISCO code. In 0.8.1 the surface is intentionally small: scalars and text, no callbacks and no C structs.
+BASILISCO's FFI (Foreign Function Interface) lets you load shared C libraries and call functions from BASILISCO code. In 0.8.2 the surface is intentionally small: scalars and text, no callbacks and no C structs.
 
 ## Available API
 
@@ -138,7 +138,7 @@ intentar {
 - **No user-managed opaque pointers as high-level objects** (pass/receive only).
 - **No managed raw buffers.**
 - **No sandbox:** FFI has process access.
-- **Per-context registry (next):** each execution context (task) has its own library-id space, propagated to child tasks; outside a managed context the global registry is the fallback. In 0.8.1 the registry was process-global.
+- **Per-context registry (next):** each execution context (task) has its own library-id space, propagated to child tasks; outside a managed context the global registry is the fallback. In 0.8.2 the registry was process-global.
 - **Native/WASM backends reject FFI** (BAS-7124).
 
 ## Engine/backend compatibility
@@ -156,7 +156,7 @@ intentar {
 - **Symbol not found (E1071):** misspelled or not exported function name.
 - **Wrong signature/types (E1072/E1073/E1076):** argument list or return type doesn't match the C function.
 - **Invalid handle (E1075):** using a handle after `descargar_ffi`.
-- **Using FFI on native/WASM (BAS-7124/E1082 depending on context):** these backends reject it by design in 0.8.1.
+- **Using FFI on native/WASM (BAS-7124/E1082 depending on context):** these backends reject it by design in 0.8.2.
 - **Forgetting to unload:** resource leak; use `descargar_ffi` when done.
 
 ## Practical notes

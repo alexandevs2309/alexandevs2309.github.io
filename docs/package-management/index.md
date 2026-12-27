@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'Gestión de paquetes'
-description: 'Flujo de dependencias en BASILISCO 0.8.1: resolución local estable, lockfile e instalación remota experimental con verificación criptográfica'
+description: 'Flujo de dependencias en BASILISCO 0.8.2: resolución local estable, lockfile e instalación remota experimental con verificación criptográfica'
 ---
 
 # Gestión de paquetes
@@ -13,7 +13,7 @@ La gestión de paquetes en BASILISCO cubre dos niveles:
 - **Local (estable)**: resolución por rutas y directorios del proyecto (`paquetes/`, `vendor/`) con bloqueo en `basilisco.lock`.
 - **Remoto (experimental)**: instalación desde registro remoto con verificación Ed25519 + SHA-256, verificada en entorno aislado.
 
-La recomendación para 0.8.1 es tratar el flujo local como base de trabajo y considerar el remoto como capacidad experimental controlada.
+La recomendación para 0.8.2 es tratar el flujo local como base de trabajo y considerar el remoto como capacidad experimental controlada.
 
 ## Conceptos clave
 
@@ -125,7 +125,7 @@ basilisco search mates
 
 | Capacidad | Estado | Notas |
 |---|---|---|
-| Resolución local por rutas/`paquetes/`/`vendor/` | Estable | Base recomendada en 0.8.1 |
+| Resolución local por rutas/`paquetes/`/`vendor/` | Estable | Base recomendada en 0.8.2 |
 | `basilisco.lock` | Estable | Versionar junto al proyecto |
 | `agregar`/`quitar`/`instalar`/`paquetes`/`actualizar` | Estable | Flujo local |
 | `instalar-remoto` | Experimental | Verifica Ed25519 + SHA-256 |
@@ -135,7 +135,7 @@ basilisco search mates
 ## Buenas prácticas
 
 - Versiona `basilisco.toml` y `basilisco.lock` juntos.
-- Prefiere dependencias locales/rutas para flujos reproducibles en 0.8.1.
+- Prefiere dependencias locales/rutas para flujos reproducibles en 0.8.2.
 - Trata cualquier integración remota como experimental y controlada.
 - Verifica la ayuda de la CLI (`--help`) antes de automatizar comandos remotos.
 - No desactives ni omitas verificaciones de firma/integridad en flujos remotos.

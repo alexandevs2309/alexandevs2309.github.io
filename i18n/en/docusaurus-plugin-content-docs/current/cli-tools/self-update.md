@@ -6,7 +6,7 @@ description: 'Update the BASILISCO binary with Ed25519 + SHA-256 verification an
 
 # self-update
 
-`self-update` (or `selfupdate`) updates the BASILISCO binary from the CLI itself. In 0.8.1 it is considered **experimental**, but includes important security checks.
+`self-update` (or `selfupdate`) updates the BASILISCO binary from the CLI itself. In 0.8.2 it is considered **experimental**, but includes important security checks.
 
 ## Usage
 
@@ -20,7 +20,7 @@ Alias/variant:
 basilisco selfupdate
 ```
 
-## What it does (0.8.1 design)
+## What it does (0.8.2 design)
 
 The `self-update` flow is designed to:
 
@@ -86,12 +86,12 @@ Use manual installation (download from Releases) if:
 **Linux (.deb):**
 ```bash
 # Download the .deb from the release, then install
-sudo dpkg -i basilisco_0.8.1_amd64.deb
+sudo dpkg -i basilisco_0.8.2_amd64.deb
 ```
 
 **Linux (.tar.gz):**
 ```bash
-tar -xzf basilisco-0.8.1-linux-x86_64.tar.gz
+tar -xzf basilisco-0.8.2-linux-x86_64.tar.gz
 sudo mv basilisco /usr/local/bin/
 sudo mv bsk /usr/local/bin/
 ```

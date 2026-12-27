@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: 'Entrada/salida'
-description: 'E/S en BASILISCO 0.8.1: mostrar, lectura por consola y funciones de archivos disponibles en el prototipo'
+description: 'E/S en BASILISCO 0.8.2: mostrar, lectura por consola y funciones de archivos disponibles en el prototipo'
 ---
 
 # Entrada/salida
@@ -33,7 +33,7 @@ El prototipo expone funciones de lectura:
 
 ## Archivos: API disponible en prototipo
 
-Nombres reales disponibles en 0.8.1 (prototipo):
+Nombres reales disponibles en 0.8.2 (prototipo):
 
 | Función | Uso típico | Notas |
 |---------|------------|-------|

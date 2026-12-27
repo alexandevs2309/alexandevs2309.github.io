@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: 'Sentencias'
-description: 'Sentencias de BASILISCO 0.8.1: condicionales, bucles, retorno, mostrar, bloques y control de errores.'
+description: 'Sentencias de BASILISCO 0.8.2: condicionales, bucles, retorno, mostrar, bloques y control de errores.'
 ---
 
 # Sentencias

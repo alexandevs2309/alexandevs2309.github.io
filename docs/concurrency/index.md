@@ -1,19 +1,19 @@
 ---
 sidebar_position: 1
 title: 'Concurrencia'
-description: 'Modelo de concurrencia de BASILISCO 0.8.1: tareas, canales FIFO, estado experimental y límites del subconjunto soportado'
+description: 'Modelo de concurrencia de BASILISCO 0.8.2: tareas, canales FIFO, estado experimental y límites del subconjunto soportado'
 ---
 
 # Concurrencia
 
 > **Estado:** Experimental (0.8.x, fase 10 aprobada)
 
-BASILISCO 0.8.1 incluye un modelo de concurrencia **CSP simplificado** basado en dos primitivas:
+BASILISCO 0.8.2 incluye un modelo de concurrencia **CSP simplificado** basado en dos primitivas:
 
 - **Tareas**: unidades de ejecución lanzadas con `iniciar_tarea` y esperadas con `esperar_tarea`.
 - **Canales FIFO**: comunicación entre tareas con `crear_canal`, `enviar`, `recibir` y `cerrar_canal`.
 
-El objetivo de este subconjunto es ofrecer coordinación básica y predecible. No es un runtime de concurrencia completo: en 0.8.1 faltaban cancelación y timeouts (next añade cancelación cooperativa, timeout en `recibir` y join explícito), y siguen faltando `select` y canales acotados configurables.
+El objetivo de este subconjunto es ofrecer coordinación básica y predecible. No es un runtime de concurrencia completo: en 0.8.2 faltaban cancelación y timeouts (next añade cancelación cooperativa, timeout en `recibir` y join explícito), y siguen faltando `select` y canales acotados configurables.
 
 ## Conceptos clave
 
@@ -87,9 +87,9 @@ mostrar esperar_tarea(productor)  # listo
 ## Compatibilidad de ejecución
 
 - **VM / Tree-Walk**: el subconjunto de concurrencia está definido para el runtime soportado (con paridad TW↔VM en lo soportado).
-- **Nativo / WASM**: rechazan concurrencia. No esperes que el mismo programa concurrente funcione en esos backends en 0.8.1.
+- **Nativo / WASM**: rechazan concurrencia. No esperes que el mismo programa concurrente funcione en esos backends en 0.8.2.
 
-## Limitaciones importantes (0.8.1)
+## Limitaciones importantes (0.8.2)
 
 - Sin cancelación forzosa de tareas (en next, `cancelar_tarea` solo marca; sin puntos de cancelación en bucles).
 - Sin timeout en `esperar_tarea`; el timeout de `recibir` solo existe en next.
@@ -105,7 +105,7 @@ Ver [Limitaciones de concurrencia](./limitations.md).
 - **Diseñar con cancelación forzosa**: no existe; `cancelar_tarea` (next) solo marca la tarea.
 - **Olvidar cerrar el canal**: el consumidor puede no tener una señal clara de fin.
 - **Usar concurrencia en nativo/WASM**: esos backends la rechazan.
-- **Asumir `select`**: no está disponible en 0.8.1.
+- **Asumir `select`**: no está disponible en 0.8.2.
 
 ## Resumen
 

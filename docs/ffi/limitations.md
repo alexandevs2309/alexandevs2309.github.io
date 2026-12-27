@@ -1,18 +1,18 @@
 ---
 sidebar_position: 4
 title: 'Limitaciones FFI'
-description: 'Limitaciones y errores E1070–E1082 de la FFI de BASILISCO 0.8.1: sin callbacks/structs/variadics/sandbox y rechazo en nativo/WASM'
+description: 'Limitaciones y errores E1070–E1082 de la FFI de BASILISCO 0.8.2: sin callbacks/structs/variadics/sandbox y rechazo en nativo/WASM'
 ---
 
 # Limitaciones FFI
 
 > **Estado:** Experimental — fuera de garantía
 
-La FFI de BASILISCO 0.8.1 es un puente C mínimo. Su valor es permitir llamadas simples a bibliotecas nativas; su límite es igualmente claro: no cubre casos avanzados de interoperabilidad ni ofrece aislamiento.
+La FFI de BASILISCO 0.8.2 es un puente C mínimo. Su valor es permitir llamadas simples a bibliotecas nativas; su límite es igualmente claro: no cubre casos avanzados de interoperabilidad ni ofrece aislamiento.
 
 ## Resumen rápido
 
-| Capacidad | Estado en 0.8.1 |
+| Capacidad | Estado en 0.8.2 |
 |---|---|
 | Cargar/llamar/descargar biblioteca C | Soportado (experimental) |
 | Tipos escalares (`entero`, `real`) y `texto` | Soportado |
@@ -62,13 +62,13 @@ La FFI ejecuta código nativo en el **mismo proceso** que el runtime.
 
 ## 6. Backends nativo/WASM rechazan FFI
 
-Los backends nativo y WASM no soportan FFI en 0.8.1. El rechazo está identificado por **BAS-7124**.
+Los backends nativo y WASM no soportan FFI en 0.8.2. El rechazo está identificado por **BAS-7124**.
 
 **Implicación:** si tu programa depende de FFI, no lo ejecutes/compiles en esas rutas.
 
 ## Errores FFI (E1070–E1082)
 
-Los errores de FFI están codificados en el rango **E1070–E1082**. La documentación de 0.8.1 los trata como un rango reservado para fallos de FFI.
+Los errores de FFI están codificados en el rango **E1070–E1082**. La documentación de 0.8.2 los trata como un rango reservado para fallos de FFI.
 
 Casos esperables (a alto nivel):
 

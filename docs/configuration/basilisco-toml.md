@@ -51,7 +51,7 @@ licencia = "Apache-2.0"
 repositorio = "https://github.com/usuario/mi_proyecto"
 ```
 
-> Los campos anteriores son los que aparecen documentados en el material de 0.8.1. Si tu flujo usa campos adicionales, valida que la versión instalada los acepte.
+> Los campos anteriores son los que aparecen documentados en el material de 0.8.2. Si tu flujo usa campos adicionales, valida que la versión instalada los acepte.
 
 ## Secciones y campos (lo que se conoce)
 
@@ -108,7 +108,7 @@ Buenas prácticas:
 
 ## Limitaciones importantes (TOML)
 
-BASILISCO 0.8.1 usa **parsers manuales de subconjunto TOML** para leer el manifiesto (hay dos parsers de subconjunto en el toolchain). Esto implica:
+BASILISCO 0.8.2 usa **parsers manuales de subconjunto TOML** para leer el manifiesto (hay dos parsers de subconjunto en el toolchain). Esto implica:
 
 - No se garantiza compatibilidad con **todas** las características avanzadas de TOML.
 - Es recomendable mantener el manifiesto simple y cercano a los ejemplos conocidos.

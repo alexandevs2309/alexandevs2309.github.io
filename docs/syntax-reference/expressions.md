@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: 'Expresiones'
-description: 'Expresiones en BASILISCO 0.8.1: literales, llamadas, indexación, acceso a campos, agrupación y composición.'
+description: 'Expresiones en BASILISCO 0.8.2: literales, llamadas, indexación, acceso a campos, agrupación y composición.'
 ---
 
 # Expresiones

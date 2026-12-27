@@ -1,14 +1,14 @@
 ---
 sidebar_position: 1
 title: 'Ejecución'
-description: 'Cómo ejecuta BASILISCO 0.8.1: pipeline real, VM por defecto, Tree-Walk de respaldo y backends experimentales nativo/WASM'
+description: 'Cómo ejecuta BASILISCO 0.8.2: pipeline real, VM por defecto, Tree-Walk de respaldo y backends experimentales nativo/WASM'
 ---
 
 # Ejecución
 
 > **Estado:** Estable (VM/Tree-Walk) · Experimental (nativo/WASM)
 
-Esta sección explica cómo se ejecuta un programa BASILISCO en 0.8.1, qué motores existen y qué garantías ofrece cada uno.
+Esta sección explica cómo se ejecuta un programa BASILISCO en 0.8.2, qué motores existen y qué garantías ofrece cada uno.
 
 ## Resumen rápido
 

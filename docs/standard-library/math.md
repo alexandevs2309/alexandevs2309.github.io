@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'Matemáticas y decimales'
-description: 'Modelo numérico de BASILISCO 0.8.1: entero, decimal exacto de escala 9 y real binario (f64), con ejemplos verificados'
+description: 'Modelo numérico de BASILISCO 0.8.2: entero, decimal exacto de escala 9 y real binario (f64), con ejemplos verificados'
 ---
 
 # Matemáticas y decimales
@@ -47,7 +47,7 @@ El prototipo expone funciones matemáticas nativas (builtins). Nombres según la
 | `piso(x)` | `piso(decimal|real)` | Redondeo hacia abajo. |
 | `techo(x)` | `techo(decimal|real)` | Redondeo hacia arriba. |
 
-> **Nota:** las firmas exactas y validaciones de tipo siguen el comportamiento del prototipo 0.8.1. Si un caso límite importa para tu programa, compruébalo con `basilisco analizar` y un ejemplo pequeño.
+> **Nota:** las firmas exactas y validaciones de tipo siguen el comportamiento del prototipo 0.8.2. Si un caso límite importa para tu programa, compruébalo con `basilisco analizar` y un ejemplo pequeño.
 
 ### Ejemplos
 
@@ -82,7 +82,7 @@ mostrar texto(n)
 
 - **`decimal` no es binario, pero `real` sí:** `0.1 + 0.2` (decimal) da `0.3` exacto; `0.1e0 + 0.2e0` (real) da `0.30000000000000004`.
 - **Modelo decimal, no matemática simbólica:** la precisión depende de la representación decimal escalada.
-- **Superficie matemática acotada:** no hay trigonometría, logaritmos ni funciones estadísticas integradas documentadas como stdlib en 0.8.1.
+- **Superficie matemática acotada:** no hay trigonometría, logaritmos ni funciones estadísticas integradas documentadas como stdlib en 0.8.2.
 - **Para C/libm:** si necesitas funciones de C, usa [FFI](./ffi.md) (experimental).
 
 ## Errores comunes

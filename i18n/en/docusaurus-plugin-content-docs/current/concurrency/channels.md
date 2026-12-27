@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: 'Channels'
-description: 'FIFO channels in BASILISCO 0.8.1: crear_canal, enviar, recibir, and cerrar_canal with idempotent close'
+description: 'FIFO channels in BASILISCO 0.8.2: crear_canal, enviar, recibir, and cerrar_canal with idempotent close'
 ---
 
 # Channels
@@ -95,7 +95,7 @@ mostrar recibir(c)  # 30
 mostrar esperar_tarea(t)  # done
 ```
 
-## What channels do not support in 0.8.1
+## What channels do not support in 0.8.2
 
 - **Configurable bounded channels**: no documented capacity/buffer configuration for this subset.
 - **`select`**: you can't multiplex waiting over multiple channels.
@@ -121,7 +121,7 @@ mostrar esperar_tarea(t)  # done
 - **Not closing the channel**: consumer may have no termination signal.
 - **Closing from multiple uncoordinated sites**: although idempotent, it makes reasoning harder.
 - **Assuming `select`**: it doesn't exist; structure flow with one channel or explicit coordination.
-- **Assuming a 0.8.1 timeout**: `recibir` has no timeout in the published version (next adds `recibir(canal, timeout_ms?)`).
+- **Assuming a 0.8.2 timeout**: `recibir` has no timeout in the published version (next adds `recibir(canal, timeout_ms?)`).
 - **Assuming configurable-capacity channels**: not available in this subset.
 
 ## See also

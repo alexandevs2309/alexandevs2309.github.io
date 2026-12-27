@@ -102,7 +102,7 @@ const STATUS_ROWS = [
     badge: 'badge-deprecated',
     badgeLabel: 'No certificado',
     title: 'Fuera de garantía',
-    text: 'Sin cancelación/timeout de tareas, FFI sin sandbox ni callbacks, sin registro público productivo por defecto y sin binarios macOS Intel / Windows ARM64 en 0.8.1.',
+    text: 'Sin cancelación forzosa de tareas, FFI sin sandbox ni callbacks/structs, sin registro público productivo por defecto y sin binarios macOS Intel / Windows ARM64 en 0.8.2.',
   },
 ];
 
@@ -117,7 +117,7 @@ const ROUTES = [
   {
     n: '02',
     title: 'Documentación',
-    text: 'Guía del lenguaje, referencia de sintaxis, tipos, runtime, concurrencia, FFI, CLI y solución de problemas — versionada (0.8.1 / next).',
+    text: 'Guía del lenguaje, referencia de sintaxis, tipos, runtime, concurrencia, FFI, CLI y solución de problemas — versionada (0.8.2 / next).',
     to: '/docs/intro',
     cta: 'Explorar la documentación',
   },
@@ -138,7 +138,7 @@ export default function Home(): React.JSX.Element {
     <MotionConfig reducedMotion="user">
       <Layout
         title="BASILISCO — Lenguaje de programación en español"
-        description="BASILISCO 0.8.1: lenguaje de programación en español, open source y en desarrollo. Escribe código claro, pruébalo rápido y usa herramientas reales.">
+        description="BASILISCO 0.8.2: lenguaje de programación en español, open source y en desarrollo. Escribe código claro, pruébalo rápido y usa herramientas reales.">
         <Head>
           <script type="application/ld+json">
             {JSON.stringify({
@@ -179,7 +179,7 @@ export default function Home(): React.JSX.Element {
                     defaultValue={docsLatest}
                     onChange={(e) => { window.location.href = e.target.value; }}
                     aria-label="Seleccionar versión de la documentación">
-                    <option value={docsLatest}>v0.8.1 (actual)</option>
+                    <option value={docsLatest}>v0.8.2 (actual)</option>
                     <option value={docsNext}>Next</option>
                   </select>
                 </label>

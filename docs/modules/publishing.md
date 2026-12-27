@@ -1,14 +1,14 @@
 ---
 sidebar_position: 5
 title: 'Publicación'
-description: 'Publicación de paquetes con publish/publicar en BASILISCO 0.8.1: estado experimental, firmas y alcance real del registro remoto'
+description: 'Publicación de paquetes con publish/publicar en BASILISCO 0.8.2: estado experimental, firmas y alcance real del registro remoto'
 ---
 
 # Publicación
 
 > **Estado:** Experimental (0.8.x)
 
-BASILISCO 0.8.1 incluye comandos de publicación en el toolchain (`publish` / `publicar`) y un flujo de registro remoto con paquetes BPK firmados. Sin embargo, el **servicio público productivo no está desplegado por defecto**. La verificación del registro remoto R6 se realizó en un **entorno aislado**.
+BASILISCO 0.8.2 incluye comandos de publicación en el toolchain (`publish` / `publicar`) y un flujo de registro remoto con paquetes BPK firmados. Sin embargo, el **servicio público productivo no está desplegado por defecto**. La verificación del registro remoto R6 se realizó en un **entorno aislado**.
 
 Esto significa que puedes aprender y preparar el flujo, pero no debes asumir que existe un registry público listo para uso general en producción.
 
@@ -70,7 +70,7 @@ Ver detalles en:
 
 ## Qué significa “experimental” aquí
 
-Experimental en 0.8.1 implica:
+Experimental en 0.8.2 implica:
 
 - el flujo existe y se ha verificado en condiciones controladas/aisladas;
 - puede cambiar en detalles operativos o de integración;
@@ -97,7 +97,7 @@ Experimental en 0.8.1 implica:
 - **No verificar la versión de CLI**: documentación y binario pueden diferir si usas otra build.
 - **Publicar sin lockfile coherente**: dificulta reproducir exactamente el estado del paquete.
 - **Ignorar la verificación criptográfica**: en remoto, la confianza depende de firma e integridad.
-- **Tratar el flujo remoto como estable**: para 0.8.1, el flujo local es la base estable.
+- **Tratar el flujo remoto como estable**: para 0.8.2, el flujo local es la base estable.
 
 ## Resumen
 

@@ -50,7 +50,7 @@ export default function CodeWindow({
         <span className="terminal-dot terminal-dot-minimize" />
         <span className="terminal-dot terminal-dot-maximize" />
         <span className="ml-3 text-caption font-mono text-basilisco-muted">{title}</span>
-        <span className="ml-auto version-badge">{'BASILISCO 0.8.1'}</span>
+        <span className="ml-auto version-badge">{'BASILISCO 0.8.2'}</span>
       </div>
       <div className="terminal-body overflow-x-auto">
         <pre className="m-0">

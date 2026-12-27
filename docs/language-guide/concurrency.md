@@ -1,12 +1,12 @@
 ---
 sidebar_position: 9
 title: 'Concurrencia'
-description: 'Tareas y canales FIFO en BASILISCO 0.8.1: modelo, API, patrones y limitaciones experimentales.'
+description: 'Tareas y canales FIFO en BASILISCO 0.8.2: modelo, API, patrones y limitaciones experimentales.'
 ---
 
 # Concurrencia
 
-BASILISCO 0.8.1 ofrece un modelo de concurrencia **experimental** basado en tareas ligeras y canales FIFO. Está pensado para coordinación por paso de mensajes.
+BASILISCO 0.8.2 ofrece un modelo de concurrencia **experimental** basado en tareas ligeras y canales FIFO. Está pensado para coordinación por paso de mensajes.
 
 > ⚠️ **Experimental en 0.8.x.** Paridad VM/Tree-Walk en el subconjunto soportado. Los backends nativo y WASM rechazan concurrencia.
 
@@ -115,7 +115,7 @@ sea canal = crear_canal()
 cerrar_canal(canal)
 ```
 
-Semántica importante (0.8.1):
+Semántica importante (0.8.2):
 
 - `cerrar_canal` es idempotente (cerrar dos veces no debería ser un problema).
 - Enviar a un canal cerrado es un error.
@@ -238,7 +238,7 @@ mientras verdadero {
 | Cierre de canal con receptor bloqueado | `recibir` puede quedar bloqueado | Usar centinela antes de cerrar / diseñar protocolo |
 | Sin prioridad de tareas | No hay scheduling por prioridad | Separar cargas fuera del runtime |
 
-En 0.8.1 no hay API certificada de cancelación ni timeout. En next (en desarrollo) llegan la cancelación cooperativa y el timeout de `recibir`: no las uses como si estuvieran en la versión publicada.
+En 0.8.2 no hay API certificada de cancelación ni timeout. En next (en desarrollo) llegan la cancelación cooperativa y el timeout de `recibir`: no las uses como si estuvieran en la versión publicada.
 
 ## Paridad entre motores
 

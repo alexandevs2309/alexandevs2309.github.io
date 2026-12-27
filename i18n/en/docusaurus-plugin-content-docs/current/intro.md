@@ -30,7 +30,7 @@ BASILISCO aims to offer a modern, clear programming experience in Spanish — no
 
 | Feature | Status | Details |
 |---------|--------|---------|
-| **Current version** | `0.8.1` | Published on crates.io and GitHub Releases |
+| **Current version** | `0.8.2` | Published on crates.io and GitHub Releases |
 | **Conformance profile** | `v0.4` | Bounded, verified subset (ADR-0015) |
 | **Primary execution** | VM (MIR) | Default; Tree-Walk as fallback (`--motor=arbol`) |
 | **Experimental backends** | Native / WASM | Limited coverage; reject FFI (BAS-7124) |
@@ -57,7 +57,7 @@ Features that evolve with variable coverage by area:
 - LSP, DAP, REPL, formatter, VS Code extension
 
 ### ❌ Not certified (Outside guarantee)
-- Task cancellation/timeout (in published 0.8.1; next adds limited forms)
+- Task cancellation/timeout (in published 0.8.2; next adds limited forms)
 - FFI with callbacks, C structs, variadics, opaque pointers, raw buffers, sandbox
 - Production public remote registry service (verified only in isolation)
 - macOS Intel, Windows ARM64 binaries (not certified)
@@ -74,7 +74,7 @@ cargo install basilisco
 
 # Verify installation
 basilisco --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 ```
 
 ```bsk

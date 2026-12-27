@@ -1,12 +1,12 @@
 ---
 sidebar_position: 8
 title: 'Atributos'
-description: 'Atributos y directivas en BASILISCO 0.8.1: sintaxis #![...] y #[...], usos conocidos y estado experimental.'
+description: 'Atributos y directivas en BASILISCO 0.8.2: sintaxis #![...] y #[...], usos conocidos y estado experimental.'
 ---
 
 # Atributos
 
-Los atributos son anotaciones que adjuntan metadatos o directivas al código. En BASILISCO 0.8.1 se usan principalmente en contextos experimentales y de control de perfil/motor.
+Los atributos son anotaciones que adjuntan metadatos o directivas al código. En BASILISCO 0.8.2 se usan principalmente en contextos experimentales y de control de perfil/motor.
 
 > **Estado:** Experimental (0.8.x). La cobertura varía por motor/backend. No asumas que un atributo es aceptado por todos los backends.
 
@@ -93,7 +93,7 @@ basilisco analizar archivo.bsk
 |------|----------|------------|
 | Atributo mal ubicado | No está justo antes del ítem | Mueve `#[...]` encima de la declaración |
 | Asumir soporte universal | Falla en nativo/WASM | Verifica con `basilisco analizar` |
-| Usar atributo desconocido | Error de compilación/análisis | Revisa la sintaxis y soporte de 0.8.1 |
+| Usar atributo desconocido | Error de compilación/análisis | Revisa la sintaxis y soporte de 0.8.2 |
 | Confundir `#![...]` con `#[...]` | Alcance incorrecto | `#![...]` es de archivo; `#[...]` es de ítem |
 
 ## Diagnóstico recomendado

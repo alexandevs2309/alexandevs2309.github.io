@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'Listas'
-description: 'Listas lista<T> en BASILISCO 0.8.1: creación, mutación, métodos comunes, iteración y estado experimental.'
+description: 'Listas lista<T> en BASILISCO 0.8.2: creación, mutación, métodos comunes, iteración y estado experimental.'
 ---
 
 # Listas

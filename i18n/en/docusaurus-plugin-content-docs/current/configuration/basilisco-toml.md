@@ -51,7 +51,7 @@ licencia = "Apache-2.0"
 repositorio = "https://github.com/user/mi_proyecto"
 ```
 
-> The fields above are the ones documented in 0.8.1 material. If your workflow uses additional fields, verify your installed version accepts them.
+> The fields above are the ones documented in 0.8.2 material. If your workflow uses additional fields, verify your installed version accepts them.
 
 ## Sections and fields (known)
 
@@ -108,7 +108,7 @@ Good practices:
 
 ## Important limitations (TOML)
 
-BASILISCO 0.8.1 uses **manual subset TOML parsers** to read the manifest (there are two subset parsers in the toolchain). This means:
+BASILISCO 0.8.2 uses **manual subset TOML parsers** to read the manifest (there are two subset parsers in the toolchain). This means:
 
 - Full compatibility with **all** advanced TOML features is not guaranteed.
 - Keep the manifest simple and close to known examples.

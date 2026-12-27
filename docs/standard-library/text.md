@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Texto'
-description: 'Texto UTF-8 en BASILISCO 0.8.1: literales, concatenación, conversión y funciones integradas de texto disponibles en el prototipo'
+description: 'Texto UTF-8 en BASILISCO 0.8.2: literales, concatenación, conversión y funciones integradas de texto disponibles en el prototipo'
 ---
 
 # Texto
 
 > **Estado:** Núcleo usable para texto básico; funciones integradas de texto disponibles en el prototipo 0.8.x.
 
-En BASILISCO, el texto se maneja como cadenas UTF-8. Además de literales y concatenación, el prototipo 0.8.1 expone funciones integradas para operaciones comunes.
+En BASILISCO, el texto se maneja como cadenas UTF-8. Además de literales y concatenación, el prototipo 0.8.2 expone funciones integradas para operaciones comunes.
 
 ## Básicos
 
@@ -25,7 +25,7 @@ mostrar "Hola, " + nombre
 mostrar "n=" + texto(42)
 ```
 
-## Funciones integradas de texto (prototipo 0.8.1)
+## Funciones integradas de texto (prototipo 0.8.2)
 
 Nombres reales expuestos por el prototipo (según `evaluador`/stdlib integrada):
 
@@ -49,7 +49,7 @@ Nombres reales expuestos por el prototipo (según `evaluador`/stdlib integrada):
 | `a_decimal(texto)` / `a_real(texto)` | `a_real("3.14")` | Texto a real/decimal. |
 | `texto(valor)` | `texto(3.14)` | Valor a texto. |
 
-> **Nota de precisión:** la tabla refleja nombres reales del prototipo 0.8.1. Algunas firmas/detalles de borde (por ejemplo valor de retorno de `posicion` cuando no encuentra) pueden variar; valida con un ejemplo pequeño en tu versión instalada.
+> **Nota de precisión:** la tabla refleja nombres reales del prototipo 0.8.2. Algunas firmas/detalles de borde (por ejemplo valor de retorno de `posicion` cuando no encuentra) pueden variar; valida con un ejemplo pequeño en tu versión instalada.
 
 ## Ejemplos
 

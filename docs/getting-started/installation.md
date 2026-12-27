@@ -8,7 +8,7 @@ description: 'Métodos de instalación de BASILISCO por plataforma'
 
 BASILISCO se distribuye como binarios precompilados para las principales plataformas, vía `cargo install` desde crates.io, y mediante scripts de instalación. Todos los métodos instalan los binarios `basilisco` y `bsk` (alias).
 
-## Versión actual: 0.8.1
+## Versión actual: 0.8.2
 
 Requiere **Rust 1.94+** para compilar desde fuente. Los binarios precompilados no requieren Rust.
 
@@ -34,7 +34,7 @@ Requiere **Rust 1.94+** para compilar desde fuente. Los binarios precompilados n
       <p className="m-0 text-basilisco-champagne font-semibold text-body-sm">Linux x86_64 (certificado — smoke test v0.8.0)</p>
       <p className="m-0 mt-1 font-mono text-caption text-basilisco-muted">.deb</p>
       <div className="mt-3">
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_amd64.deb" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .deb</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco_0.8.2_amd64.deb" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .deb</a>
       </div>
       <div className="mt-3">
         <p className="m-0 text-[10px] uppercase tracking-[0.14em] text-basilisco-muted font-mono">SHA-256</p>
@@ -46,7 +46,7 @@ Requiere **Rust 1.94+** para compilar desde fuente. Los binarios precompilados n
       <p className="m-0 text-basilisco-champagne font-semibold text-body-sm">Linux x86_64</p>
       <p className="m-0 mt-1 font-mono text-caption text-basilisco-muted">.tar.gz</p>
       <div className="mt-3">
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-linux-x86_64.tar.gz" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-linux-x86_64.tar.gz" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
       </div>
       <div className="mt-3">
         <p className="m-0 text-[10px] uppercase tracking-[0.14em] text-basilisco-muted font-mono">SHA-256</p>
@@ -58,8 +58,8 @@ Requiere **Rust 1.94+** para compilar desde fuente. Los binarios precompilados n
       <p className="m-0 text-basilisco-champagne font-semibold text-body-sm">Linux ARM64 (CI build, no certificado)</p>
       <p className="m-0 mt-1 font-mono text-caption text-basilisco-muted">.deb / .tar.gz</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco_0.8.1_arm64.deb" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .deb</a>
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-linux-arm64.tar.gz" className="btn-secondary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco_0.8.2_arm64.deb" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .deb</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-linux-arm64.tar.gz" className="btn-secondary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
       </div>
       <div className="mt-3">
         <p className="m-0 text-[10px] uppercase tracking-[0.14em] text-basilisco-muted font-mono">SHA-256 (.deb)</p>
@@ -77,10 +77,10 @@ Requiere **Rust 1.94+** para compilar desde fuente. Los binarios precompilados n
 
 ```bash
 # .deb (Debian/Ubuntu)
-sudo dpkg -i basilisco_0.8.1_amd64.deb
+sudo dpkg -i basilisco_0.8.2_amd64.deb
 
 # .tar.gz (cualquier distro)
-tar -xzf basilisco-0.8.1-linux-x86_64.tar.gz
+tar -xzf basilisco-0.8.2-linux-x86_64.tar.gz
 sudo mv basilisco /usr/local/bin/
 sudo mv bsk /usr/local/bin/
 ```
@@ -107,7 +107,7 @@ sudo mv bsk /usr/local/bin/
       <p className="m-0 mt-1 font-mono text-caption text-basilisco-muted">.tar.gz</p>
       <p className="m-0 mt-2 text-caption text-warning">No firmado ni notarizado: macOS puede bloquear la primera ejecución.</p>
       <div className="mt-3">
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-macos-arm64.tar.gz" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-macos-arm64.tar.gz" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .tar.gz</a>
       </div>
       <div className="mt-3">
         <p className="m-0 text-[10px] uppercase tracking-[0.14em] text-basilisco-muted font-mono">SHA-256</p>
@@ -151,7 +151,7 @@ xattr -d com.apple.quarantine bsk
       <p className="m-0 mt-1 font-mono text-caption text-basilisco-muted">.msi</p>
       <p className="m-0 mt-2 text-caption text-warning">No firmado: Windows SmartScreen puede mostrar una advertencia.</p>
       <div className="mt-3">
-        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.1/basilisco-0.8.1-windows-x64.msi" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .msi</a>
+        <a href="https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-windows-x86_64.msi" className="btn-primary !px-4 !py-2 inline-flex items-center gap-2" target="_blank" rel="noopener noreferrer">Descargar .msi</a>
       </div>
       <div className="mt-3">
         <p className="m-0 text-[10px] uppercase tracking-[0.14em] text-basilisco-muted font-mono">SHA-256</p>
@@ -190,10 +190,10 @@ cargo build --release
 
 ```bash
 basilisco --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 
 bsk --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 
 basilisco doctor
 # Diagnóstico: versión, rustc, cc, node, wasm target

@@ -13,7 +13,7 @@ description: 'Binaries, commands, and verified aliases'
 |--------|---------|
 | Binaries | `basilisco` and `bsk` (equivalent aliases) |
 | Repository | github.com/alexandevs2309/nexo — `prototipo/src/cli.rs` |
-| Version | 0.8.1 |
+| Version | 0.8.2 |
 | Exit codes | 0 ok · 1 execution/syntax · 2 usage/extension · 3 manifest/deps · 4 internal |
 
 ## Example / usage

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: 'Arreglos'
-description: 'Arreglos arreglo<T, N> en BASILISCO 0.8.1: tamaño fijo, indexación, mutabilidad y limitaciones experimentales.'
+description: 'Arreglos arreglo<T, N> en BASILISCO 0.8.2: tamaño fijo, indexación, mutabilidad y limitaciones experimentales.'
 ---
 
 # Arreglos

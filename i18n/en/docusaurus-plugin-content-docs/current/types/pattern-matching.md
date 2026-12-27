@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: 'Pattern matching'
-description: 'Pattern matching in BASILISCO 0.8.1 with coincidir/caso/defecto: patterns, destructuring, and experimental guards.'
+description: 'Pattern matching in BASILISCO 0.8.2 with coincidir/caso/defecto: patterns, destructuring, and experimental guards.'
 ---
 
 # Pattern matching

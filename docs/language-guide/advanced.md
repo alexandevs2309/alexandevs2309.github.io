@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: 'Avanzado'
-description: 'Características avanzadas de BASILISCO 0.8.1: structs, enums/ADTs, pattern matching, genéricos y traits (experimental).'
+description: 'Características avanzadas de BASILISCO 0.8.2: structs, enums/ADTs, pattern matching, genéricos y traits (experimental).'
 ---
 
 # Programación avanzada
@@ -290,7 +290,7 @@ Este patrón es útil, pero recuerda que depende de varias capacidades experimen
 - **Depender de sintaxis avanzada no soportada en tu motor**: valida con pruebas pequeñas.
 - **Confundir experimental con estable**: estas features pueden cambiar.
 
-## Estado actual (0.8.1)
+## Estado actual (0.8.2)
 
 | Característica | VM | Tree-Walk | Nativo | WASM |
 |----------------|----|-----------|--------|------|
@@ -306,7 +306,7 @@ Este patrón es útil, pero recuerda que depende de varias capacidades experimen
 
 ## Recomendación práctica
 
-Para 0.8.1:
+Para 0.8.2:
 
 - Usa el núcleo estable para lógica crítica.
 - Aísla features avanzadas en módulos experimentales.

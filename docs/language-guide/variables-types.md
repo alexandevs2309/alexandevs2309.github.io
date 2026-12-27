@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
 title: 'Variables y tipos'
-description: 'Declaración de variables, mutabilidad, inferencia, tipos primitivos, conversiones y reglas de tipado en BASILISCO 0.8.1.'
+description: 'Declaración de variables, mutabilidad, inferencia, tipos primitivos, conversiones y reglas de tipado en BASILISCO 0.8.2.'
 ---
 
 # Variables y tipos
 
-Esta página explica cómo declara BASILISCO las variables, cómo funciona la mutabilidad y qué tipos primitivos ofrece en 0.8.1.
+Esta página explica cómo declara BASILISCO las variables, cómo funciona la mutabilidad y qué tipos primitivos ofrece en 0.8.2.
 
 ## Declaración de variables
 
@@ -244,7 +244,7 @@ Mensajes y momento exacto de detección pueden variar según el motor/contexto, 
 
 ## Tipos compuestos (vista previa)
 
-BASILISCO 0.8.1 incluye tipos compuestos en estado experimental.
+BASILISCO 0.8.2 incluye tipos compuestos en estado experimental.
 
 ```bsk
 # Arreglo de tamaño fijo (experimental)

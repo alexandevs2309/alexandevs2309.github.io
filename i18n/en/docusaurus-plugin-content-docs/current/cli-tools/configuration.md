@@ -56,7 +56,7 @@ basilisco remove <package>          # remove dependency
 basilisco update                    # update dependencies
 ```
 
-> **Important:** BASILISCO 0.8.1's manifest parser supports a **TOML subset** (there are two manual subset parsers in the toolchain). Keep the file simple and close to known examples.
+> **Important:** BASILISCO 0.8.2's manifest parser supports a **TOML subset** (there are two manual subset parsers in the toolchain). Keep the file simple and close to known examples.
 
 ## 2) Lockfile (`basilisco.lock`)
 

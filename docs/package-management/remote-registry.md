@@ -8,7 +8,7 @@ description: 'Registro remoto R6 de BASILISCO: comandos, estado experimental ver
 
 > **Estado:** Experimental — verificado en aislamiento
 
-BASILISCO incluye un flujo de registro remoto (R6) para autenticación, namespaces y distribución de paquetes BPK. Este flujo ha sido verificado en un **entorno aislado**. **No** existe un servicio público productivo desplegado por defecto en 0.8.1.
+BASILISCO incluye un flujo de registro remoto (R6) para autenticación, namespaces y distribución de paquetes BPK. Este flujo ha sido verificado en un **entorno aislado**. **No** existe un servicio público productivo desplegado por defecto en 0.8.2.
 
 ## Conceptos clave
 

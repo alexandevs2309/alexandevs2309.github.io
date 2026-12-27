@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'basilisco doctor'
-description: 'Diagnóstico del entorno para BASILISCO 0.8.1: qué revisa, cómo interpretarlo y qué hacer según el resultado'
+description: 'Diagnóstico del entorno para BASILISCO 0.8.2: qué revisa, cómo interpretarlo y qué hacer según el resultado'
 ---
 
 # basilisco doctor
@@ -23,9 +23,9 @@ basilisco doctor
 
 No requiere un archivo `.bsk`. Puedes ejecutarlo en cualquier directorio.
 
-## Qué revisa (0.8.1)
+## Qué revisa (0.8.2)
 
-Según el comportamiento documentado de 0.8.1, `doctor` reporta:
+Según el comportamiento documentado de 0.8.2, `doctor` reporta:
 
 - versión de BASILISCO;
 - `rustc` (Rust compiler);
@@ -37,7 +37,7 @@ Según el comportamiento documentado de 0.8.1, `doctor` reporta:
 
 ```bash
 $ basilisco --version
-BASILISCO 0.8.1
+BASILISCO 0.8.2
 
 $ basilisco doctor
 # (la salida exacta depende de tu sistema)

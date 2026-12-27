@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
 title: 'Primeros pasos'
-description: 'Ruta recomendada para instalar BASILISCO 0.8.1, ejecutar tu primer programa y dejar el editor listo'
+description: 'Ruta recomendada para instalar BASILISCO 0.8.2, ejecutar tu primer programa y dejar el editor listo'
 ---
 
 # Primeros pasos
 
-Esta sección es el punto de entrada recomendado para empezar a usar BASILISCO 0.8.1. La idea es que puedas pasar de “no tengo nada instalado” a “ejecuté y validé un archivo `.bsk`” con el menor número de dudas posibles.
+Esta sección es el punto de entrada recomendado para empezar a usar BASILISCO 0.8.2. La idea es que puedas pasar de “no tengo nada instalado” a “ejecuté y validé un archivo `.bsk`” con el menor número de dudas posibles.
 
 ## Ruta recomendada
 
@@ -17,11 +17,11 @@ Sigue este orden si es tu primera vez:
 2. **[Primer programa](./first-program.md)**: crea un archivo `.bsk`, ejecútalo, analízalo y formátalo.
 3. **[Configuración del editor](./editor-setup.md)**: conecta VS Code o cualquier editor con soporte LSP.
 
-## Requisitos y realidades de 0.8.1
+## Requisitos y realidades de 0.8.2
 
 | Tema | Detalle |
 |------|---------|
-| Versión actual | BASILISCO 0.8.1 |
+| Versión actual | BASILISCO 0.8.2 |
 | Binarios | `basilisco` y `bsk` (alias equivalente) |
 | Extensión canónica | `.bsk` |
 | Extensión legada | `.nexo` (se acepta con advertencia) |

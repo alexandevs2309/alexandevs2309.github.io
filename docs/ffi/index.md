@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'FFI'
-description: 'Interfaz de funciones foráneas (FFI) de BASILISCO 0.8.1: llamadas a bibliotecas C con ABI C, tipos escalares y texto'
+description: 'Interfaz de funciones foráneas (FFI) de BASILISCO 0.8.2: llamadas a bibliotecas C con ABI C, tipos escalares y texto'
 ---
 
 # FFI
@@ -10,7 +10,7 @@ description: 'Interfaz de funciones foráneas (FFI) de BASILISCO 0.8.1: llamadas
 
 La FFI (Foreign Function Interface) de BASILISCO permite llamar funciones de bibliotecas compartidas C desde código `.bsk`. El puente usa la **ABI C** del sistema y soporta un subconjunto acotado: **escalares y texto**.
 
-La FFI es potente pero insegura por naturaleza: el código C se ejecuta en el **mismo proceso**, sin sandbox. En 0.8.1 debe usarse con criterio y solo con bibliotecas confiables.
+La FFI es potente pero insegura por naturaleza: el código C se ejecuta en el **mismo proceso**, sin sandbox. En 0.8.2 debe usarse con criterio y solo con bibliotecas confiables.
 
 ## Conceptos clave
 

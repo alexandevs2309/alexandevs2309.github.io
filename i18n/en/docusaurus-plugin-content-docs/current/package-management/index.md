@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'Package management'
-description: 'Dependency workflow in BASILISCO 0.8.1: stable local resolution, lockfile, and experimental remote install with cryptographic verification'
+description: 'Dependency workflow in BASILISCO 0.8.2: stable local resolution, lockfile, and experimental remote install with cryptographic verification'
 ---
 
 # Package management
@@ -13,7 +13,7 @@ Package management in BASILISCO covers two levels:
 - **Local (stable)**: resolution by project paths/directories (`paquetes/`, `vendor/`) with locking in `basilisco.lock`.
 - **Remote (experimental)**: install from a remote registry with Ed25519 + SHA-256 verification, validated in an isolated environment.
 
-For 0.8.1, treat the local flow as the working baseline and remote as a controlled experimental capability.
+For 0.8.2, treat the local flow as the working baseline and remote as a controlled experimental capability.
 
 ## Key concepts
 
@@ -117,7 +117,7 @@ basilisco search mates
 
 | Capability | Status | Notes |
 |---|---|---|
-| Local resolution by paths/`paquetes/`/`vendor/` | Stable | Recommended baseline in 0.8.1 |
+| Local resolution by paths/`paquetes/`/`vendor/` | Stable | Recommended baseline in 0.8.2 |
 | `basilisco.lock` | Stable | Version it with the project |
 | `add`/`remove`/`instalar`/`update` | Stable | Local flow |
 | `instalar-remoto` | Experimental | Verifies Ed25519 + SHA-256 |
@@ -127,7 +127,7 @@ basilisco search mates
 ## Good practices
 
 - Version `basilisco.toml` and `basilisco.lock` together.
-- Prefer local/path dependencies for reproducible flows in 0.8.1.
+- Prefer local/path dependencies for reproducible flows in 0.8.2.
 - Treat any remote integration as experimental and controlled.
 - Verify CLI help (`--help`) before automating remote commands.
 - Do not disable or skip signature/integrity verification in remote flows.

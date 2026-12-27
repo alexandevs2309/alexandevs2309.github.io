@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Tree-Walk Interpreter'
-description: 'Intérprete Tree-Walk de BASILISCO 0.8.1: fallback oficial, paridad semántica y uso para depuración'
+description: 'Intérprete Tree-Walk de BASILISCO 0.8.2: fallback oficial, paridad semántica y uso para depuración'
 ---
 
 # Tree-Walk Interpreter
 
 > **Estado:** Estable (perfil v0.4)
 
-El Tree-Walk Interpreter evalúa el AST directamente. En 0.8.1 es el **fallback oficial** cuando seleccionas `--motor=arbol` y sirve como referencia de paridad semántica.
+El Tree-Walk Interpreter evalúa el AST directamente. En 0.8.2 es el **fallback oficial** cuando seleccionas `--motor=arbol` y sirve como referencia de paridad semántica.
 
 ## Qué es
 

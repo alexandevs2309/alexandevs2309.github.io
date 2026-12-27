@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'Módulos y paquetes'
-description: 'Organización del código en módulos .bsk, visibilidad pública y relación con paquetes y lockfile en BASILISCO 0.8.1'
+description: 'Organización del código en módulos .bsk, visibilidad pública y relación con paquetes y lockfile en BASILISCO 0.8.2'
 ---
 
 # Módulos y paquetes
@@ -82,7 +82,7 @@ El comando `basilisco instalar` resuelve dependencias locales y escribe `basilis
 
 ## Limitaciones y estado
 
-- **Estable (perfil v0.4)**: módulos por archivo, `usar` con alias/selección, `publico`, resolución local y lockfile forman parte del núcleo estable descrito para 0.8.1.
+- **Estable (perfil v0.4)**: módulos por archivo, `usar` con alias/selección, `publico`, resolución local y lockfile forman parte del núcleo estable descrito para 0.8.2.
 - **Local primero**: la resolución documentada aquí se centra en rutas y dependencias locales (`paquetes/`, `vendor/`). El registro remoto existe como capacidad experimental del toolchain, pero **no** hay un servicio público productivo desplegado por defecto (ver [Publicación](./publishing.md)).
 - **Sin suposiciones de registro**: no asumas metadatos o comportamientos de un registro público que no estén disponibles en tu entorno.
 

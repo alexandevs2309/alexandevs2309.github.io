@@ -1,14 +1,14 @@
 ---
 sidebar_position: 4
 title: 'Synchronization'
-description: 'Synchronization patterns in BASILISCO 0.8.1 with tasks and FIFO channels: producer-consumer and explicit close'
+description: 'Synchronization patterns in BASILISCO 0.8.2 with tasks and FIFO channels: producer-consumer and explicit close'
 ---
 
 # Synchronization
 
 > **Status:** Experimental (0.8.x)
 
-In 0.8.1, synchronization is built with the available primitives: **tasks** and **FIFO channels**. There are no mutexes, semaphores, `select`, cancellation, or timeouts as part of the documented subset. The main pattern is **producer–consumer** with explicit channel close.
+In 0.8.2, synchronization is built with the available primitives: **tasks** and **FIFO channels**. There are no mutexes, semaphores, `select`, cancellation, or timeouts as part of the documented subset. The main pattern is **producer–consumer** with explicit channel close.
 
 ## Key concepts
 
@@ -102,7 +102,7 @@ FIFO order makes the sequence easy to reason about.
 4. **Don't assume timeout**: the current model provides none.
 5. **Don't assume multiplexing**: without `select`, avoid designs that depend on waiting on multiple channels at once.
 
-## What is not in 0.8.1
+## What is not in 0.8.2
 
 - `select` to wait on multiple channels/tasks.
 - Wait/receive timeouts.
@@ -123,7 +123,7 @@ If your design depends on this, simplify to the supported subset or avoid concur
 - **Not closing channel at the end**: leaves consumer without termination signal.
 - **Uncoordinated multiple closes**: close is idempotent, but design becomes confusing.
 - **Not waiting for task**: error propagation is lost.
-- **Designing as if `select` existed**: leads to flows that can't be expressed directly in 0.8.1.
+- **Designing as if `select` existed**: leads to flows that can't be expressed directly in 0.8.2.
 - **Deadlock by design**: without timeout/cancellation, a flow that never sends/closes can wait forever.
 
 ## See also

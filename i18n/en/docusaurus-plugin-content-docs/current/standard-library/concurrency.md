@@ -1,14 +1,14 @@
 ---
 sidebar_position: 6
 title: 'Concurrency (stdlib)'
-description: 'BASILISCO 0.8.1 concurrency primitives: tasks, FIFO channels, examples, limitations, and common mistakes'
+description: 'BASILISCO 0.8.2 concurrency primitives: tasks, FIFO channels, examples, limitations, and common mistakes'
 ---
 
 # Concurrency (stdlib)
 
 > **Status:** Experimental (0.8.x, phase 10 approved). Not part of the stable v0.4 profile.
 
-BASILISCO 0.8.1 exposes concurrency based on **tasks** and **FIFO channels**. The model is designed for message-passing communication. Documented parity focuses on the subset supported by VM and Tree-Walk.
+BASILISCO 0.8.2 exposes concurrency based on **tasks** and **FIFO channels**. The model is designed for message-passing communication. Documented parity focuses on the subset supported by VM and Tree-Walk.
 
 ## Available primitives
 
@@ -113,7 +113,7 @@ para cada _ en 1..=5 {
 - **No forced cancellation** (`cancelar_tarea` in next only marks the task; no cancellation points in user loops).
 - **Timeout only on `recibir`** and only in next (`recibir(canal, timeout_ms?)`); `esperar_tarea` still has none.
 - **No multiplexing** (`select`).
-- **No support in native/WASM backends** (concurrency is intended for VM/Tree-Walk in 0.8.1).
+- **No support in native/WASM backends** (concurrency is intended for VM/Tree-Walk in 0.8.2).
 - **Not v0.4 profile:** behavior may change.
 - **Deadlock risk:** waiting/receiving can block if the other side never sends/closes as expected.
 

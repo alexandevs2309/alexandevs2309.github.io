@@ -1,14 +1,14 @@
 ---
 sidebar_position: 7
 title: 'FFI (stdlib)'
-description: 'Puente FFI C en BASILISCO 0.8.1: cargar_ffi, llamar_ffi, descargar_ffi, tipos soportados, errores E1070-E1082 y limitaciones'
+description: 'Puente FFI C en BASILISCO 0.8.2: cargar_ffi, llamar_ffi, descargar_ffi, tipos soportados, errores E1070-E1082 y limitaciones'
 ---
 
 # FFI (stdlib)
 
 > **Estado:** Experimental (0.8.x, fase 11 aprobada). Fuera de garantía.
 
-La FFI (Foreign Function Interface) de BASILISCO permite cargar bibliotecas C compartidas y llamar funciones desde código BASILISCO. En 0.8.1 la superficie es deliberadamente pequeña: escalares y texto, sin callbacks ni estructuras C.
+La FFI (Foreign Function Interface) de BASILISCO permite cargar bibliotecas C compartidas y llamar funciones desde código BASILISCO. En 0.8.2 la superficie es deliberadamente pequeña: escalares y texto, sin callbacks ni estructuras C.
 
 ## API disponible
 
@@ -138,7 +138,7 @@ intentar {
 - **Sin punteros opacos gestionados por el usuario como objetos de alto nivel** (solo pasar/recibir).
 - **Sin buffers crudos gestionados.**
 - **Sin sandbox:** la FFI tiene acceso al proceso.
-- **Registro por contexto (next):** cada contexto de ejecución (tarea) tiene su propio espacio de ids de biblioteca, propagado a tareas hijas; fuera de un contexto gestionado se usa el registro global como fallback. En 0.8.1 el registro era global por proceso.
+- **Registro por contexto (next):** cada contexto de ejecución (tarea) tiene su propio espacio de ids de biblioteca, propagado a tareas hijas; fuera de un contexto gestionado se usa el registro global como fallback. En 0.8.2 el registro era global por proceso.
 - **Backends nativo/WASM rechazan FFI** (BAS-7124).
 
 ## Compatibilidad por motor/backend
@@ -156,7 +156,7 @@ intentar {
 - **Símbolo no encontrado (E1071):** nombre de función mal escrito o no exportado.
 - **Firma/tipos incorrectos (E1072/E1073/E1076):** la lista de argumentos o el tipo de retorno no coincide con la función C.
 - **Handle inválido (E1075):** usar un handle después de `descargar_ffi`.
-- **Usar FFI en nativo/WASM (BAS-7124/E1082 según contexto):** estos backends la rechazan por diseño en 0.8.1.
+- **Usar FFI en nativo/WASM (BAS-7124/E1082 según contexto):** estos backends la rechazan por diseño en 0.8.2.
 - **Olvidar descargar:** fuga de recursos; usa `descargar_ffi` al terminar.
 
 ## Notas prácticas

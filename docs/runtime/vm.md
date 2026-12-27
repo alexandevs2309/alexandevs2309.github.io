@@ -1,14 +1,14 @@
 ---
 sidebar_position: 2
 title: 'VM (MIR)'
-description: 'VM basada en MIR: motor por defecto de BASILISCO 0.8.1, verificación, límites de ejecución y uso práctico'
+description: 'VM basada en MIR: motor por defecto de BASILISCO 0.8.2, verificación, límites de ejecución y uso práctico'
 ---
 
 # VM (MIR)
 
 > **Estado:** Estable (perfil v0.4)
 
-La VM de BASILISCO ejecuta código **MIR** (Mid-level IR) con un grafo de flujo de control (CFG) verificado. Es el **motor por defecto** en 0.8.1.
+La VM de BASILISCO ejecuta código **MIR** (Mid-level IR) con un grafo de flujo de control (CFG) verificado. Es el **motor por defecto** en 0.8.2.
 
 ## Qué es y por qué es el motor por defecto
 
@@ -62,7 +62,7 @@ basilisco run --motor=vm ejemplo.bsk
 ## Cuándo elegir VM
 
 - Ejecución normal de programas.
-- Validación del comportamiento esperado de 0.8.1.
+- Validación del comportamiento esperado de 0.8.2.
 - Comparación base frente a Tree-Walk.
 
 ## Limitaciones

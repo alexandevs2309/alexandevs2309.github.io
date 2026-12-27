@@ -1,21 +1,21 @@
 ---
 sidebar_position: 2
 title: 'Tareas'
-description: 'Creación y espera de tareas en BASILISCO 0.8.1 con iniciar_tarea y esperar_tarea, incluyendo propagación de errores'
+description: 'Creación y espera de tareas en BASILISCO 0.8.2 con iniciar_tarea y esperar_tarea, incluyendo propagación de errores'
 ---
 
 # Tareas
 
 > **Estado:** Experimental (0.8.x)
 
-Una tarea es una ejecución en segundo plano de una función. En BASILISCO 0.8.1 se crean con `iniciar_tarea` y se sincronizan con `esperar_tarea`.
+Una tarea es una ejecución en segundo plano de una función. En BASILISCO 0.8.2 se crean con `iniciar_tarea` y se sincronizan con `esperar_tarea`.
 
 ## Conceptos clave
 
 - **`iniciar_tarea(funcion)`**: inicia la ejecución de una función como tarea.
 - **`esperar_tarea(tarea)`**: bloquea hasta obtener el resultado de la tarea.
 - **Propagación de errores**: si la tarea falla, el error se propaga al esperar.
-- **Cancelación cooperativa (next)**: `cancelar_tarea(tarea)` marca la tarea; no mata el hilo ni hay puntos de cancelación en bucles. En 0.8.1 no existe.
+- **Cancelación cooperativa (next)**: `cancelar_tarea(tarea)` marca la tarea; no mata el hilo ni hay puntos de cancelación en bucles. En 0.8.2 no existe.
 - **Sin timeout en `esperar_tarea`**: sigue sin aceptar timeout (el timeout de `recibir` es de canales).
 
 ## Crear una tarea

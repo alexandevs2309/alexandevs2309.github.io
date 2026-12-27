@@ -6,7 +6,7 @@ description: 'Referencia de configuración del editor para BASILISCO: ajustes de
 
 # Configuración del editor
 
-Esta página es la referencia de configuración del editor para BASILISCO 0.8.1. Si buscas una guía paso a paso para empezar, mira también [Configuración del editor (Primeros pasos)](../getting-started/editor-setup.md).
+Esta página es la referencia de configuración del editor para BASILISCO 0.8.2. Si buscas una guía paso a paso para empezar, mira también [Configuración del editor (Primeros pasos)](../getting-started/editor-setup.md).
 
 ## VS Code (extensión oficial)
 
@@ -124,7 +124,7 @@ Ejemplo de configuración:
 | `program` | Archivo a depurar (normalmente el archivo actual) |
 | `cwd` | Directorio de trabajo |
 
-> **Estado 0.8.1:** LSP y DAP son experimentales. Si la depuración falla, confirma primero que `basilisco run` y `basilisco analizar` funcionan en terminal.
+> **Estado 0.8.2:** LSP y DAP son experimentales. Si la depuración falla, confirma primero que `basilisco run` y `basilisco analizar` funcionan en terminal.
 
 ## Comprobaciones de diagnóstico
 

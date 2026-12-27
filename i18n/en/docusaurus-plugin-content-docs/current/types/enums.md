@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: 'Enums and ADTs'
-description: 'Enums and algebraic data types in BASILISCO 0.8.1: variants, associated data, and use with coincidir.'
+description: 'Enums and algebraic data types in BASILISCO 0.8.2: variants, associated data, and use with coincidir.'
 ---
 
 # Enums and ADTs

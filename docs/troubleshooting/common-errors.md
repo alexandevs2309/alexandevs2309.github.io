@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: 'Errores frecuentes'
-description: 'Errores comunes en BASILISCO 0.8.1 con síntomas, causas probables y soluciones paso a paso'
+description: 'Errores comunes en BASILISCO 0.8.2 con síntomas, causas probables y soluciones paso a paso'
 ---
 
 # Errores frecuentes
 
-Esta página reúne fallos típicos al instalar, ejecutar o configurar BASILISCO 0.8.1. Cada caso incluye síntomas, causa probable y una solución concreta.
+Esta página reúne fallos típicos al instalar, ejecutar o configurar BASILISCO 0.8.2. Cada caso incluye síntomas, causa probable y una solución concreta.
 
 ## 1) "command not found: basilisco" (o `bsk`)
 

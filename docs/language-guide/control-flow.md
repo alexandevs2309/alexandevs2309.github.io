@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'Control de flujo'
-description: 'Condicionales, bucles, retorno y construcciones de control en BASILISCO 0.8.1, con estado estable/experimental.'
+description: 'Condicionales, bucles, retorno y construcciones de control en BASILISCO 0.8.2, con estado estable/experimental.'
 ---
 
 # Control de flujo
@@ -10,7 +10,7 @@ Esta página describe cómo controlar la ejecución de un programa en BASILISCO:
 
 ## Resumen rápido
 
-| Construcción | Uso | Estado 0.8.1 |
+| Construcción | Uso | Estado 0.8.2 |
 |--------------|-----|--------------|
 | `si` / `sino` / `sino si` | Ejecutar por condición | ✅ Estable |
 | `mientras` | Repetir mientras una condición sea verdadera | ✅ Estable |
@@ -139,7 +139,7 @@ funcion contiene_cero(valores: lista<entero>) -> booleano {
 }
 ```
 
-> **Nota:** El ejemplo anterior usa listas e indexación, que son experimentales en 0.8.1. Para lógica de núcleo estable, prefiere estructuras y patrones soportados por tu objetivo de perfil.
+> **Nota:** El ejemplo anterior usa listas e indexación, que son experimentales en 0.8.2. Para lógica de núcleo estable, prefiere estructuras y patrones soportados por tu objetivo de perfil.
 
 ### Evitar bucles infinitos
 
@@ -185,7 +185,7 @@ para cada i, fruta en frutas {
 
 Notas:
 
-- `para cada` es **experimental** en 0.8.1.
+- `para cada` es **experimental** en 0.8.2.
 - La disponibilidad de la forma con índice puede variar por motor; en VM es donde hay mayor cobertura.
 - Prefiere `mientras` cuando necesites máxima compatibilidad con el perfil estable.
 
@@ -207,7 +207,7 @@ para cada i en 0..5 {
 
 Consideraciones:
 
-- Los rangos están marcados como experimentales en 0.8.1.
+- Los rangos están marcados como experimentales en 0.8.2.
 - Úsalos con `para cada` cuando tu objetivo sea la VM y aceptes el estado experimental.
 - Para código estrictamente estable, usa `mientras` con contador.
 
@@ -243,7 +243,7 @@ para cada i en 1..=5 {
 
 Notas:
 
-- Ambas son experimentales en 0.8.1.
+- Ambas son experimentales en 0.8.2.
 - En bucles anidados, afectan al bucle más interno.
 
 ## `coincidir` (pattern matching, experimental)
@@ -312,7 +312,7 @@ intentar {
 
 Notas:
 
-- Esta construcción es experimental en 0.8.1.
+- Esta construcción es experimental en 0.8.2.
 - La forma exacta del objeto de error y la cobertura por motor se detallan en [Manejo de errores](./error-handling.md).
 - Usa `intentar/rescatar` en bordes (E/S, FFI, parsing), no como control de flujo normal.
 

@@ -1,14 +1,14 @@
 ---
 sidebar_position: 4
 title: 'Backend nativo'
-description: 'Backend nativo experimental de BASILISCO 0.8.1: build/compilar, cobertura limitada, rechazo de FFI (BAS-7124) y uso práctico'
+description: 'Backend nativo experimental de BASILISCO 0.8.2: build/compilar, cobertura limitada, rechazo de FFI (BAS-7124) y uso práctico'
 ---
 
 # Backend nativo
 
 > **Estado:** Experimental (0.8.x)
 
-El backend nativo compila programas BASILISCO a un binario nativo. En 0.8.1 tiene **cobertura limitada** y no debe asumirse como equivalente completo a la VM/Tree-Walk.
+El backend nativo compila programas BASILISCO a un binario nativo. En 0.8.2 tiene **cobertura limitada** y no debe asumirse como equivalente completo a la VM/Tree-Walk.
 
 ## Qué hace
 

@@ -109,7 +109,7 @@ export default function Playground(): React.JSX.Element {
   return (
     <Layout
       title="Playground BASILISCO"
-      description="Editor de ejemplos reales de BASILISCO 0.8.1. Ejecución real del CLI BASILISCO en el navegador, sin resultados simulados.">
+      description="Editor de ejemplos reales de BASILISCO 0.8.2. Ejecución real del CLI BASILISCO en el navegador, sin resultados simulados.">
       <main className="container py-10 md:py-14">
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Playground</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-3">Editor de ejemplos</h1>

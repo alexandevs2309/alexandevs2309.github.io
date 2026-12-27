@@ -1,16 +1,16 @@
 ---
 sidebar_position: 5
 title: 'Colecciones (stdlib)'
-description: 'Uso práctico de colecciones en BASILISCO 0.8.1: relación con lista/arreglo, iteración, ejemplos reales y limitaciones'
+description: 'Uso práctico de colecciones en BASILISCO 0.8.2: relación con lista/arreglo, iteración, ejemplos reales y limitaciones'
 ---
 
 # Colecciones (stdlib)
 
 > **Estado:** Experimental (0.8.x)
 
-En BASILISCO 0.8.1, el soporte de "colecciones" está principalmente ligado a las características del lenguaje para `lista<T>` y `arreglo<T, N>`, más la iteración con `para cada`. Esta página describe ese estado real sin asumir una biblioteca de colecciones amplia al estilo de otros lenguajes.
+En BASILISCO 0.8.2, el soporte de "colecciones" está principalmente ligado a las características del lenguaje para `lista<T>` y `arreglo<T, N>`, más la iteración con `para cada`. Esta página describe ese estado real sin asumir una biblioteca de colecciones amplia al estilo de otros lenguajes.
 
-## ¿Qué hay realmente en 0.8.1?
+## ¿Qué hay realmente en 0.8.2?
 
 - Tipos de colección del lenguaje: `lista<T>` y `arreglo<T, N>` (documentados como experimentales en la guía del lenguaje).
 - Iteración con `para cada`.
@@ -35,7 +35,7 @@ mostrar total   # 3
 
 ## Listas y arreglos (estado documentado)
 
-La guía del lenguaje de 0.8.1 documenta listas y arreglos como experimentales. Ejemplos típicos:
+La guía del lenguaje de 0.8.2 documenta listas y arreglos como experimentales. Ejemplos típicos:
 
 ```bsk
 # Arreglo de tamaño fijo (experimental)
@@ -90,7 +90,7 @@ mostrar suma   # 10
 
 ## Limitaciones
 
-- **Experimental:** `lista<T>` y `arreglo<T, N>` están marcados como experimentales en 0.8.1.
+- **Experimental:** `lista<T>` y `arreglo<T, N>` están marcados como experimentales en 0.8.2.
 - **Paridad incompleta posible:** no asumas el mismo soporte en todos los motores/backends.
 - **Stdlib mínima:** no hay una librería de colecciones separada y grande documentada; la funcionalidad depende del lenguaje.
 - **Métodos avanzados pueden variar:** métodos funcionales o utilidades extra deben considerarse no garantizados salvo documentación explícita.

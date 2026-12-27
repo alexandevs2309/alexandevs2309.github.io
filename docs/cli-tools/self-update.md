@@ -6,7 +6,7 @@ description: 'Actualización del binario de BASILISCO con verificación Ed25519 
 
 # self-update
 
-`self-update` (o `selfupdate`) es el comando para actualizar el binario de BASILISCO desde el propio CLI. En 0.8.1 se considera **experimental**, pero incorpora verificaciones de seguridad importantes.
+`self-update` (o `selfupdate`) es el comando para actualizar el binario de BASILISCO desde el propio CLI. En 0.8.2 se considera **experimental**, pero incorpora verificaciones de seguridad importantes.
 
 ## Uso
 
@@ -20,7 +20,7 @@ Alias/variante:
 basilisco selfupdate
 ```
 
-## Qué hace (según el diseño de 0.8.1)
+## Qué hace (según el diseño de 0.8.2)
 
 El flujo de `self-update` está diseñado para:
 
@@ -86,12 +86,12 @@ Usa la instalación manual (descarga desde Releases) si:
 **Linux (.deb):**
 ```bash
 # Descarga el .deb de la release y luego instala
-sudo dpkg -i basilisco_0.8.1_amd64.deb
+sudo dpkg -i basilisco_0.8.2_amd64.deb
 ```
 
 **Linux (.tar.gz):**
 ```bash
-tar -xzf basilisco-0.8.1-linux-x86_64.tar.gz
+tar -xzf basilisco-0.8.2-linux-x86_64.tar.gz
 sudo mv basilisco /usr/local/bin/
 sudo mv bsk /usr/local/bin/
 ```

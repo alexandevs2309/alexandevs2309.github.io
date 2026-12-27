@@ -75,7 +75,7 @@ Indica que la firma no valida el artefacto. Causas típicas:
 - En equipos/CI, registra los fallos de verificación como incidentes de seguridad potenciales.
 - Prefiere el flujo local estable cuando no necesites distribución remota.
 
-## Alcance en 0.8.1
+## Alcance en 0.8.2
 
 - La verificación criptográfica es parte del flujo remoto experimental.
 - El ecosistema de registro remoto (R6) fue verificado en entorno aislado.
@@ -94,7 +94,7 @@ Esto hace que la verificación sea especialmente importante: no asumas confianza
 - **Confundir integridad con seguridad total**: SHA-256 confirma que no cambió; no prueba que el código sea benigno.
 - **Confiar solo en la URL**: la URL puede ser incorrecta o comprometida; por eso existe la verificación.
 - **Continuar tras un fallo**: cualquier fallo de verificación debe abortar el flujo.
-- **Asumir que el entorno remoto está “en producción”**: en 0.8.1 el estado documentado es experimental/verificado en aislamiento.
+- **Asumir que el entorno remoto está “en producción”**: en 0.8.2 el estado documentado es experimental/verificado en aislamiento.
 
 ## Ver también
 

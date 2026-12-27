@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
 title: 'CLI y herramientas'
-description: 'Visión general del CLI de BASILISCO 0.8.1: binarios, comandos principales, flujo de trabajo y diagnóstico'
+description: 'Visión general del CLI de BASILISCO 0.8.2: binarios, comandos principales, flujo de trabajo y diagnóstico'
 ---
 
 # CLI y herramientas
 
-BASILISCO se usa principalmente desde su CLI. En 0.8.1 hay dos binarios equivalentes: `basilisco` y `bsk`. Ambos ejecutan el mismo toolchain y aceptan los mismos subcomandos.
+BASILISCO se usa principalmente desde su CLI. En 0.8.2 hay dos binarios equivalentes: `basilisco` y `bsk`. Ambos ejecutan el mismo toolchain y aceptan los mismos subcomandos.
 
 ## Binarios
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: 'Declarations'
-description: 'BASILISCO 0.8.1 declarations: variables, constants, functions, types, traits, and visibility.'
+description: 'BASILISCO 0.8.2 declarations: variables, constants, functions, types, traits, and visibility.'
 ---
 
 # Declarations
@@ -128,7 +128,7 @@ publico funcion api() -> texto {
   retornar "ok"
 }
 
-publico const VERSION = "0.8.1"
+publico const VERSION = "0.8.2"
 ```
 
 Symbols not marked as `publico` are internal to the module by default.

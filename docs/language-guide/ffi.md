@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: 'FFI (Interoperabilidad C)'
-description: 'FFI de BASILISCO 0.8.1: puente ABI C para llamar funciones nativas con escalares y texto, con limitaciones de seguridad.'
+description: 'FFI de BASILISCO 0.8.2: puente ABI C para llamar funciones nativas con escalares y texto, con limitaciones de seguridad.'
 ---
 
 # FFI — Interoperabilidad con C
@@ -12,7 +12,7 @@ La FFI (Foreign Function Interface) permite llamar funciones de bibliotecas nati
 
 ## ¿Qué permite (y qué no)?
 
-### Soportado (subconjunto 0.8.1)
+### Soportado (subconjunto 0.8.2)
 
 - Cargar una biblioteca compartida (`.so`, `.dll`, `.dylib`).
 - Llamar funciones C con firma compatible.

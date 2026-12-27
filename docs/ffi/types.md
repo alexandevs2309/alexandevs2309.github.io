@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Tipos FFI'
-description: 'Mapeo de tipos entre BASILISCO y C en la FFI 0.8.1: entero, real y texto; qué tipos quedan fuera'
+description: 'Mapeo de tipos entre BASILISCO y C en la FFI 0.8.2: entero, real y texto; qué tipos quedan fuera'
 ---
 
 # Tipos FFI
 
 > **Estado:** Experimental (0.8.x)
 
-En BASILISCO 0.8.1, la FFI soporta un subconjunto pequeño de tipos para cruzar la frontera con C: **enteros**, **reales** y **texto**. Esta restricción es intencional: simplifica el contrato ABI y evita casos peligrosos o ambiguos.
+En BASILISCO 0.8.2, la FFI soporta un subconjunto pequeño de tipos para cruzar la frontera con C: **enteros**, **reales** y **texto**. Esta restricción es intencional: simplifica el contrato ABI y evita casos peligrosos o ambiguos.
 
 ## Mapeo soportado
 
@@ -57,7 +57,7 @@ Esto es adecuado para APIs C que reciben `const char*` o equivalente.
 
 ## Tipos no soportados
 
-Los siguientes tipos/casos quedan fuera en 0.8.1:
+Los siguientes tipos/casos quedan fuera en 0.8.2:
 
 - **Structs** (por valor o por puntero con layout gestionado por el usuario)
 - **Callbacks** (funciones BASILISCO pasadas como puntero a función C)
@@ -92,7 +92,7 @@ Usa `basilisco analizar` y prueba con valores conocidos.
 
 ## Limitaciones y estado
 
-- **Solo escalares y texto** en 0.8.1.
+- **Solo escalares y texto** en 0.8.2.
 - **Sin conversión automática compleja** más allá del mapeo soportado.
 - **Sin gestión manual de memoria nativa** expuesta por este subconjunto.
 

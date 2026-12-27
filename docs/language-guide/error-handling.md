@@ -1,12 +1,12 @@
 ---
 sidebar_position: 8
 title: 'Manejo de errores'
-description: 'Errores en BASILISCO 0.8.1: error, intentar/rescatar, propagación, patrones y limitaciones experimentales.'
+description: 'Errores en BASILISCO 0.8.2: error, intentar/rescatar, propagación, patrones y limitaciones experimentales.'
 ---
 
 # Manejo de errores
 
-BASILISCO 0.8.1 distingue entre errores detectables antes de ejecutar (compilación/análisis) y errores que ocurren durante la ejecución. El manejo estructurado con `intentar`/`rescatar` es **experimental**.
+BASILISCO 0.8.2 distingue entre errores detectables antes de ejecutar (compilación/análisis) y errores que ocurren durante la ejecución. El manejo estructurado con `intentar`/`rescatar` es **experimental**.
 
 > ⚠️ **Experimental en 0.8.x.** La cobertura de `intentar`/`rescatar`, `finalmente` y la forma detallada del objeto de error varía entre motores. La VM es la referencia principal.
 

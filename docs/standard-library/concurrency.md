@@ -1,14 +1,14 @@
 ---
 sidebar_position: 6
 title: 'Concurrencia (stdlib)'
-description: 'Primitivas de concurrencia en BASILISCO 0.8.1: tareas, canales FIFO, ejemplos, limitaciones y errores comunes'
+description: 'Primitivas de concurrencia en BASILISCO 0.8.2: tareas, canales FIFO, ejemplos, limitaciones y errores comunes'
 ---
 
 # Concurrencia (stdlib)
 
 > **Estado:** Experimental (0.8.x, fase 10 aprobada). No forma parte del perfil estable v0.4.
 
-BASILISCO 0.8.1 expone concurrencia basada en **tareas** y **canales FIFO**. El modelo está pensado para comunicación por paso de mensajes. La paridad documentada se enfoca en el subconjunto soportado por VM y Tree-Walk.
+BASILISCO 0.8.2 expone concurrencia basada en **tareas** y **canales FIFO**. El modelo está pensado para comunicación por paso de mensajes. La paridad documentada se enfoca en el subconjunto soportado por VM y Tree-Walk.
 
 ## Primitivas disponibles
 
@@ -115,7 +115,7 @@ para cada _ en 1..=5 {
 - **Sin cancelación forzosa** (`cancelar_tarea` en next solo marca; sin puntos de cancelación en bucles).
 - **Timeout solo en `recibir`** y solo en next (`recibir(canal, timeout_ms?)`); `esperar_tarea` sigue sin timeout.
 - **Sin multiplexado** (`select`).
-- **Sin soporte en backends nativo/WASM** (la concurrencia está pensada para VM/Tree-Walk en 0.8.1).
+- **Sin soporte en backends nativo/WASM** (la concurrencia está pensada para VM/Tree-Walk en 0.8.2).
 - **No es perfil v0.4:** comportamiento sujeto a cambios.
 - **Riesgo de bloqueo:** esperar/recibir puede bloquear si la otra parte nunca envía/cierra según lo esperado.
 

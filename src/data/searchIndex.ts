@@ -317,7 +317,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "Biblioteca estándar",
     "url": "/docs/standard-library",
-    "desc": "Resumen honesto de la stdlib de BASILISCO 0.8.1",
+    "desc": "Resumen honesto de la stdlib de BASILISCO 0.8.2",
     "section": "docs"
   },
   {
@@ -467,13 +467,13 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "Introducción",
     "url": "/learn/introduccion",
-    "desc": "Entender qué es BASILISCO, su estado real (0.8.1, línea 0.x) y su arquitectura (VM + Tree-Walk).",
+    "desc": "Entender qué es BASILISCO, su estado real (0.8.2, línea 0.x) y su arquitectura (VM + Tree-Walk).",
     "section": "learn"
   },
   {
     "title": "Instalación",
     "url": "/learn/instalacion",
-    "desc": "Instalar BASILISCO 0.8.1 en Linux, macOS o Windows y verificarlo con `doctor`.",
+    "desc": "Instalar BASILISCO 0.8.2 en Linux, macOS o Windows y verificarlo con `doctor`.",
     "section": "learn"
   },
   {
@@ -551,7 +551,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "Aprende BASILISCO",
     "url": "/learn/intro",
-    "desc": "Itinerario progresivo de 14 capítulos construido solo con capacidades reales de BASILISCO 0.8.1",
+    "desc": "Itinerario progresivo de 14 capítulos construido solo con capacidades reales de BASILISCO 0.8.2",
     "section": "learn"
   },
   {
@@ -599,7 +599,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   {
     "title": "El lenguaje BASILISCO",
     "url": "/language",
-    "desc": "Filosofía, sintaxis española, sistema de tipos, concurrencia, FFI y arquitectura de ejecución de BASILISCO 0.8.1",
+    "desc": "Filosofía, sintaxis española, sistema de tipos, concurrencia, FFI y arquitectura de ejecución de BASILISCO 0.8.2",
     "section": "language"
   },
   {

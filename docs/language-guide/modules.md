@@ -242,7 +242,7 @@ Recomendación: evita efectos secundarios en la carga del módulo; expone funcio
 - Usa alias consistentes (`mate`, `txt`, `fs`).
 - Re-exporta desde un `preludio.bsk` si el paquete tiene muchos módulos.
 - Mantén `basilisco.toml` y `basilisco.lock` coherentes.
-- Prefiere dependencias locales/rutas claras en 0.8.1; trata registro remoto como experimental.
+- Prefiere dependencias locales/rutas claras en 0.8.2; trata registro remoto como experimental.
 
 ## Estado actual
 

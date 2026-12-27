@@ -30,7 +30,7 @@ BASILISCO busca ofrecer una experiencia de programación moderna y clara en espa
 
 | Característica | Estado | Detalles |
 |----------------|--------|----------|
-| **Versión actual** | `0.8.1` | Publicada en crates.io y GitHub Releases |
+| **Versión actual** | `0.8.2` | Publicada en crates.io y GitHub Releases |
 | **Perfil de conformidad** | `v0.4` | Subconjunto acotado verificado (ADR-0015) |
 | **Ejecución principal** | VM (MIR) | Por defecto; Tree-Walk como fallback (`--motor=arbol`) |
 | **Backends experimentales** | Nativo / WASM | Cobertura limitada; rechazan FFI (BAS-7124) |
@@ -57,7 +57,7 @@ Funcionalidades que evolucionan con cobertura variable por área:
 - LSP, DAP, REPL, formateador, extensión VS Code
 
 ### ❌ No certificado (Fuera de garantía)
-- Cancelación/timeout de tareas (en la 0.8.1 publicada; next añade formas limitadas)
+- Cancelación/timeout de tareas (en la 0.8.2 publicada; next añade formas limitadas)
 - FFI con callbacks, structs C, variadics, punteros opacos, buffers crudos, sandbox
 - Servicio de registro remoto público productivo (verificado solo en aislamiento)
 - Binarios macOS Intel, Windows ARM64 (no certificados)
@@ -74,7 +74,7 @@ cargo install basilisco
 
 # Verificar instalación
 basilisco --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 ```
 
 ```bsk

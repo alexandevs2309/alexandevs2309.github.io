@@ -1,18 +1,18 @@
 ---
 sidebar_position: 1
 title: 'Introducción'
-description: 'Visión general de la guía del lenguaje BASILISCO 0.8.1: estructura, estado de características y cómo leer la documentación.'
+description: 'Visión general de la guía del lenguaje BASILISCO 0.8.2: estructura, estado de características y cómo leer la documentación.'
 ---
 
 # Guía del lenguaje
 
 Esta guía cubre las características principales de BASILISCO organizadas por tema. Cada sección explica la sintaxis, la semántica observable, las limitaciones conocidas y las mejores prácticas con ejemplos en BASILISCO.
 
-La referencia corresponde a la línea **0.8.1** del lenguaje. Cuando una característica no es estable, se indica explícitamente.
+La referencia corresponde a la línea **0.8.2** del lenguaje. Cuando una característica no es estable, se indica explícitamente.
 
-## Qué cubre BASILISCO 0.8.1
+## Qué cubre BASILISCO 0.8.2
 
-BASILISCO 0.8.1 es un lenguaje en español con estos pilares prácticos:
+BASILISCO 0.8.2 es un lenguaje en español con estos pilares prácticos:
 
 - **Sintaxis canónica en `.bsk`**: archivos fuente con extensión `.bsk`.
 - **Motor por defecto VM (MIR)**: es el camino de ejecución principal.
@@ -22,7 +22,7 @@ BASILISCO 0.8.1 es un lenguaje en español con estos pilares prácticos:
 
 ## Estructura de la guía
 
-| Sección | Temas principales | Estado en 0.8.1 |
+| Sección | Temas principales | Estado en 0.8.2 |
 |---------|-------------------|-----------------|
 | [Sintaxis básica](./syntax-basics.md) | Palabras clave, identificadores, comentarios, literales, operadores, bloques | ✅ Núcleo estable |
 | [Variables y tipos](./variables-types.md) | `sea`/`var`/`const`, inferencia, mutabilidad, tipos primitivos, conversiones | ✅ Núcleo estable |
@@ -104,7 +104,7 @@ Este ejemplo usa solo características del núcleo: funciones, `sea`, `si/sino`,
 - Uso de FFI desde backends nativo/WASM (rechazado).
 - Registro público productivo.
 
-## Notas importantes de realidad 0.8.1
+## Notas importantes de realidad 0.8.2
 
 - **VM por defecto, Tree-Walk fallback**: si documentas comportamiento, asume VM como referencia principal.
 - **`decimal` exacto, `real` binario**: `0.1 + 0.2` (decimal) da `0.3`; `0.1e0 + 0.2e0` (real) da `0.30000000000000004`.

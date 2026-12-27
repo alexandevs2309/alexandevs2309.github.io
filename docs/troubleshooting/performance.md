@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Rendimiento'
-description: 'Cómo medir rendimiento en BASILISCO 0.8.1 de forma honesta: metodología, comparación de motores y limitaciones'
+description: 'Cómo medir rendimiento en BASILISCO 0.8.2 de forma honesta: metodología, comparación de motores y limitaciones'
 ---
 
 # Rendimiento
 
-Esta página explica cómo evaluar rendimiento en BASILISCO 0.8.1 sin asumir resultados que no están publicados. El objetivo es darte un método práctico para medir en tu máquina y comparar cambios con criterio.
+Esta página explica cómo evaluar rendimiento en BASILISCO 0.8.2 sin asumir resultados que no están publicados. El objetivo es darte un método práctico para medir en tu máquina y comparar cambios con criterio.
 
-## Estado importante (0.8.1)
+## Estado importante (0.8.2)
 
 - **No publicamos benchmarks oficiales** para esta documentación.
 - La VM/MIR es la ruta por defecto y tiene un **optimizador básico**.
@@ -38,7 +38,7 @@ basilisco doctor
 ```
 
 Anota:
-- versión exacta (ej. `BASILISCO 0.8.1`);
+- versión exacta (ej. `BASILISCO 0.8.2`);
 - SO y arquitectura;
 - CPU/RAM (al menos de forma general);
 - si el sistema estaba cargado.
@@ -110,7 +110,7 @@ Esto separa costos de:
 
 ```text
 Fecha:
-Versión: BASILISCO 0.8.1
+Versión: BASILISCO 0.8.2
 SO/Arch:
 CPU/RAM:
 Comando:
@@ -132,4 +132,4 @@ Notas:
 
 ## Resumen
 
-Para 0.8.1, la postura correcta es: **medir localmente, repetir, comparar motores y documentar el contexto**. Sin benchmarks publicados, la evidencia válida es la que puedes reproducir en tu entorno.
+Para 0.8.2, la postura correcta es: **medir localmente, repetir, comparar motores y documentar el contexto**. Sin benchmarks publicados, la evidencia válida es la que puedes reproducir en tu entorno.

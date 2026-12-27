@@ -1,14 +1,14 @@
 ---
 sidebar_position: 1
 title: 'Biblioteca estándar'
-description: 'Panorama honesto y detallado de la biblioteca estándar de BASILISCO 0.8.1: qué existe, estado por área y cómo usarla sin asumir APIs'
+description: 'Panorama honesto y detallado de la biblioteca estándar de BASILISCO 0.8.2: qué existe, estado por área y cómo usarla sin asumir APIs'
 ---
 
 # Biblioteca estándar
 
 > **Estado:** Experimental (0.8.x) · en crecimiento
 
-La biblioteca estándar de BASILISCO 0.8.1 cubre un conjunto **acotado pero real** de capacidades del prototipo. No intenta imitar la amplitud de lenguajes maduros; en cambio, expone funciones integradas (builtins) útiles para el núcleo y para experimentación.
+La biblioteca estándar de BASILISCO 0.8.2 cubre un conjunto **acotado pero real** de capacidades del prototipo. No intenta imitar la amplitud de lenguajes maduros; en cambio, expone funciones integradas (builtins) útiles para el núcleo y para experimentación.
 
 En la práctica, lo disponible hoy se reparte entre:
 

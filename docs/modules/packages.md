@@ -114,7 +114,7 @@ Muestra el estado de paquetes/dependencias según el lockfile.
 
 ## Resolución local
 
-En 0.8.1, el flujo estable descrito es **local**:
+En 0.8.2, el flujo estable descrito es **local**:
 
 - Las dependencias se resuelven por rutas y ubicaciones del proyecto como `paquetes/` o `vendor/`.
 - El resultado se fija en `basilisco.lock`.

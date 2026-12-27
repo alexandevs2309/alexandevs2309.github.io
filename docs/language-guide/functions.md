@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: 'Funciones'
-description: 'Declaración, parámetros, retorno, orden superior, closures y buenas prácticas para funciones en BASILISCO 0.8.1.'
+description: 'Declaración, parámetros, retorno, orden superior, closures y buenas prácticas para funciones en BASILISCO 0.8.2.'
 ---
 
 # Funciones
@@ -225,7 +225,7 @@ mostrar c2()  # => 1
 
 Notas:
 
-- Los closures son **experimentales** en 0.8.1.
+- Los closures son **experimentales** en 0.8.2.
 - Úsalos con cuidado: la captura de estado mutable puede dificultar el razonamiento.
 - Verifica el comportamiento en el motor objetivo (VM recomendado).
 

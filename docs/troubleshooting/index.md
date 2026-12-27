@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: 'Solución de problemas'
-description: 'Guía de diagnóstico para BASILISCO 0.8.1: flujo de triage, códigos de salida y qué revisar primero'
+description: 'Guía de diagnóstico para BASILISCO 0.8.2: flujo de triage, códigos de salida y qué revisar primero'
 ---
 
 # Solución de problemas
@@ -19,7 +19,7 @@ basilisco doctor
 ```
 
 Qué buscas:
-- versión `BASILISCO 0.8.1`;
+- versión `BASILISCO 0.8.2`;
 - herramientas detectadas (`rustc`, `cc`, `node`, target wasm) según tu caso.
 
 ### 2) Confirmar que el archivo y la extensión son válidos

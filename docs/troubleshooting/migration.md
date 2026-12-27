@@ -10,7 +10,7 @@ BASILISCO usa `.bsk` como extensión canónica. Si vienes de versiones o ejemplo
 
 ## Resumen rápido
 
-| Caso | Estado en 0.8.1 | Qué hacer |
+| Caso | Estado en 0.8.2 | Qué hacer |
 |------|------------------|-----------|
 | `archivo.bsk` | ✅ Canónico | Usar siempre |
 | `archivo.nexo` | ⚠️ Legado (aceptado con advertencia) | Renombrar a `.bsk` |
@@ -30,7 +30,7 @@ Esto significa que puedes ver coexistir:
 
 ## Qué pasa si usas `.nexo` hoy
 
-BASILISCO 0.8.1 todavía acepta archivos `.nexo`, pero lo hace en modo de compatibilidad legada y emite una advertencia en stderr.
+BASILISCO 0.8.2 todavía acepta archivos `.nexo`, pero lo hace en modo de compatibilidad legada y emite una advertencia en stderr.
 
 Ejemplo:
 
@@ -122,7 +122,7 @@ Al actualizar documentación o scripts antiguos, revisa estos puntos:
 - **Manifiesto**: `basilisco.toml`
 - **Lockfile**: `basilisco.lock`
 
-Si encuentras instrucciones antiguas con "nexo" como nombre de binario/crate, confirma contra la documentación de 0.8.1 antes de usarlas.
+Si encuentras instrucciones antiguas con "nexo" como nombre de binario/crate, confirma contra la documentación de 0.8.2 antes de usarlas.
 
 ## Problemas comunes durante la migración
 

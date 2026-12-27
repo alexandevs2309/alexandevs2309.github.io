@@ -104,7 +104,7 @@ basilisco instalar
 
 ## Local resolution
 
-In 0.8.1, the documented stable flow is **local**:
+In 0.8.2, the documented stable flow is **local**:
 
 - Dependencies are resolved by paths and project locations such as `paquetes/` or `vendor/`.
 - The result is pinned in `basilisco.lock`.

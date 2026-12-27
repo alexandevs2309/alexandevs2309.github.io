@@ -9,7 +9,7 @@ Each tool shows its **verified status**. Experimental items are labeled as such;
 
 | Tool | Status | Where |
 |------|--------|-------|
-| `basilisco`/`bsk` CLI | Stable (0.8.1 core) | [CLI](/ecosystem/cli/) |
+| `basilisco`/`bsk` CLI | Stable (0.8.2 core) | [CLI](/ecosystem/cli/) |
 | VS Code extension | Published 0.4.0 | [VS Code](/ecosystem/vscode/) |
 | LSP | Experimental | [LSP](/ecosystem/lsp/) |
 | DAP (`bas-dap`) | Experimental | [DAP](/ecosystem/dap/) |

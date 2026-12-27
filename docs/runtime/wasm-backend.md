@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: 'Backend WASM'
-description: 'Backend WebAssembly experimental de BASILISCO 0.8.1: target wasm32-unknown-unknown, limitaciones y estado real'
+description: 'Backend WebAssembly experimental de BASILISCO 0.8.2: target wasm32-unknown-unknown, limitaciones y estado real'
 ---
 
 # Backend WASM

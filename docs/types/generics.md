@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: 'Genéricos'
-description: 'Genéricos en BASILISCO 0.8.1: parámetros de tipo, funciones y tipos genéricos, con estado experimental.'
+description: 'Genéricos en BASILISCO 0.8.2: parámetros de tipo, funciones y tipos genéricos, con estado experimental.'
 ---
 
 # Genéricos

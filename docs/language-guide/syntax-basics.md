@@ -8,7 +8,7 @@ description: 'Fundamentos de la sintaxis de BASILISCO: palabras clave, identific
 
 > **Estado:** Núcleo estable (Perfil v0.4). Esta página también lista palabras reservadas de features experimentales (0.8.x) para referencia completa; eso no significa que la sintaxis básica sea experimental.
 
-Esta página describe los elementos fundamentales de la sintaxis de BASILISCO 0.8.1. El objetivo es que puedas leer y escribir programas válidos sin asumir comportamientos de otros lenguajes.
+Esta página describe los elementos fundamentales de la sintaxis de BASILISCO 0.8.2. El objetivo es que puedas leer y escribir programas válidos sin asumir comportamientos de otros lenguajes.
 
 ## Palabras clave reservadas
 
@@ -35,9 +35,9 @@ Las palabras clave tienen significado sintáctico. No pueden usarse como nombres
 
 ### Palabras reservadas experimentales o de evolución
 
-Estas palabras existen en la gramática/reserva del lenguaje, pero su disponibilidad real depende de la característica y del motor en 0.8.1:
+Estas palabras existen en la gramática/reserva del lenguaje, pero su disponibilidad real depende de la característica y del motor en 0.8.2:
 
-| Palabra | Uso previsto / actual | Estado 0.8.1 |
+| Palabra | Uso previsto / actual | Estado 0.8.2 |
 |---------|-----------------------|--------------|
 | `para`, `cada`, `en` | Iteración `para cada ... en ...` | ⚠️ Experimental |
 | `romper`, `continuar` | Control de bucles | ⚠️ Experimental |

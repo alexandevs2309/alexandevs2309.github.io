@@ -1,14 +1,14 @@
 ---
 sidebar_position: 2
 title: 'Imports'
-description: 'Syntax and semantics of usar in BASILISCO 0.8.1: module alias, selective import, and public visibility'
+description: 'Syntax and semantics of usar in BASILISCO 0.8.2: module alias, selective import, and public visibility'
 ---
 
 # Imports
 
 > **Status:** Stable (v0.4 profile)
 
-The `usar` statement imports a `.bsk` module to reuse its definitions. BASILISCO 0.8.1 supports two stable forms: import the whole module with an **alias**, or import specific **named symbols** with braces.
+The `usar` statement imports a `.bsk` module to reuse its definitions. BASILISCO 0.8.2 supports two stable forms: import the whole module with an **alias**, or import specific **named symbols** with braces.
 
 ## Key concepts
 

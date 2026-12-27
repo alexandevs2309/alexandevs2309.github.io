@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: 'Traits'
-description: 'Traits en BASILISCO 0.8.1: contratos de comportamiento, métodos y uso como restricciones experimentales.'
+description: 'Traits en BASILISCO 0.8.2: contratos de comportamiento, métodos y uso como restricciones experimentales.'
 ---
 
 # Traits

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: 'Expressions'
-description: 'BASILISCO 0.8.1 expressions: literals, calls, indexing, field access, grouping, and composition.'
+description: 'BASILISCO 0.8.2 expressions: literals, calls, indexing, field access, grouping, and composition.'
 ---
 
 # Expressions

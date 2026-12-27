@@ -6,7 +6,7 @@ description: 'Dónde se configura BASILISCO: basilisco.toml, lockfile, entorno d
 
 # Configuración
 
-BASILISCO 0.8.1 mantiene la configuración bastante explícita: la mayor parte vive en el manifiesto del proyecto (`basilisco.toml`) y en el entorno del sistema. No hay una capa de "configuración global oculta" que debas descubrir para empezar.
+BASILISCO 0.8.2 mantiene la configuración bastante explícita: la mayor parte vive en el manifiesto del proyecto (`basilisco.toml`) y en el entorno del sistema. No hay una capa de "configuración global oculta" que debas descubrir para empezar.
 
 ## Superficies de configuración
 
@@ -88,7 +88,7 @@ basilisco lsp
 
 ## Limitaciones y notas importantes
 
-- **Subconjunto TOML:** BASILISCO 0.8.1 usa parsers manuales de subconjunto TOML para el manifiesto (existen dos parsers de subconjunto). No asumas compatibilidad con todas las características avanzadas de TOML.
+- **Subconjunto TOML:** BASILISCO 0.8.2 usa parsers manuales de subconjunto TOML para el manifiesto (existen dos parsers de subconjunto). No asumas compatibilidad con todas las características avanzadas de TOML.
 - **Compatibilidad de campos:** usa como referencia los ejemplos que realmente funcionan con tu versión y valida con `basilisco doctor` / comandos del CLI.
 - **`.bsk` primero:** la configuración del proyecto no cambia la regla de extensiones; `.bsk` es la canónica.
 

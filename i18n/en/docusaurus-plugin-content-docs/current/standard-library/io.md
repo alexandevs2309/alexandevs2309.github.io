@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: 'Input/Output'
-description: 'I/O in BASILISCO 0.8.1: mostrar, console input, and file functions available in the prototype'
+description: 'I/O in BASILISCO 0.8.2: mostrar, console input, and file functions available in the prototype'
 ---
 
 # Input/Output
@@ -33,7 +33,7 @@ The prototype exposes input functions:
 
 ## Files: prototype API
 
-Real names available in 0.8.1 (prototype):
+Real names available in 0.8.2 (prototype):
 
 | Function | Typical usage | Notes |
 |----------|---------------|-------|

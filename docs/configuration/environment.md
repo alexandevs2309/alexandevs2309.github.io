@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
 title: 'Entorno'
-description: 'Requisitos del sistema para BASILISCO 0.8.1: PATH, Rust, compilador C, Node, target wasm y diagnóstico con doctor'
+description: 'Requisitos del sistema para BASILISCO 0.8.2: PATH, Rust, compilador C, Node, target wasm y diagnóstico con doctor'
 ---
 
 # Entorno
 
-Esta página describe qué necesita tu sistema para ejecutar BASILISCO 0.8.1 según el método de instalación y el tipo de trabajo que hagas (solo ejecutar scripts, compilar desde fuente, usar herramientas relacionadas con wasm, etc.).
+Esta página describe qué necesita tu sistema para ejecutar BASILISCO 0.8.2 según el método de instalación y el tipo de trabajo que hagas (solo ejecutar scripts, compilar desde fuente, usar herramientas relacionadas con wasm, etc.).
 
 ## Resumen rápido
 
@@ -126,7 +126,7 @@ rustup target add wasm32-unknown-unknown
 basilisco doctor
 ```
 
-Qué revisa (según la salida del toolchain 0.8.1):
+Qué revisa (según la salida del toolchain 0.8.2):
 
 - versión de BASILISCO;
 - presencia/versión de `rustc`;

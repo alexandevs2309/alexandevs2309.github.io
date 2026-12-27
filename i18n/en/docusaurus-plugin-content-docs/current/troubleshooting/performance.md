@@ -1,14 +1,14 @@
 ---
 sidebar_position: 3
 title: 'Performance'
-description: 'How to measure performance in BASILISCO 0.8.1 honestly: methodology, engine comparison, and limitations'
+description: 'How to measure performance in BASILISCO 0.8.2 honestly: methodology, engine comparison, and limitations'
 ---
 
 # Performance
 
-This page explains how to evaluate performance in BASILISCO 0.8.1 without assuming unpublished results. The goal is a practical method to measure on your machine and compare changes with confidence.
+This page explains how to evaluate performance in BASILISCO 0.8.2 without assuming unpublished results. The goal is a practical method to measure on your machine and compare changes with confidence.
 
-## Important status (0.8.1)
+## Important status (0.8.2)
 
 - **No official benchmarks are published** for this documentation.
 - VM/MIR is the default path and has a **basic optimizer**.
@@ -38,7 +38,7 @@ basilisco doctor
 ```
 
 Record:
-- exact version (e.g. `BASILISCO 0.8.1`);
+- exact version (e.g. `BASILISCO 0.8.2`);
 - OS and architecture;
 - CPU/RAM (at least roughly);
 - whether the system was under load.
@@ -111,7 +111,7 @@ This separates:
 
 ```text
 Date:
-Version: BASILISCO 0.8.1
+Version: BASILISCO 0.8.2
 OS/Arch:
 CPU/RAM:
 Command:
@@ -133,4 +133,4 @@ Notes:
 
 ## Summary
 
-For 0.8.1, the right stance is: **measure locally, repeat, compare engines, and document context**. Without published benchmarks, the valid evidence is what you can reproduce in your environment.
+For 0.8.2, the right stance is: **measure locally, repeat, compare engines, and document context**. Without published benchmarks, the valid evidence is what you can reproduce in your environment.

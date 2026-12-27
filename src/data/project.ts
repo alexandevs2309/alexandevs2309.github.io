@@ -121,7 +121,7 @@ export const PLAYGROUND_EXAMPLES: { id: string; title: string; code: string; out
     title: 'Promedio (canónico)',
     code: HERO_EXAMPLE,
     output: HERO_OUTPUT,
-    state: 'Verificado con 0.8.1 · para cada experimental',
+    state: 'Verificado con 0.8.2 · para cada experimental',
   },
   {
     id: 'hola',

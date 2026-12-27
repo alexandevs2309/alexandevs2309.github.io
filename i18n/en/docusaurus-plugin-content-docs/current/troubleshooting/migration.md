@@ -10,7 +10,7 @@ BASILISCO uses `.bsk` as the canonical extension. If you come from older version
 
 ## Quick summary
 
-| Case | Status in 0.8.1 | What to do |
+| Case | Status in 0.8.2 | What to do |
 |------|------------------|------------|
 | `file.bsk` | ✅ Canonical | Always use |
 | `file.nexo` | ⚠️ Legacy (accepted with warning) | Rename to `.bsk` |
@@ -30,7 +30,7 @@ That means you may see both:
 
 ## What happens if you use `.nexo` today
 
-BASILISCO 0.8.1 still accepts `.nexo` files, but in legacy compatibility mode and emits a warning to stderr.
+BASILISCO 0.8.2 still accepts `.nexo` files, but in legacy compatibility mode and emits a warning to stderr.
 
 ```bash
 basilisco run program.nexo
@@ -118,7 +118,7 @@ When updating old docs or scripts, check:
 - **Manifest**: `basilisco.toml`
 - **Lockfile**: `basilisco.lock`
 
-If you find old instructions using "nexo" as binary/crate name, confirm against 0.8.1 docs before using them.
+If you find old instructions using "nexo" as binary/crate name, confirm against 0.8.2 docs before using them.
 
 ## Common migration problems
 

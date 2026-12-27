@@ -1,14 +1,14 @@
 ---
 sidebar_position: 1
 title: 'Standard library'
-description: 'Honest, detailed overview of the BASILISCO 0.8.1 standard library: what exists, status by area, and how to use it safely'
+description: 'Honest, detailed overview of the BASILISCO 0.8.2 standard library: what exists, status by area, and how to use it safely'
 ---
 
 # Standard library
 
 > **Status:** Experimental (0.8.x) · growing
 
-The BASILISCO 0.8.1 standard library covers a **small but real** set of prototype capabilities. It does not try to match mature languages; instead it exposes built-in functions useful for the core and for experimentation.
+The BASILISCO 0.8.2 standard library covers a **small but real** set of prototype capabilities. It does not try to match mature languages; instead it exposes built-in functions useful for the core and for experimentation.
 
 What is available today is split across:
 

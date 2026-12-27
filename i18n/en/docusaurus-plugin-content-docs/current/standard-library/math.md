@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: 'Math and decimals'
-description: 'BASILISCO 0.8.1 numeric model: entero, exact scale-9 decimal, and binary real (f64), with verified examples'
+description: 'BASILISCO 0.8.2 numeric model: entero, exact scale-9 decimal, and binary real (f64), with verified examples'
 ---
 
 # Math and decimals
@@ -47,7 +47,7 @@ The prototype exposes native math builtins. Names match the current implementati
 | `piso(x)` | `piso(decimal|real)` | Floor. |
 | `techo(x)` | `techo(decimal|real)` | Ceiling. |
 
-> **Note:** exact signatures/type checks follow the 0.8.1 prototype behavior. If an edge case matters, verify with `basilisco analizar` and a small example.
+> **Note:** exact signatures/type checks follow the 0.8.2 prototype behavior. If an edge case matters, verify with `basilisco analizar` and a small example.
 
 ### Examples
 
@@ -82,7 +82,7 @@ mostrar texto(n)
 
 - **`decimal` is not binary, but `real` is:** `0.1 + 0.2` (decimal) gives exact `0.3`; `0.1e0 + 0.2e0` (real) gives `0.30000000000000004`.
 - **Decimal model, not symbolic math:** precision depends on the scaled-decimal representation.
-- **Small math surface:** no built-in trigonometry, logarithms, or statistics stdlib is documented in 0.8.1.
+- **Small math surface:** no built-in trigonometry, logarithms, or statistics stdlib is documented in 0.8.2.
 - **For C/libm:** if you need C math functions, use [FFI](./ffi.md) (experimental).
 
 ## Common mistakes

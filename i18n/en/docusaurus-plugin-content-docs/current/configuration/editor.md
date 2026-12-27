@@ -6,7 +6,7 @@ description: 'Editor configuration reference for BASILISCO: VS Code settings, ge
 
 # Editor configuration
 
-This page is the editor configuration reference for BASILISCO 0.8.1. For a step-by-step getting-started guide, also see [Editor setup (Getting started)](../getting-started/editor-setup.md).
+This page is the editor configuration reference for BASILISCO 0.8.2. For a step-by-step getting-started guide, also see [Editor setup (Getting started)](../getting-started/editor-setup.md).
 
 ## VS Code (official extension)
 
@@ -124,7 +124,7 @@ Example configuration:
 | `program` | File to debug (usually current file) |
 | `cwd` | Working directory |
 
-> **0.8.1 status:** LSP and DAP are experimental. If debugging fails, first confirm `basilisco run` and `basilisco analizar` work in terminal.
+> **0.8.2 status:** LSP and DAP are experimental. If debugging fails, first confirm `basilisco run` and `basilisco analizar` work in terminal.
 
 ## Diagnostic checks
 

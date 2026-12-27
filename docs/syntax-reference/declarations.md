@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: 'Declaraciones'
-description: 'Declaraciones en BASILISCO 0.8.1: variables, constantes, funciones, tipos, traits y visibilidad.'
+description: 'Declaraciones en BASILISCO 0.8.2: variables, constantes, funciones, tipos, traits y visibilidad.'
 ---
 
 # Declaraciones
@@ -128,7 +128,7 @@ publico funcion api() -> texto {
   retornar "ok"
 }
 
-publico const VERSION = "0.8.1"
+publico const VERSION = "0.8.2"
 ```
 
 Los símbolos no marcados como `publico` se consideran internos al módulo (comportamiento por defecto).

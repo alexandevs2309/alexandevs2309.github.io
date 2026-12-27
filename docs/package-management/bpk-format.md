@@ -26,7 +26,7 @@ A nivel funcional, un BPK transporta:
 - **Firma Ed25519**: prueba criptográfica asociada al artefacto.
 - **Resumen SHA-256**: huella para comprobar que el artefacto no fue alterado.
 
-> Esta página describe el contrato observable del formato en 0.8.1 (firma + hash + verificación). No asumas campos internos adicionales no documentados.
+> Esta página describe el contrato observable del formato en 0.8.2 (firma + hash + verificación). No asumas campos internos adicionales no documentados.
 
 ## Por qué importa la verificación
 

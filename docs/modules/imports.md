@@ -1,14 +1,14 @@
 ---
 sidebar_position: 2
 title: 'Imports'
-description: 'Sintaxis y semántica de usar en BASILISCO 0.8.1: alias de módulo, importación selectiva y visibilidad público'
+description: 'Sintaxis y semántica de usar en BASILISCO 0.8.2: alias de módulo, importación selectiva y visibilidad público'
 ---
 
 # Imports
 
 > **Estado:** Estable (perfil v0.4)
 
-La instrucción `usar` importa un módulo `.bsk` para reutilizar sus definiciones. BASILISCO 0.8.1 soporta dos formas estables: importar el módulo completo con un **alias**, o importar **símbolos concretos** entre llaves.
+La instrucción `usar` importa un módulo `.bsk` para reutilizar sus definiciones. BASILISCO 0.8.2 soporta dos formas estables: importar el módulo completo con un **alias**, o importar **símbolos concretos** entre llaves.
 
 ## Conceptos clave
 

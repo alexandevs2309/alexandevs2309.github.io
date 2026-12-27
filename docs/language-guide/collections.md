@@ -1,12 +1,12 @@
 ---
 sidebar_position: 6
 title: 'Colecciones'
-description: 'Arreglos y listas en BASILISCO 0.8.1: creación, acceso, mutación, iteración y limitaciones (experimental).'
+description: 'Arreglos y listas en BASILISCO 0.8.2: creación, acceso, mutación, iteración y limitaciones (experimental).'
 ---
 
 # Colecciones
 
-Las colecciones agrupan múltiples valores. En BASILISCO 0.8.1 existen dos formas principales: **arreglos** de tamaño fijo y **listas** dinámicas.
+Las colecciones agrupan múltiples valores. En BASILISCO 0.8.2 existen dos formas principales: **arreglos** de tamaño fijo y **listas** dinámicas.
 
 > ⚠️ **Experimental en 0.8.x.** La cobertura de colecciones y sus métodos varía entre motores (VM, Tree-Walk, Nativo, WASM). La VM es la referencia principal.
 
@@ -255,7 +255,7 @@ mostrar total  # => 10
 | Conocido en compilación | Sí (`N`) | No |
 | Crecimiento | No | Sí (`agregar`, etc.) |
 | Uso típico | Estructuras fijas | Colecciones variables |
-| Estado 0.8.1 | Experimental | Experimental |
+| Estado 0.8.2 | Experimental | Experimental |
 | Costo mental | Bajo | Medio (mutación) |
 
 ## Errores comunes
@@ -272,7 +272,7 @@ mostrar total  # => 10
 - Si el backend objetivo es nativo/WASM y no has verificado soporte de la operación.
 - Si una cantidad fija pequeña cabe mejor en variables explícitas.
 
-## Estado actual (0.8.1)
+## Estado actual (0.8.2)
 
 | Característica | VM | Tree-Walk | Nativo | WASM |
 |----------------|----|-----------|--------|------|

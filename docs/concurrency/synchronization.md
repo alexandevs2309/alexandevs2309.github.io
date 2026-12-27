@@ -1,14 +1,14 @@
 ---
 sidebar_position: 4
 title: 'Sincronización'
-description: 'Patrones de sincronización en BASILISCO 0.8.1 con tareas y canales FIFO: productor-consumidor y cierre explícito'
+description: 'Patrones de sincronización en BASILISCO 0.8.2 con tareas y canales FIFO: productor-consumidor y cierre explícito'
 ---
 
 # Sincronización
 
 > **Estado:** Experimental (0.8.x)
 
-En 0.8.1, la sincronización se construye con las primitivas disponibles: **tareas** y **canales FIFO**. No hay mutexes, semáforos ni `select` como parte del subconjunto documentado; cancelación y timeouts llegan en `next` de forma limitada (ver nota en esta página). El patrón principal es **productor–consumidor** con cierre explícito del canal.
+En 0.8.2, la sincronización se construye con las primitivas disponibles: **tareas** y **canales FIFO**. No hay mutexes, semáforos ni `select` como parte del subconjunto documentado; cancelación y timeouts llegan en `next` de forma limitada (ver nota en esta página). El patrón principal es **productor–consumidor** con cierre explícito del canal.
 
 ## Conceptos clave
 
@@ -99,10 +99,10 @@ El orden FIFO hace que la secuencia sea fácil de razonar.
 1. **Un productor responsable del cierre**: define quién cierra el canal.
 2. **Cerrar al terminar**: no dejes canales abiertos si ya no habrá envíos.
 3. **Esperar tareas**: no lances tareas “sueltas” si su error importa.
-4. **Timeout solo donde existe**: en `next`, `recibir(canal, timeout_ms?)` limita la recepción; `esperar_tarea` sigue sin timeout. En 0.8.1 no hay ninguno de los dos.
+4. **Timeout solo donde existe**: en `next`, `recibir(canal, timeout_ms?)` limita la recepción; `esperar_tarea` sigue sin timeout. En 0.8.2 no hay ninguno de los dos.
 5. **No asumas multiplexado**: sin `select`, evita diseños que dependan de esperar varios canales a la vez.
 
-## Qué no hay en 0.8.1
+## Qué no hay en 0.8.2
 
 - `select` para esperar múltiples canales/tareas.
 - Timeouts de espera/recepción.
@@ -123,7 +123,7 @@ Si tu diseño depende de esto, simplifícalo al subconjunto soportado o evita co
 - **No cerrar el canal al final**: deja al consumidor sin señal de terminación.
 - **Múltiples cierres descoordinados**: el cierre es idempotente, pero el diseño queda confuso.
 - **No esperar la tarea**: se pierde la propagación de errores.
-- **Diseñar como si hubiera `select`**: lleva a flujos que no se pueden expresar directamente en 0.8.1.
+- **Diseñar como si hubiera `select`**: lleva a flujos que no se pueden expresar directamente en 0.8.2.
 - **Bloquearse por diseño**: sin timeout (o agotado en next) y sin cierre, un flujo que nunca envía/cierra puede quedar esperando indefinidamente.
 
 ## Ver también

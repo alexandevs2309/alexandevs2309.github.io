@@ -20,7 +20,7 @@ export default function Status(): React.JSX.Element {
   return (
     <Layout
       title="Estado del proyecto BASILISCO"
-      description="Transparencia técnica: versión 0.8.1, perfil v0.4, funcionalidades implementadas, experimentales y limitaciones conocidas de BASILISCO.">
+      description="Transparencia técnica: versión 0.8.2, perfil v0.4, funcionalidades implementadas, experimentales y limitaciones conocidas de BASILISCO.">
       <main className="container py-10 md:py-14">
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Estado del proyecto</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-4">Transparencia técnica</h1>
@@ -120,7 +120,7 @@ export default function Status(): React.JSX.Element {
             ))}
           </div>
           <p className="text-caption text-basilisco-muted mt-3">
-            Solo Linux x86_64 está certificado (smoke test). macOS Intel y Windows ARM64 no tienen binario en 0.8.1.
+            Solo Linux x86_64 está certificado (smoke test). macOS Intel y Windows ARM64 no tienen binario en 0.8.2.
             Detalle completo y comandos en <Link to="/install" className="link">Instalación</Link>.
           </p>
         </section>
@@ -145,7 +145,7 @@ export default function Status(): React.JSX.Element {
           </div>
           <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3">
             <p className="m-0 text-body-sm text-basilisco-champagne">
-              <strong>Hallazgo de coherencia:</strong> el manifiesto del prototipo declara <code>0.8.1</code> y crates.io ya publica <code>0.8.1</code> como versión por defecto (verificado vía API). El README del repo puede ir por detrás en algún punto; para “qué está publicado/certificado”, usa la release/tag y <code>DEVELOPMENT_STATE.md</code> como referencia.
+              <strong>Coherencia de versión:</strong> el manifiesto del prototipo, la release <code>v0.8.2</code> y crates.io publican <code>0.8.2</code> (verificado vía API). Para “qué está publicado/certificado”, usa la release/tag y <code>DEVELOPMENT_STATE.md</code> como referencia.
             </p>
           </div>
         </section>
@@ -156,7 +156,7 @@ export default function Status(): React.JSX.Element {
             {[
               ['Repositorio del lenguaje', PROJECT.repoUrl],
               ['Crate en crates.io (basilisco)', PROJECT.cratesUrl],
-              ['Releases en GitHub (v0.8.1)', PROJECT.releasesUrl],
+              ['Releases en GitHub (v0.8.2)', PROJECT.releasesUrl],
               ['docs.rs/basilisco (desde Cargo.toml)', PROJECT.docsRsUrl],
               ['Extensión en VS Marketplace', PROJECT.marketplaceUrl],
               ['DEVELOPMENT_STATE.md', 'https://github.com/alexandevs2309/nexo/blob/main/DEVELOPMENT_STATE.md'],

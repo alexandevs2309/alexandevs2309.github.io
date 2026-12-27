@@ -6,7 +6,7 @@ description: 'Configura VS Code u otro editor con LSP para trabajar con BASILISC
 
 # Configuración del editor
 
-Un editor bien configurado te da feedback inmediato mientras escribes: errores, formato y navegación básica. En BASILISCO 0.8.1, la opción recomendada es VS Code con la extensión oficial; también puedes conectar cualquier editor con soporte LSP.
+Un editor bien configurado te da feedback inmediato mientras escribes: errores, formato y navegación básica. En BASILISCO 0.8.2, la opción recomendada es VS Code con la extensión oficial; también puedes conectar cualquier editor con soporte LSP.
 
 ## Opción recomendada: VS Code
 
@@ -29,10 +29,10 @@ La extensión usa el binario de BASILISCO para funciones como análisis/formato/
 
 ```bash
 basilisco --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 
 bsk --version
-# BASILISCO 0.8.1
+# BASILISCO 0.8.2
 ```
 
 Si el comando no existe, vuelve a [Instalación](./installation.md).
@@ -79,7 +79,7 @@ Si el binario no está en `PATH`, usa una ruta absoluta:
 | Plegado | Local | Disponible |
 | CodeLens "Ejecutar" | Local | Disponible |
 
-> **Realidad 0.8.1:** LSP y DAP se consideran **experimentales**. Pueden funcionar bien para flujos diarios, pero no se debe asumir paridad/estabilidad completa en todos los casos.
+> **Realidad 0.8.2:** LSP y DAP se consideran **experimentales**. Pueden funcionar bien para flujos diarios, pero no se debe asumir paridad/estabilidad completa en todos los casos.
 
 ## Comandos de la extensión
 
@@ -159,11 +159,11 @@ Para depuración, BASILISCO expone un adaptador DAP. La configuración típica u
 }
 ```
 
-> **Nota:** el DAP es experimental en 0.8.1. Si algo no funciona en el editor, valida primero el comportamiento por CLI (`run`/`analizar`) para separar un problema del lenguaje de un problema de integración.
+> **Nota:** el DAP es experimental en 0.8.2. Si algo no funciona en el editor, valida primero el comportamiento por CLI (`run`/`analizar`) para separar un problema del lenguaje de un problema de integración.
 
 ## Verificación rápida (checklist)
 
-1. `basilisco --version` devuelve `BASILISCO 0.8.1`.
+1. `basilisco --version` devuelve `BASILISCO 0.8.2`.
 2. `basilisco doctor` se ejecuta sin errores graves.
 3. Abrir un `.bsk` muestra resaltado de sintaxis.
 4. El comando "BASILISCO: Analizar archivo actual" devuelve diagnósticos/resultado.

@@ -56,7 +56,7 @@ basilisco remove <paquete>          # quita dependencia
 basilisco update                    # actualiza dependencias
 ```
 
-> **Importante:** el parser de manifiesto de BASILISCO 0.8.1 soporta un **subconjunto de TOML** (hay dos parsers manuales de subconjunto en el toolchain). Mantén el archivo simple y cercano a los ejemplos conocidos.
+> **Importante:** el parser de manifiesto de BASILISCO 0.8.2 soporta un **subconjunto de TOML** (hay dos parsers manuales de subconjunto en el toolchain). Mantén el archivo simple y cercano a los ejemplos conocidos.
 
 ## 2) Lockfile (`basilisco.lock`)
 

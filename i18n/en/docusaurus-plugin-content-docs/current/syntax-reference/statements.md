@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: 'Statements'
-description: 'BASILISCO 0.8.1 statements: conditionals, loops, return, mostrar, blocks, and error control.'
+description: 'BASILISCO 0.8.2 statements: conditionals, loops, return, mostrar, blocks, and error control.'
 ---
 
 # Statements
