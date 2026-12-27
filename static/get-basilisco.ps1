@@ -1,9 +1,9 @@
 # Basilisco Windows installer (downloads MSI from GitHub Releases)
 $ErrorActionPreference = 'Stop'
 
-$Version = if ($env:BASILISCO_VERSION) { $env:BASILISCO_VERSION } else { 'v0.8.1' }
+$Version = if ($env:BASILISCO_VERSION) { $env:BASILISCO_VERSION } else { 'v0.8.2' }
 $Repo = 'alexandevs2309/nexo'
-$Asset = "basilisco-$($Version.TrimStart('v'))-windows-x64.msi"
+$Asset = "basilisco-$($Version.TrimStart('v'))-windows-x86_64.msi"
 $Base = "https://github.com/$Repo/releases/download/$Version"
 $Url = "$Base/$Asset"
 $ShaUrl = "$Url.sha256"

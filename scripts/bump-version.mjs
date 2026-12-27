@@ -36,18 +36,27 @@ for (const line of readFileSync(shaFileArg, 'utf8').split(/\r?\n/)) {
   const m = line.match(/^([a-fA-F0-9]{64})\s+\*?([^\s]+)$/);
   if (m) hashes.set(m[2], m[1].toLowerCase());
 }
-const assets = [
-  `basilisco_${ver}_amd64.deb`,
+const required = [
   `basilisco-${ver}-linux-x86_64.tar.gz`,
   `basilisco_${ver}_arm64.deb`,
   `basilisco-${ver}-macos-arm64.tar.gz`,
-  `basilisco-${ver}-windows-x64.msi`,
+  `basilisco-${ver}-windows-x86_64.msi`,
 ];
-const missing = assets.filter((a) => !hashes.has(a));
+const optional = [
+  `basilisco_${ver}_amd64.deb`,
+  `basilisco-${ver}-macos-x64.tar.gz`,
+];
+const missing = required.filter((a) => !hashes.has(a));
 if (missing.length) {
-  console.error('Faltan hashes de estos assets del release:');
+  console.error('Faltan hashes de assets requeridos del release:');
   for (const a of missing) console.error(`  ${a}`);
   process.exit(1);
+}
+const assets = [...required, ...optional.filter((a) => hashes.has(a))];
+const optionalMissing = optional.filter((a) => !hashes.has(a));
+if (optionalMissing.length) {
+  console.warn('Aviso: assets opcionales sin hash (se dejarán como están):');
+  for (const a of optionalMissing) console.warn(`  ${a}`);
 }
 
 const edits = [];
@@ -75,7 +84,7 @@ for (const file of ['src/data/project.ts', 'src/data/project.en.ts']) {
       return block.replace(/sha256: '[a-fA-F0-9]{64}'/, `sha256: '${hashes.get(m[1])}'`);
     });
     for (const asset of assets) {
-      if (!updated.includes(`/${asset}'`) || !updated.includes(`sha256: '${hashes.get(asset)}'`)) {
+      if (hashes.has(asset) && (!updated.includes(`/${asset}'`) || !updated.includes(`sha256: '${hashes.get(asset)}'`))) {
         throw new Error(`No se pudo sincronizar sha256 de ${asset} en ${file}`);
       }
     }

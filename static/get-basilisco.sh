@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${BASILISCO_VERSION:-v0.8.1}"
+VERSION="${BASILISCO_VERSION:-v0.8.2}"
 PREFIX="${BASILISCO_PREFIX:-$HOME/.local}"
 BIN_DIR="$PREFIX/bin"
 REPO="alexandevs2309/nexo"
