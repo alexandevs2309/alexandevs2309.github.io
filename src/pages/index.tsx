@@ -134,6 +134,7 @@ export default function Home(): React.JSX.Element {
   const espiral = useBaseUrl('/img/mascota-espiral.webp');
   const docsLatest = useBaseUrl('/docs/intro');
   const docsNext = useBaseUrl('/docs/next/intro');
+  const docsV081 = useBaseUrl('/docs/0.8.1/intro');
   return (
     <MotionConfig reducedMotion="user">
       <Layout
@@ -180,6 +181,7 @@ export default function Home(): React.JSX.Element {
                     onChange={(e) => { window.location.href = e.target.value; }}
                     aria-label="Seleccionar versión de la documentación">
                     <option value={docsLatest}>v0.8.2 (actual)</option>
+                    <option value={docsV081}>v0.8.1</option>
                     <option value={docsNext}>Next</option>
                   </select>
                 </label>

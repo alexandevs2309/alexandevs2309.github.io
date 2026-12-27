@@ -105,6 +105,11 @@ const config: Config = {
           routeBasePath: 'docs',
           showLastUpdateAuthor: false,
           showLastUpdateTime: false,
+          lastVersion: '0.8.2',
+          versions: {
+            '0.8.2': { label: '0.8.2 (actual)', path: '/' },
+            current: { label: 'Next', path: 'next' },
+          },
         },
         blog: false,
         theme: {
