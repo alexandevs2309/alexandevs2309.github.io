@@ -120,7 +120,7 @@ export default function Status(): React.JSX.Element {
             ))}
           </div>
           <p className="text-caption text-basilisco-muted mt-3">
-            Solo Linux x86_64 está certificado (smoke test). macOS Intel y Windows ARM64 no tienen binario en 0.8.2.
+            Solo Linux x86_64 está certificado (smoke test). Windows ARM64 no tiene binario en 0.8.2.
             Detalle completo y comandos en <Link to="/install" className="link">Instalación</Link>.
           </p>
         </section>

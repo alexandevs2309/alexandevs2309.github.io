@@ -101,7 +101,7 @@ const STATUS_ROWS = [
     badge: 'badge-deprecated',
     badgeLabel: 'Not certified',
     title: 'Outside the guarantee',
-    text: 'No task cancellation/timeout, FFI without sandbox or callbacks, no public production registry by default, and no macOS Intel / Windows ARM64 binaries in 0.8.1.',
+    text: 'No task cancellation/timeout, FFI without sandbox or callbacks, no public production registry by default, and no Windows ARM64 binary in 0.8.2.',
   },
 ];
 

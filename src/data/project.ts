@@ -78,17 +78,32 @@ export const PLATFORM_BUILDS: PlatformBuild[] = [
   },
   {
     platform: 'Linux ARM64',
-    format: '.deb / .tar.gz',
+    format: '.deb',
     state: 'CI build (no certificado)',
-    sha256: '2557059c1c1202fd9c500841d7b92103a8435d4ef998b560f6360217630ade27',
+    sha256: 'bf63f5a570c5a9931d1c23d803c300083e61c931b4dc296affe8ce737bfae32f',
     url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco_0.8.2_arm64.deb',
+  },
+  {
+    platform: 'Linux ARM64',
+    format: '.tar.gz',
+    state: 'CI build',
+    sha256: '68482e71c77db7a51b91e6259876ec88089370004f0116a2ba48990e2f09a57a',
+    url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-linux-arm64.tar.gz',
   },
   {
     platform: 'macOS Apple Silicon (ARM64)',
     format: '.tar.gz',
     state: 'CI build (no certificado)',
-    sha256: 'f1b8a40a3ec1295d7c2a78d0a6e7ab576686de7ff01df2ce23578d0eb23a819c',
+    sha256: '0b4249b37bfea3d51932687f811b18b1ac8781c4e0169dbb630c6293c87b0b74',
     url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-macos-arm64.tar.gz',
+    note: 'No firmado ni notarizado: macOS puede bloquear la primera ejecución.',
+  },
+  {
+    platform: 'macOS Intel (x86_64)',
+    format: '.tar.gz',
+    state: 'CI build (no certificado)',
+    sha256: '69d056aeda9fb2d997f03dad75a5a43c706e4474787954079773bb3d8992d97f',
+    url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-macos-x64.tar.gz',
     note: 'No firmado ni notarizado: macOS puede bloquear la primera ejecución.',
   },
   {
@@ -99,7 +114,6 @@ export const PLATFORM_BUILDS: PlatformBuild[] = [
     url: 'https://github.com/alexandevs2309/nexo/releases/download/v0.8.2/basilisco-0.8.2-windows-x86_64.msi',
     note: 'No firmado: Windows SmartScreen puede mostrar una advertencia.',
   },
-  { platform: 'macOS Intel (x86_64)', format: '—', state: 'No disponible', sha256: '—' },
   { platform: 'Windows ARM64', format: '—', state: 'No disponible (por confirmar)', sha256: '—' },
 ];
 

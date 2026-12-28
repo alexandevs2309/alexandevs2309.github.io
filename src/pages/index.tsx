@@ -102,7 +102,7 @@ const STATUS_ROWS = [
     badge: 'badge-deprecated',
     badgeLabel: 'No certificado',
     title: 'Fuera de garantía',
-    text: 'Sin cancelación forzosa de tareas, FFI sin sandbox ni callbacks/structs, sin registro público productivo por defecto y sin binarios macOS Intel / Windows ARM64 en 0.8.2.',
+    text: 'Sin cancelación forzosa de tareas, FFI sin sandbox ni callbacks/structs, sin registro público productivo por defecto y sin binario Windows ARM64 en 0.8.2.',
   },
 ];
 
