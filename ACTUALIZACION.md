@@ -1,8 +1,13 @@
 # Checklist de actualización (nueva versión de BASILISCO)
 
 La web **no se actualiza sola** al publicar un release en `alexandevs2309/nexo`.
-Cada push a `main` dispara la CI (`.github/workflows/deploy.yml`: `typecheck` + `build` +
-`validate`) y publica en `basilisco.lat` en ~2 minutos.
+Cada push a `main` dispara la CI (`.github/workflows/deploy.yml`: `check:drift` +
+`typecheck` + `build` + `validate`) y publica en `basilisco.lat` en ~2 minutos.
+
+`check:drift` (`scripts/audit-nexo-drift.mjs`) compara `PROJECT.version` y todos los
+SHA-256 de `PLATFORM_BUILDS` (ES y EN) contra el último release de `nexo` y **falla el
+build** si falta un asset, sobra uno o un hash no coincide. También puede ejecutarse
+en local con `npm run check:drift`.
 
 ## 1. Publicar primero el release en `nexo`
 

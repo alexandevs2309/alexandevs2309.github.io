@@ -19,6 +19,7 @@
  "check:contrast": "node scripts/check-contrast.mjs",
  "sync:nexo": "node scripts/sync-nexo.mjs",
     "check": "npm run typecheck && npm run build && npm run validate",
+    "check:drift": "node scripts/audit-nexo-drift.mjs",
     "lint": "npm run typecheck",
     "gen-search": "python3 scripts/gen_search.py"
   },

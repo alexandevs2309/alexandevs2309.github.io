@@ -25,6 +25,10 @@ jobs:
           cache: npm
       - name: Instalar dependencias (limpio)
         run: npm ci
+      - name: Auditar desfase contra el último release de nexo
+        run: npm run check:drift
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: TypeScript estricto
         run: npm run typecheck
       - name: Build de producción
