@@ -26,7 +26,7 @@ main.bsk:3:5: error de tipos ...
 
 | Código | Dónde aparece | Significado |
 |---|---|---|
-| `E1070`–`E1082` | FFI | Errores de FFI (biblioteca/símbolo/firma/tipo/llamada/handle/buffer/puntero/ABI/carga/thread/FFI no disponible). Ver [FFI (stdlib)](../standard-library/ffi.md). |
+| `E1070`–`E1082` | FFI | Errores de FFI (biblioteca/símbolo/firma/tipo/llamada/handle/buffer/puntero/ABI/carga/thread/FFI no disponible). Ver [FFI (stdlib)](../standard-library/ffi). |
 | `BAS-7124` | Backend nativo/WASM + FFI | FFI rechazada en backends nativo/WASM. |
 
 > La lista completa de códigos internos puede crecer en 0.x. Si ves un código no listado aquí, usa el mensaje y la ubicación como guía y contrástalo con el código fuente de la versión.

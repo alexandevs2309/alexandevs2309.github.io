@@ -39,6 +39,6 @@ description: 'Matriz práctica de soporte por feature en VM, Tree-Walk, nativo y
 
 ## Ver también
 
-- [Ejecución](./index.md)
-- [Concurrencia](../concurrency/index.md)
-- [FFI](../ffi/index.md)
+- [Ejecución](./)
+- [Concurrencia](../concurrency/)
+- [FFI](../ffi/)
