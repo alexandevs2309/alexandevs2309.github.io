@@ -1,41 +1,45 @@
 ---
 sidebar_position: 1
 title: 'Concurrencia'
-description: 'Modelo de concurrencia de BASILISCO 0.8.2: tareas, canales FIFO, estado experimental y límites del subconjunto soportado'
+description: 'Modelo de concurrencia de BASILISCO 0.8.2: tareas, canales FIFO, cancelación cooperativa y límites reales del subconjunto soportado'
 ---
 
 # Concurrencia
 
-> **Estado:** Experimental (0.8.x, fase 10 aprobada)
+> **Estado:** Experimental (0.8.x, fase 10 aprobada). Disponible en el runtime VM/Tree-Walk; no soportado en nativo/WASM.
 
-BASILISCO 0.8.2 incluye un modelo de concurrencia **CSP simplificado** basado en dos primitivas:
+BASILISCO 0.8.2 incluye un modelo de concurrencia **CSP simplificado** con dos primitivas:
 
 - **Tareas**: unidades de ejecución lanzadas con `iniciar_tarea` y esperadas con `esperar_tarea`.
 - **Canales FIFO**: comunicación entre tareas con `crear_canal`, `enviar`, `recibir` y `cerrar_canal`.
 
-El objetivo de este subconjunto es ofrecer coordinación básica y predecible. No es un runtime de concurrencia completo: en 0.8.2 faltaban cancelación y timeouts (next añade cancelación cooperativa, timeout en `recibir` y join explícito), y siguen faltando `select` y canales acotados configurables.
+Además, 0.8.2 incorpora control básico cooperativo: `cancelar_tarea`, `esperar_todas_tareas` y `recibir` con timeout opcional.
 
-## Conceptos clave
+## Referencia rápida
 
-- **`iniciar_tarea(funcion)`**: lanza una tarea en segundo plano.
-- **`esperar_tarea(tarea)`**: espera el resultado; también propaga errores de la tarea.
-- **`crear_canal()`**: crea un canal FIFO.
-- **`enviar(canal, valor)`**: envía un valor al canal.
-- **`recibir(canal)`**: recibe el siguiente valor disponible. En `next` acepta un segundo argumento opcional: `recibir(canal, timeout_ms)`.
-- **`cancelar_tarea(tarea)`** (next): marca la tarea para cancelación; no mata su hilo.
-- **`esperar_todas_tareas()`** (next): join explícito de todas las tareas pendientes del contexto.
-- **`cerrar_canal(canal)`**: cierra el canal (cierre idempotente).
-- **Paridad TW↔VM**: el subconjunto soportado busca el mismo comportamiento entre Tree-Walk y VM.
+| Función | Firma | Qué hace |
+|---|---|---|
+| `iniciar_tarea` | `iniciar_tarea(funcion)` | Lanza una tarea en segundo plano y devuelve un handle de tarea. |
+| `esperar_tarea` | `esperar_tarea(tarea)` | Espera la tarea y devuelve su resultado; propaga el error si la tarea falló. |
+| `cancelar_tarea` | `cancelar_tarea(tarea)` | Marca la tarea como cancelada (cooperativo). No fuerza la detención del hilo. |
+| `esperar_todas_tareas` | `esperar_todas_tareas()` | Espera a que terminen las tareas pendientes del contexto. |
+| `crear_canal` | `crear_canal()` | Crea un canal FIFO y devuelve su handle. |
+| `enviar` | `enviar(canal, valor)` | Envía un valor al canal. |
+| `recibir` | `recibir(canal)` / `recibir(canal, timeout_ms)` | Recibe el siguiente valor. Con timeout (ms) espera hasta ese límite. |
+| `cerrar_canal` | `cerrar_canal(canal)` | Cierra el canal. El cierre es idempotente. |
 
-## Ejemplo mínimo
+> Nota: los timeouts se expresan en milisegundos (`timeout_ms`).
+
+## Ejemplo mínimo (canal)
 
 ```bsk
 sea canal = crear_canal()
 enviar(canal, 42)
 mostrar recibir(canal)   # 42
+cerrar_canal(canal)
 ```
 
-## Ejemplo con tarea y canal
+## Ejemplo: tarea + canal
 
 ```bsk
 sea c = crear_canal()
@@ -49,69 +53,62 @@ mostrar recibir(c)           # hola
 mostrar esperar_tarea(t)     # verdadero
 ```
 
-Este patrón combina comunicación (canal) con sincronización de finalización (esperar la tarea).
+## Ejemplo: timeout al recibir
+
+```bsk
+sea c = crear_canal()
+# espera como máximo 100 ms por un valor
+# si no llega, se produce un error de timeout
+mostrar recibir(c, 100)
+```
+
+## Ejemplo: cancelación cooperativa
+
+```bsk
+sea t = iniciar_tarea(funcion() {
+  # trabajo...
+  retornar "ok"
+})
+
+cancelar_tarea(t)
+# La cancelación es cooperativa: marca la tarea; no la mata a la fuerza.
+```
 
 ## Modelo mental
 
 ### Tareas
 
-Una tarea ejecuta una función. El valor devuelto por la función se obtiene al esperar la tarea. Si la tarea falla, el error se observa al llamar a `esperar_tarea`.
+Una tarea ejecuta una función. El valor devuelto por la función se obtiene con `esperar_tarea`. Si la tarea falla, el error se observa al llamar a `esperar_tarea`.
 
 ### Canales
 
-Un canal es una cola FIFO: los valores se reciben en el mismo orden en que se envían. El cierre permite señalar que no habrá más envíos; el canal puede drenarse antes de considerarse vacío.
+Un canal es una cola FIFO: los valores se reciben en el mismo orden en que se envían. `cerrar_canal` señala que no habrá más envíos; el canal puede drenarse antes de considerarse vacío.
 
-## Paso a paso: productor–consumidor simple
+### Cancelación y timeout (0.8.2)
 
-1. Crea un canal con `crear_canal()`.
-2. Inicia una tarea productora que envíe valores.
-3. Consume valores con `recibir()`.
-4. Cierra el canal cuando ya no haya más envíos.
-5. Espera la tarea si necesitas observar su finalización o errores.
-
-```bsk
-sea c = crear_canal()
-
-sea productor = iniciar_tarea(funcion() {
-  enviar(c, 1)
-  enviar(c, 2)
-  cerrar_canal(c)
-  retornar "listo"
-})
-
-mostrar recibir(c)   # 1
-mostrar recibir(c)   # 2
-mostrar esperar_tarea(productor)  # listo
-```
+- `cancelar_tarea` es **cooperativa** (marca cancelación). No hay cancelación forzosa ni puntos de cancelación automáticos en bucles de usuario.
+- `recibir(canal, timeout_ms)` permite limitar la espera de recepción.
+- `esperar_todas_tareas()` hace un join explícito de las tareas pendientes del contexto.
 
 ## Compatibilidad de ejecución
 
-- **VM / Tree-Walk**: el subconjunto de concurrencia está definido para el runtime soportado (con paridad TW↔VM en lo soportado).
-- **Nativo / WASM**: rechazan concurrencia. No esperes que el mismo programa concurrente funcione en esos backends en 0.8.2.
+- **VM / Tree-Walk**: subconjunto soportado (con paridad TW↔VM en lo soportado).
+- **Nativo / WASM**: rechazan concurrencia.
 
-## Limitaciones importantes (0.8.2)
+## Limitaciones reales
 
-- Sin cancelación forzosa de tareas (en next, `cancelar_tarea` solo marca; sin puntos de cancelación en bucles).
-- Sin timeout en `esperar_tarea`; el timeout de `recibir` solo existe en next.
+- Sin cancelación forzosa de tareas (solo cooperativa).
+- Sin timeout en `esperar_tarea` (el timeout disponible es el de `recibir`).
 - Sin multiplexado (`select`).
-- Sin canales acotados configurables.
+- Sin canales con capacidad acotada configurable.
 - Sin soporte en backends nativo/WASM.
 
 Ver [Limitaciones de concurrencia](./limitations.md).
 
 ## Errores comunes
 
-- **Esperar timeout en `esperar_tarea`**: no existe (en next, el timeout es solo de `recibir`).
-- **Diseñar con cancelación forzosa**: no existe; `cancelar_tarea` (next) solo marca la tarea.
-- **Olvidar cerrar el canal**: el consumidor puede no tener una señal clara de fin.
-- **Usar concurrencia en nativo/WASM**: esos backends la rechazan.
-- **Asumir `select`**: no está disponible en 0.8.2.
-
-## Resumen
-
-| Primitiva | Función |
-|---|---|
-| Tareas | `iniciar_tarea`, `esperar_tarea` |
-| Canales | `crear_canal`, `enviar`, `recibir`, `cerrar_canal` |
-| Estado | Experimental (fase 10 aprobada) |
-| Modelo | CSP simplificado, FIFO |
+- Asumir que `cancelar_tarea` mata el hilo: solo marca cancelación.
+- Esperar timeout en `esperar_tarea`: no existe en 0.8.2.
+- Olvidar cerrar el canal cuando el consumidor depende de la señal de fin.
+- Usar concurrencia en nativo/WASM: será rechazado.
+- Asumir `select`: no está disponible.

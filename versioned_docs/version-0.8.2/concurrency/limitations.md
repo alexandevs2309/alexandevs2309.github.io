@@ -1,107 +1,75 @@
 ---
 sidebar_position: 5
 title: 'Limitaciones de concurrencia'
-description: 'Limitaciones del modelo de concurrencia: estado en 0.8.2 y novedades next (cancelación cooperativa, timeout en recibir, join explícito), sin select y sin soporte nativo/WASM'
+description: 'Limitaciones reales del modelo de concurrencia en BASILISCO 0.8.2: qué soporta y qué no (sin select, sin cancelación forzosa, sin soporte nativo/WASM)'
 ---
 
 # Limitaciones de concurrencia
 
-> **Estado:** Experimental — fuera de garantía
+> **Estado:** Experimental — subconjunto útil pero acotado.
 
-La concurrencia de BASILISCO 0.8.2 es deliberadamente pequeña. Esta página lista lo que **no** está garantizado o **no** está disponible en la versión publicada, para evitar diseños que dependan de capacidades inexistentes. Las novedades `next` se señalan en cada sección.
+Esta página lista lo que la concurrencia de BASILISCO 0.8.2 **soporta** y lo que **no** soporta, para evitar diseños que dependan de capacidades inexistentes.
 
 ## Resumen rápido
 
 | Capacidad | Estado en 0.8.2 |
 |---|---|
-| Tareas (`iniciar_tarea`, `esperar_tarea`) | Experimental, soportado en subconjunto |
-| Canales FIFO (`crear_canal`, `enviar`, `recibir`, `cerrar_canal`) | Experimental, soportado en subconjunto |
-| Cancelación de tareas | 0.8.2: no disponible · next: `cancelar_tarea` (marca, no forzosa) |
-| Timeout en `esperar_tarea` / `recibir` | 0.8.2: no disponible · next: `recibir(canal, timeout_ms?)`; `esperar_tarea` sigue sin timeout |
+| Tareas (`iniciar_tarea`, `esperar_tarea`) | Soportado en VM/Tree-Walk (experimental) |
+| Canales FIFO (`crear_canal`, `enviar`, `recibir`, `cerrar_canal`) | Soportado en VM/Tree-Walk (experimental) |
+| Cancelación de tareas (`cancelar_tarea`) | Disponible, **cooperativa** (marca); no forzosa |
+| Join de tareas pendientes (`esperar_todas_tareas`) | Disponible |
+| Timeout en `recibir(canal, timeout_ms)` | Disponible (ms) |
+| Timeout en `esperar_tarea` | No disponible |
 | `select` / multiplexado | No disponible |
-| Canales acotados configurables | No disponible |
+| Canales con capacidad acotada configurable | No disponible |
 | Concurrencia en backend nativo/WASM | No soportada (rechazada) |
 
-## 1. Cancelación de tareas (no disponible en 0.8.2)
+## 1. Cancelación cooperativa (no forzosa)
 
-En 0.8.2 no existe una API para cancelar una tarea en ejecución. En `next` llega `cancelar_tarea(id)`: marca la tarea (idempotente) sin matar su hilo; el efecto se observa en `esperar_tarea` (`tarea_cancelada`, E1097). No hay puntos de cancelación en bucles de usuario.
+`cancelar_tarea(tarea)` marca la tarea como cancelada. No mata el hilo ni interrumpe ejecución de forma forzosa, y no hay puntos de cancelación automáticos en bucles de usuario.
 
-**Implicación de diseño:** una tarea debe terminar por su propia lógica. Si lanzas una tarea que nunca termina, no hay mecanismo estándar para detenerla desde fuera.
+**Implicación:** diseña tareas que terminen por su propia lógica y/o que observen condiciones de parada.
 
-**Qué hacer en su lugar:**
+## 2. Timeout solo en `recibir`
 
-- diseña tareas de vida corta y bien definida;
-- usa canales para señalar condiciones de finalización dentro de tu propio protocolo (cuando sea posible).
+`recibir` acepta un timeout opcional en milisegundos: `recibir(canal, timeout_ms)`. En cambio, `esperar_tarea` no tiene timeout.
 
-## 2. Timeout en espera/recepción (no disponible en 0.8.2)
-
-En 0.8.2, `esperar_tarea` y `recibir` no exponen timeout. En `next`, `recibir(canal, timeout_ms?)` acepta un timeout opcional en ms (`tiempo_agotado`, E1098); `esperar_tarea` sigue sin timeout y `recibir` sin timeout conserva el bloqueo indefinido.
-
-**Implicación de diseño:** una espera puede bloquear indefinidamente si la tarea no termina o si nunca llega un valor/cierre esperado.
-
-**Qué hacer en su lugar:**
-
-- asegura que los productores cierren canales;
-- asegura que las tareas retornen;
-- evita flujos donde la condición de progreso sea ambigua.
+**Implicación:** una espera de tarea puede bloquear si la tarea no termina. Asegura que las tareas retornen.
 
 ## 3. Sin multiplexado (`select`)
 
-No hay `select` para esperar varios canales o varias fuentes de eventos a la vez.
+No hay forma de esperar al primero entre varios canales/fuentes.
 
-**Implicación de diseño:** no puedes escribir un bucle que “espere al primero que esté listo” entre múltiples canales.
-
-**Qué hacer en su lugar:**
-
-- reduce el diseño a un canal por responsabilidad;
-- serializa la recepción cuando el orden sea conocido;
-- reestructura el problema para no requerir multiplexado.
+**Implicación:** usa un canal por responsabilidad o serializa recepciones con un protocolo claro.
 
 ## 4. Sin canales acotados configurables
 
-El subconjunto documentado no expone configuración de capacidad/buffer acotado.
-
-**Implicación de diseño:** no asumas control fino de backpressure mediante tamaño de buffer configurable.
+No se expone configuración de capacidad/buffer acotado.
 
 ## 5. Sin soporte en nativo/WASM
 
-Los backends **nativo** y **WASM** rechazan concurrencia en 0.8.2.
-
-**Implicación de diseño:** un programa que usa tareas/canales no es portable a esos backends.
-
-**Qué hacer en su lugar:**
-
-- ejecuta con los motores soportados (VM por defecto, o Tree-Walk cuando corresponda al flujo soportado);
-- separa la lógica concurrente de la lógica que quieras compilar/ejecutar en backends experimentales sin concurrencia.
+Los backends **nativo** y **WASM** rechazan concurrencia.
 
 ```bash
-# terminal
+# ejecutar con motor soportado
 basilisco run --motor=vm concurrente.bsk
+basilisco run --motor=arbol concurrente.bsk
 ```
 
-## 6. Subconjunto experimental
+## 6. Alcance experimental
 
-Aunque la fase 10 fue aprobada, el estado sigue siendo **experimental**:
+- API pequeña, puede evolucionar en 0.x.
+- Garantía sobre el subconjunto documentado, no sobre patrones avanzados.
+- Se prioriza paridad TW↔VM dentro de lo soportado.
 
-- la API es pequeña y puede evolucionar;
-- la garantía es sobre el subconjunto documentado, no sobre patrones avanzados;
-- se prioriza paridad TW↔VM dentro de lo soportado.
+## Lista de verificación
 
-## Lista de verificación antes de usar concurrencia
-
-- [ ] Mi diseño no necesita cancelar tareas.
-- [ ] Mi diseño no necesita timeouts.
-- [ ] Mi diseño no necesita `select`.
-- [ ] Sé qué canal se cierra y quién lo cierra.
-- [ ] Espero las tareas para observar errores.
-- [ ] No voy a ejecutar este código en nativo/WASM.
-
-## Errores comunes
-
-- **Portar patrones de Go/Rust/JS asumiendo features equivalentes**: BASILISCO 0.8.2 no implementa ese conjunto completo.
-- **Quedar bloqueado por falta de cierre**: sin timeout (o agotado el timeout en `next`), un `recibir` esperando algo que nunca llegará bloquea el flujo.
-- **Asumir que “experimental” significa “completo”**: experimental aquí significa subconjunto útil pero acotado.
-- **Probar solo en VM y asumir nativo/WASM**: esos backends rechazan concurrencia.
+- [ ] No dependo de cancelación forzosa.
+- [ ] No necesito timeout en `esperar_tarea`.
+- [ ] No necesito `select`.
+- [ ] Definí quién cierra cada canal.
+- [ ] Espero tareas para observar errores.
+- [ ] No ejecuto este código en nativo/WASM.
 
 ## Ver también
 

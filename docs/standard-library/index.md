@@ -18,7 +18,7 @@ En la práctica, lo disponible hoy se reparte entre:
 - **Colecciones/utilidades**: `longitud`, `agregar`, `eliminar`, `invertir`, `ordenar`, `map`, `filtrar`, `reducir`, `posicion` (según tipo/contexto).
 - **Archivos (prototipo)**: `abrir`, `escribir_linea`, `leer_linea`, `leer_todo`, `escribir`, `cerrar`, `fin_de_archivo`, `existe_archivo`, `leer_archivo`, `escribir_archivo`.
 - **Matemáticas**: `abs`, `max`, `min`, `raiz`, `potencia`, `redondear`, `piso`, `techo` (y modelo decimal de `real`).
-- **Concurrencia (experimental)**: `iniciar_tarea`, `esperar_tarea`, `crear_canal`, `enviar`, `recibir`, `cerrar_canal`.
+- **Concurrencia (experimental, VM/Tree-Walk)**: `iniciar_tarea`, `esperar_tarea`, `cancelar_tarea`, `esperar_todas_tareas`, `crear_canal`, `enviar`, `recibir` (con timeout opcional en ms), `cerrar_canal`.
 - **FFI C (experimental)**: `cargar_ffi`, `llamar_ffi`, `descargar_ffi`.
 - **JSON/HTTP/fecha (prototipo, según build)**: funciones como `json_*`, `http_*`, `ahora/fecha_actual/formatear_fecha` existen en el runtime; su madurez puede variar.
 
@@ -75,3 +75,4 @@ si existe_archivo("nota.txt") {
 - [Colecciones](./collections.md)
 - [Concurrencia (visión)](./concurrency.md)
 - [FFI (visión)](./ffi.md)
+- [JSON, HTTP y fecha](./json-http-fecha.md)

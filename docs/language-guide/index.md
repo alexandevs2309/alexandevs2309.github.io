@@ -10,6 +10,8 @@ Esta guía cubre las características principales de BASILISCO organizadas por t
 
 La referencia corresponde a la línea **0.8.2** del lenguaje. Cuando una característica no es estable, se indica explícitamente.
 
+> **Guía vs referencia:** esta sección es didáctica (paso a paso). Para el contrato exacto por tema (firmas, límites, soporte por backend), usa la **Referencia** (Tipos, Biblioteca estándar, Concurrencia, FFI, CLI, Ejecución, etc.).
+
 ## Qué cubre BASILISCO 0.8.2
 
 BASILISCO 0.8.2 es un lenguaje en español con estos pilares prácticos:

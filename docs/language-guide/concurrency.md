@@ -6,6 +6,9 @@ description: 'Tareas y canales FIFO en BASILISCO 0.8.2: modelo, API, patrones y 
 
 # Concurrencia
 
+> **Referencia canónica:** ver [Concurrencia (referencia)](../concurrency/index.md) para la API exacta y límites por versión.
+
+
 BASILISCO 0.8.2 ofrece un modelo de concurrencia **experimental** basado en tareas ligeras y canales FIFO. Está pensado para coordinación por paso de mensajes.
 
 > ⚠️ **Experimental en 0.8.x.** Paridad VM/Tree-Walk en el subconjunto soportado. Los backends nativo y WASM rechazan concurrencia.

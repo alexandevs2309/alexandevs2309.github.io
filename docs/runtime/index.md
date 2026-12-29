@@ -10,6 +10,8 @@ description: 'Cómo ejecuta BASILISCO 0.8.2: pipeline real, VM por defecto, Tree
 
 Esta sección explica cómo se ejecuta un programa BASILISCO en 0.8.2, qué motores existen y qué garantías ofrece cada uno.
 
+- [Matriz de soporte por backend](./support-matrix.md)
+
 ## Resumen rápido
 
 - La ejecución normal usa la **VM (MIR)**.

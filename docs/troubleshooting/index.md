@@ -8,6 +8,8 @@ description: 'Guía de diagnóstico para BASILISCO 0.8.2: flujo de triage, códi
 
 Cuando algo falla en BASILISCO, la forma más rápida de resolverlo es seguir un orden de diagnóstico fijo: entorno → extensión/entrada → análisis → ejecución → motor. Esta sección te da ese flujo y enlaces a problemas concretos.
 
+- [Diagnósticos y códigos de error](./diagnostics.md)
+
 ## Flujo de diagnóstico recomendado
 
 ### 1) Confirmar que el binario y el entorno están bien

@@ -87,7 +87,8 @@
         "standard-library/math",
         "standard-library/collections",
         "standard-library/concurrency",
-        "standard-library/ffi"
+        "standard-library/ffi",
+        "standard-library/json-http-fecha"
       ]
     },
     {
@@ -118,7 +119,8 @@
         "runtime/tree-walk",
         "runtime/native-backend",
         "runtime/wasm-backend",
-        "runtime/optimization"
+        "runtime/optimization",
+        "runtime/support-matrix"
       ]
     },
     {
@@ -202,6 +204,7 @@
       },
       "items": [
         "troubleshooting/index",
+        "troubleshooting/diagnostics",
         "troubleshooting/common-errors",
         "troubleshooting/performance",
         "troubleshooting/migration"

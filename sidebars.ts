@@ -75,6 +75,7 @@ const sidebars: SidebarsConfig = {
         'standard-library/collections',
         'standard-library/concurrency',
         'standard-library/ffi',
+        'standard-library/json-http-fecha',
       ],
     },
     {
@@ -100,6 +101,7 @@ const sidebars: SidebarsConfig = {
         'runtime/native-backend',
         'runtime/wasm-backend',
         'runtime/optimization',
+        'runtime/support-matrix',
       ],
     },
     {
@@ -165,6 +167,7 @@ const sidebars: SidebarsConfig = {
       link: { type: 'doc', id: 'troubleshooting/index' },
       items: [
         'troubleshooting/index',
+        'troubleshooting/diagnostics',
         'troubleshooting/common-errors',
         'troubleshooting/performance',
         'troubleshooting/migration',

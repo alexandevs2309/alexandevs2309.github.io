@@ -1,111 +1,57 @@
 ---
 sidebar_position: 5
 title: 'Colecciones (stdlib)'
-description: 'Uso práctico de colecciones en BASILISCO 0.8.2: relación con lista/arreglo, iteración, ejemplos reales y limitaciones'
+description: 'Referencia de funciones integradas para colecciones en BASILISCO 0.8.2: longitud, agregar, eliminar, ordenar, map/filtrar/reducir y utilidades'
 ---
 
 # Colecciones (stdlib)
 
-> **Estado:** Experimental (0.8.x)
+> **Estado:** Prototipo usable en 0.8.x. API de utilidades integrada (no completa como stdlib de lenguajes maduros).
 
-En BASILISCO 0.8.2, el soporte de "colecciones" está principalmente ligado a las características del lenguaje para `lista<T>` y `arreglo<T, N>`, más la iteración con `para cada`. Esta página describe ese estado real sin asumir una biblioteca de colecciones amplia al estilo de otros lenguajes.
+Estas funciones operan sobre listas/arreglos (y algunas sobre otros tipos). Son builtins.
 
-## ¿Qué hay realmente en 0.8.2?
+## Referencia rápida
 
-- Tipos de colección del lenguaje: `lista<T>` y `arreglo<T, N>` (documentados como experimentales en la guía del lenguaje).
-- Iteración con `para cada`.
-- Acceso por índice base 0 (según la documentación del lenguaje).
-- Alternativas manuales con `mientras` cuando quieras mantenerte en un subconjunto más simple.
+| Función | Firma | Retorna | Notas |
+|---|---|---|---|
+| `longitud` | `longitud(valor)` | `entero` | Tamaño de lista/arreglo/texto/objeto. |
+| `agregar` | `agregar(lista, valor)` | según implementación | Agrega un elemento a la colección. |
+| `eliminar` | `eliminar(lista, indice)` | según implementación | Elimina un elemento por índice. |
+| `invertir` | `invertir(lista)` | lista/arreglo | Invierte el orden. |
+| `ordenar` | `ordenar(lista)` | lista/arreglo | Ordena elementos (comparables). |
+| `map` | `map(lista, funcion)` | lista | Aplica una función a cada elemento. |
+| `filtrar` | `filtrar(lista, funcion)` | lista | Conserva elementos que cumplan el predicado. |
+| `reducir` | `reducir(lista, inicial, funcion)` | valor | Acumula un resultado. |
+| `posicion` | `posicion(valor, buscado)` | `entero`/según caso | Busca posición (en texto/subcadena o colecciones según contexto). |
+| `es_vacio` | `es_vacio(valor)` | `lógico` | Vacío para texto/lista/arreglo. |
 
-> **Importante:** la API detallada de métodos de colecciones puede ser experimental. Usa como referencia la guía del lenguaje y la matriz de paridad; no asumas que toda operación está disponible en todos los backends.
+> Nota: los nombres son reales del runtime 0.8.2. Los detalles exactos de mutación/retorno en algunos casos pueden variar por tipo; valida con un ejemplo pequeño en tu versión.
 
-## Ejemplo base: recorrido manual (estilo simple)
-
-Este patrón usa solo control de flujo básico y es útil para entender el comportamiento sin depender de métodos avanzados:
-
-```bsk
-sea total = 0
-sea i = 0
-mientras i < 3 {
-  total = total + i
-  i = i + 1
-}
-mostrar total   # 3
-```
-
-## Listas y arreglos (estado documentado)
-
-La guía del lenguaje de 0.8.2 documenta listas y arreglos como experimentales. Ejemplos típicos:
+## Ejemplos
 
 ```bsk
-# Arreglo de tamaño fijo (experimental)
-var numeros: arreglo<entero, 5> = [1, 2, 3, 4, 5]
-mostrar numeros[0]    # 1
-
-# Lista (experimental)
-sea valores = [1, 2, 3]
+var nums = [3, 1, 2]
+agregar(nums, 4)
+mostrar longitud(nums)
 ```
-
-### Operaciones documentadas en la guía del lenguaje (experimentales)
-
-La guía del lenguaje muestra operaciones como:
-
-- `longitud` / `len()`
-- `esta_vacia()` / `is_empty()`
-- `agregar(x)` / `push(x)`
-- `insertar(i, x)`
-- `eliminar(i)` / `remove(i)`
-- `obtener(i)` / `get(i)`
-- `contiene(x)` / `contains(x)`
-- `sub(inicio, fin)` / `slice(inicio, fin)`
-- `invertir()` / `reverse()`
-- `ordenar()` / `sort()`
-
-Como son experimentales, verifica su disponibilidad en tu versión y backend antes de depender de ellas.
-
-## Iteración con `para cada`
 
 ```bsk
-sea frutas = ["manzana", "banana", "cereza"]
-
-para cada fruta en frutas {
-  mostrar fruta
-}
+sea nums = [1, 2, 3, 4]
+sea dobles = map(nums, funcion(n) { retornar n * 2 })
+sea pares = filtrar(nums, funcion(n) { retornar n % 2 == 0 })
+sea suma = reducir(nums, 0, funcion(acc, n) { retornar acc + n })
+mostrar dobles
+mostrar pares
+mostrar suma
 ```
-
-La guía del lenguaje también menciona formas adicionales (como índice + valor) como experimentales.
-
-## Ejemplo práctico: sumar elementos con `para cada`
 
 ```bsk
-sea numeros = [1, 2, 3, 4]
-sea suma = 0
-
-para cada n en numeros {
-  suma = suma + n
-}
-
-mostrar suma   # 10
+mostrar posicion("hola", "la")
 ```
 
-## Limitaciones
+## Errores y notas
 
-- **Experimental:** `lista<T>` y `arreglo<T, N>` están marcados como experimentales en 0.8.2.
-- **Paridad incompleta posible:** no asumas el mismo soporte en todos los motores/backends.
-- **Stdlib mínima:** no hay una librería de colecciones separada y grande documentada; la funcionalidad depende del lenguaje.
-- **Métodos avanzados pueden variar:** métodos funcionales o utilidades extra deben considerarse no garantizados salvo documentación explícita.
-- **Fuera de perfil v0.4:** para máxima estabilidad, el perfil v0.4 es más acotado.
-
-## Errores comunes
-
-- **Índice fuera de rango:** la indexación es base 0; acceder a un índice inexistente es un error.
-- **Asumir mutabilidad:** usar `var`/`sea` según corresponda; algunas operaciones modifican y otras devuelven nuevos valores (según la API).
-- **Usar métodos no disponibles en tu backend:** confirma con `analizar` y pruebas de ejecución.
-- **Confundir arreglo fijo con lista dinámica:** tienen intención distinta (`arreglo<T,N>` vs `lista<T>`).
-
-## Notas prácticas
-
-- Si buscas estabilidad, prefiere patrones simples (`mientras`, índices, acumuladores).
-- Si usas APIs experimentales de colecciones, añade pruebas pequeñas que ejerciten exactamente las operaciones que necesitas.
-- Consulta la guía del lenguaje: [Colecciones](/docs/language-guide/collections).
-- Para confirmar cobertura por motor, revisa la matriz de paridad del repositorio del lenguaje.
+- **Tipos:** pasar una colección/función con tipo incorrecto produce error de firma/tipo.
+- **Índices:** `eliminar` requiere un índice válido.
+- **Comparabilidad:** `ordenar` depende de que los elementos sean comparables.
+- **Rendimiento:** estas utilidades son convenientes para prototipos; para cargas grandes, mide en tu caso.

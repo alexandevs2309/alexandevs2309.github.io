@@ -1,23 +1,39 @@
 ---
 sidebar_position: 3
 title: 'Texto'
-description: 'Texto UTF-8 en BASILISCO 0.8.2: literales, concatenación, conversión y funciones integradas de texto disponibles en el prototipo'
+description: 'Referencia de texto en BASILISCO 0.8.2: literales, conversión y funciones integradas con firma y comportamiento base'
 ---
 
 # Texto
 
-> **Estado:** Núcleo usable para texto básico; funciones integradas de texto disponibles en el prototipo 0.8.x.
+> **Estado:** Núcleo usable para texto básico; funciones integradas disponibles en el prototipo 0.8.x.
 
-En BASILISCO, el texto se maneja como cadenas UTF-8. Además de literales y concatenación, el prototipo 0.8.2 expone funciones integradas para operaciones comunes.
+El texto en BASILISCO es UTF-8. Las funciones de esta página son builtins (no requieren importar módulo).
 
-## Básicos
+## Referencia rápida
 
-| Capacidad | Ejemplo | Notas |
-|-----------|---------|-------|
-| Literal de texto | `"hola"` | Cadena UTF-8. |
-| Escapes | `"\n"`, `"\""` | Según la sintaxis del lenguaje. |
-| Concatenación | `"Hola, " + nombre` | Usa `+`. |
-| Conversión a texto | `texto(42)` | Convierte valores a texto. |
+| Función | Firma | Retorna | Notas |
+|---|---|---|---|
+| `longitud` | `longitud(valor)` | `entero` | Para texto cuenta caracteres (Unicode), no bytes. También acepta lista/arreglo/objeto. |
+| `contiene` | `contiene(texto, subtexto)` | `lógico` | `verdadero` si `subtexto` aparece en `texto`. |
+| `empieza_con` | `empieza_con(texto, prefijo)` | `lógico` | Comprueba prefijo. |
+| `termina_con` | `termina_con(texto, sufijo)` | `lógico` | Comprueba sufijo. |
+| `es_vacio` | `es_vacio(valor)` | `lógico` | Funciona con texto, lista y arreglo. |
+| `mayusculas` | `mayusculas(texto)` | `texto` | Convierte a mayúsculas. |
+| `minusculas` | `minusculas(texto)` | `texto` | Convierte a minúsculas. |
+| `recortar` | `recortar(texto)` | `texto` | Quita espacios al inicio y al final. |
+| `reemplazar` | `reemplazar(texto, buscar, reemplazo)` | `texto` | Reemplaza ocurrencias. |
+| `subcadena` | `subcadena(texto, inicio, fin)` | `texto` | Extrae por índices de caracteres; `fin` es exclusivo. |
+| `dividir` | `dividir(texto, separador)` | `lista` de textos | Divide el texto. |
+| `unir` | `unir(lista, separador)` | `texto` | Une elementos en un texto. |
+| `repetir` | `repetir(texto, n)` | `texto` | Repite `n` veces. |
+| `posicion` | `posicion(texto, subtexto)` | `entero` | Posición de la subcadena (comportamiento de borde: validar cuando no existe en tu versión). |
+| `a_entero` | `a_entero(texto)` | `entero` | Convierte texto a entero. |
+| `a_decimal` | `a_decimal(texto)` | `decimal` | Convierte texto a decimal. |
+| `a_real` | `a_real(texto)` | `real` | Convierte texto a real. |
+| `texto` | `texto(valor)` | `texto` | Convierte un valor a representación textual. |
+
+## Literales y composición
 
 ```bsk
 sea nombre = "BASILISCO"
@@ -25,70 +41,40 @@ mostrar "Hola, " + nombre
 mostrar "n=" + texto(42)
 ```
 
-## Funciones integradas de texto (prototipo 0.8.2)
-
-Nombres reales expuestos por el prototipo (según `evaluador`/stdlib integrada):
-
-| Función | Uso | Descripción |
-|---------|-----|-------------|
-| `longitud(x)` | `longitud("hola")` | Longitud. Para texto cuenta caracteres; también funciona con lista/arreglo/objeto. |
-| `contiene(texto, sub)` | `contiene("basilisco", "basi")` | Comprueba si contiene una subcadena. |
-| `empieza_con(texto, sub)` | `empieza_con("hola", "ho")` | Prefijo. |
-| `termina_con(texto, sub)` | `termina_con("hola", "la")` | Sufijo. |
-| `es_vacio(x)` | `es_vacio("")` | Vacío (texto/lista/arreglo). |
-| `mayusculas(texto)` | `mayusculas("hola")` | A mayúsculas. |
-| `minusculas(texto)` | `minusculas("HOLA")` | A minúsculas. |
-| `recortar(texto)` | `recortar("  hi  ")` | Quita espacios al inicio/fin. |
-| `reemplazar(texto, buscar, nuevo)` | `reemplazar("a-b", "-", "_")` | Reemplaza ocurrencias. |
-| `subcadena(texto, inicio, fin)` | `subcadena("hola", 0, 2)` | Subcadena por índices de caracteres (`fin` exclusivo). |
-| `dividir(texto, sep)` | `dividir("a,b", ",")` | Divide en lista. |
-| `unir(lista, sep)` | `unir(lista, ",")` | Une lista en texto. |
-| `repetir(texto, n)` | `repetir("ha", 3)` | Repite texto `n` veces. |
-| `posicion(texto, sub)` | `posicion("hola", "la")` | Posición de subcadena (según implementación). |
-| `a_entero(texto)` | `a_entero("42")` | Texto a entero. |
-| `a_decimal(texto)` / `a_real(texto)` | `a_real("3.14")` | Texto a real/decimal. |
-| `texto(valor)` | `texto(3.14)` | Valor a texto. |
-
-> **Nota de precisión:** la tabla refleja nombres reales del prototipo 0.8.2. Algunas firmas/detalles de borde (por ejemplo valor de retorno de `posicion` cuando no encuentra) pueden variar; valida con un ejemplo pequeño en tu versión instalada.
-
 ## Ejemplos
 
 ```bsk
 sea s = "  Hola, BASILISCO  "
-mostrar recortar(s)
-mostrar mayusculas("hola")
-mostrar minusculas("HOLA")
-mostrar reemplazar("hola-mundo", "-", " ")
-mostrar subcadena("hola", 1, 4)      # "ola"
-mostrar empieza_con("basilisco", "basi")
-mostrar termina_con("basilisco", "isco")
-mostrar contiene("basilisco", "lis")
-mostrar longitud("hola")
-mostrar repetir("ha", 3)
+mostrar recortar(s)                 # "Hola, BASILISCO"
+mostrar mayusculas("hola")          # "HOLA"
+mostrar minusculas("HOLA")          # "hola"
+mostrar reemplazar("hola-mundo", "-", " ")  # "hola mundo"
+mostrar subcadena("hola", 1, 4)     # "ola"
+mostrar empieza_con("basilisco", "basi")    # verdadero
+mostrar termina_con("basilisco", "isco")    # verdadero
+mostrar contiene("basilisco", "lis")         # verdadero
+mostrar longitud("hola")            # 4
+mostrar repetir("ha", 3)            # "hahaha"
 ```
 
 ```bsk
 sea partes = dividir("a,b,c", ",")
-mostrar longitud(partes)
-mostrar unir(partes, "-")
+mostrar longitud(partes)   # 3
+mostrar unir(partes, "-")  # "a-b-c"
 ```
 
-## Limitaciones
+## Conversión
 
-- **API en evolución:** estas funciones existen en el prototipo, pero no todas tienen el mismo nivel de formalización que el núcleo v0.4.
-- **Unicode:** `longitud` y `subcadena` trabajan por caracteres (no bytes), lo cual es bueno para UTF-8; aun así prueba casos con acentos/emoji si son críticos.
-- **Errores por tipo:** pasar tipos incorrectos produce error de tipo/firma.
-- **No asumas métodos estilo OO:** son funciones (`mayusculas(s)`), no `s.mayusculas()`.
-
-## Errores comunes
-
-- **Concatenar sin convertir:** usa `"n=" + texto(42)`.
-- **Índices fuera de rango en `subcadena`:** valida límites.
-- **Esperar nombres en inglés:** usa los nombres reales (`mayusculas`, no `upper`).
-
-## Notas prácticas
-
-```bash
-basilisco analizar texto.bsk
-basilisco run texto.bsk
+```bsk
+mostrar a_entero("42")
+mostrar a_real("3.14")
+mostrar texto(verdadero)
 ```
+
+## Errores y notas
+
+- **Firma/tipos:** si pasas argumentos de tipo o cantidad incorrecta, el runtime reporta error de firma/tipo.
+- **Índices:** `subcadena` trabaja por índices de caracteres; valida límites en tu caso.
+- **Unicode:** `longitud` y `subcadena` operan por caracteres (apto para UTF-8); prueba acentos/emoji si son críticos.
+- **No son métodos:** se llaman como funciones (`mayusculas(s)`), no `s.mayusculas()`.
+- **Estabilidad:** funciones disponibles en 0.8.x (prototipo); confirma casos borde en la versión instalada.

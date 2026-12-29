@@ -1,134 +1,106 @@
 ---
 sidebar_position: 9
-title: 'Pattern matching'
-description: 'Pattern matching en BASILISCO 0.8.2 con coincidir/caso/defecto: patrones, desestructuración y guardas experimentales.'
+title: 'Pattern matching (coincidir)'
+description: 'Referencia de coincidir en BASILISCO 0.8.2: sintaxis, patrones soportados, desestructuración y notas de exhaustividad'
 ---
 
-# Pattern matching
+# Pattern matching (`coincidir`)
 
-`coincidir` permite comparar un valor contra patrones y ejecutar la rama correspondiente.
+`coincidir` evalúa una expresión ("scrutinee") y ejecuta el brazo cuyo patrón coincide.
 
-> **Estado:** Experimental (0.8.x). La cobertura de patrones avanzados y guardas puede variar por motor.
+> **Estado:** Experimental (0.8.x). Sintaxis y cobertura verificadas contra tests del repo (`s8_pattern_matching`).
 
-## Sintaxis básica
+## Sintaxis
 
 ```bsk
-coincidir valor {
-  caso 1 => mostrar "uno"
-  caso 2 => mostrar "dos"
-  caso _ => mostrar "otro"
+coincidir <expr> {
+  <patron> => <expresion>,
+  <patron> => <expresion>,
+  _ => <expresion>,
 }
 ```
 
-Partes:
-- `coincidir valor`: expresión/valor a evaluar.
-- `caso patron => ...`: rama que se ejecuta si el patrón coincide.
-- `_`: comodín, coincide con cualquier valor.
+- Los brazos se separan por comas (se permite coma final).
+- Cada brazo tiene la forma `patron => expresion`.
+- Se evalúa en orden; aplica el primer patrón que coincide.
 
-## Patrones literales
+## Patrones soportados (v1, verificados)
 
-```bsk
-sea n = 2
+| Patrón | Ejemplo | Notas |
+|---|---|---|
+| Literal entero | `1 => ...` | Coincide con valor entero. |
+| Literal texto | `"hola" => ...` | Coincide con texto. |
+| Literal lógico | `verdadero => ...` | `verdadero`/`falso`. |
+| Comodín | `_ => ...` | Coincide con cualquier valor. |
+| Binding (variable) | `v => v + 1` | Liga el valor a un nombre. |
+| Variante de enum | `Opcion.Alguno(v) => v` | Desestructura variante. |
+| Variante sin payload | `Opcion.Ninguno => 0` | Variante simple. |
+| Struct (desestructuración) | `Punto { x, y } => x + y` | Liga campos. |
 
-coincidir n {
-  caso 1 => mostrar "uno"
-  caso 2 => mostrar "dos"
-  caso _ => mostrar "otro"
-}
-```
+## Ejemplos
 
-## Comodín y variable
-
-- `_` ignora el valor (útil como caso por defecto).
-- Un nombre de variable puede capturar el valor coincidente.
-
-```bsk
-sea n = 99
-
-coincidir n {
-  caso 0 => mostrar "cero"
-  caso x => mostrar x
-}
-```
-
-## Desestructuración de variantes (ADTs)
+### Literales + comodín
 
 ```bsk
-tipo Opcion<T> = Algun { valor: T } | Ninguno
-
-funcion mostrar_opcional(x: Opcion<entero>) {
-  coincidir x {
-    caso Algun { valor } => mostrar valor
-    caso Ninguno => mostrar "nada"
+funcion main() -> entero {
+  var x: entero = 2
+  retornar coincidir x {
+    1 => 10,
+    2 => 20,
+    _ => 0,
   }
 }
 ```
 
-También funciona con enums más complejos:
+### Binding y primer match
 
 ```bsk
-tipo Forma =
-  | Circulo { radio: real }
-  | Rectangulo { ancho: real, alto: real }
-
-funcion describir(f: Forma) {
-  coincidir f {
-    caso Circulo { radio } => mostrar radio
-    caso Rectangulo { ancho, alto } => mostrar ancho
+funcion main() -> entero {
+  var x: entero = 5
+  retornar coincidir x {
+    5 => 1,
+    v => v + 10,
   }
 }
 ```
 
-## Guardas (experimental)
-
-Una guarda añade una condición adicional al patrón:
+### Enums / ADTs
 
 ```bsk
-coincidir x {
-  caso n si n > 0 => mostrar "positivo"
-  caso n si n < 0 => mostrar "negativo"
-  caso _ => mostrar "cero"
+enumeracion Opcion {
+  Ninguno,
+  Alguno(entero),
+}
+
+funcion main() -> entero {
+  sea a = Opcion.Alguno(9)
+  retornar coincidir a {
+    Opcion.Ninguno => 0,
+    Opcion.Alguno(v) => v,
+  }
 }
 ```
 
-> Las guardas son experimentales y pueden tener cobertura parcial.
+### Desestructuración de struct
 
-## Patrones soportados (referencia)
+```bsk
+estructura Punto { x: entero, y: entero }
 
-| Patrón | Ejemplo | Estado esperado |
-|--------|---------|-----------------|
-| Literal | `caso 42 => ...` | Experimental |
-| Variable | `caso x => ...` | Experimental |
-| Comodín | `caso _ => ...` | Experimental |
-| Struct/Enum | `caso Punto { x, y } => ...` | Experimental |
-| Rango | `caso 1..=10 => ...` | Experimental |
-| Tupla | `caso (x, y) => ...` | Experimental (según soporte) |
-| Guarda | `caso x si x > 0 => ...` | Experimental |
+funcion main() -> entero {
+  sea p = Punto { x: 2, y: 3 }
+  retornar coincidir p {
+    Punto { x, y } => x + y,
+  }
+}
+```
 
-## Buenas prácticas
+## Exhaustividad y errores
 
-- Coloca casos específicos antes que los generales.
-- Usa `_` como último caso cuando quieras un default explícito.
-- Mantén las ramas pequeñas; extrae lógica a funciones si crece.
-- Prefiere patrones que el compilador pueda verificar por exhaustividad.
+- El compilador/analizador puede reportar no-exhaustividad (`NonExhaustiveMatch`) cuando faltan casos.
+- Patrón no soportado: error de patrón no soportado (v1).
+- Usa `_` como rama por defecto cuando corresponda.
 
-## Errores comunes
+## Notas
 
-| Caso | Problema | Corrección |
-|------|----------|------------|
-| No cubrir variantes | Coincidencia incompleta | Añade casos faltantes o `_` |
-| Orden incorrecto | Un caso general captura antes | Mueve el caso general al final |
-| Guardas complejas no soportadas | Error de soporte | Simplifica la guarda |
-| Campos mal nombrados al desestructurar | No coincide | Usa los nombres del tipo |
-
-## Limitaciones conocidas (0.8.x)
-
-- Feature experimental.
-- El soporte exacto de patrones puede variar entre motores.
-- Usa `basilisco analizar` para confirmar la forma soportada.
-
-## Ver también
-
-- [Enums y ADTs](./enums)
-- [Sentencias](../syntax-reference/statements)
-- [Control de flujo](../language-guide/control-flow)
+- `coincidir` es una expresión (puede retornar valor).
+- La cobertura puede variar por motor para casos avanzados; valida con `basilisco analizar` y pruebas en VM/Tree-Walk.

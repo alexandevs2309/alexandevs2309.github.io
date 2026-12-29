@@ -1,56 +1,61 @@
 ---
 sidebar_position: 2
 title: 'Entrada/salida'
-description: 'E/S en BASILISCO 0.8.2: mostrar, lectura por consola y funciones de archivos disponibles en el prototipo'
+description: 'Referencia de E/S en BASILISCO 0.8.2: consola, archivos por handle y atajos por ruta, con firmas y errores base'
 ---
 
 # Entrada/salida
 
-> **Estado:** `mostrar` forma parte del núcleo usable. La lectura de consola y la API de archivos están disponibles como prototipo/experimental en 0.8.x.
+> **Estado:** `mostrar` es núcleo usable. Entrada por consola y archivos existen en el prototipo 0.8.x. En wasm32, las operaciones de archivo no están disponibles (`NoSoportado`).
 
-## Salida por consola
+## Consola
+
+### Salida
+
+| Función | Firma | Retorna | Notas |
+|---|---|---|---|
+| `mostrar` | `mostrar(valor)` | `nulo` | Imprime representación textual en consola. |
 
 ```bsk
 mostrar "Hola, BASILISCO"
-mostrar 0.1 + 0.2
 mostrar "Resultado: " + texto(42)
 ```
 
-- `mostrar` imprime una representación textual en consola.
-- Para componer mensajes, usa `texto(valor)` cuando sea necesario.
+### Entrada (prototipo)
 
-## Entrada por consola (prototipo)
+| Función | Firma | Retorna | Errores / notas |
+|---|---|---|---|
+| `leer` | `leer()` | `texto` | Lee una línea de stdin (sin el salto de línea final). |
+| `leer_entero` | `leer_entero()` | `entero` | Error `EntradaInvalida` si no parsea como entero. |
+| `leer_decimal` | `leer_decimal()` | `decimal` | Error `EntradaInvalida` si no parsea como decimal. |
+| `leer_real` | `leer_real()` | `real` | Error `EntradaInvalida` si no parsea como real. |
 
-El prototipo expone funciones de lectura:
+## Archivos por ruta (atajos)
 
-| Función | Uso | Descripción |
-|---------|-----|-------------|
-| `leer()` | `sea s = leer()` | Lee entrada (texto). |
-| `leer_entero()` | `sea n = leer_entero()` | Lee un entero. |
-| `leer_decimal()` / `leer_real()` | `sea x = leer_real()` | Lee un número real/decimal. |
+| Función | Firma | Retorna | Errores / notas |
+|---|---|---|---|
+| `existe_archivo` | `existe_archivo(ruta)` | `lógico` | `ruta` debe ser texto. Valida ruta (seguridad de ruta). |
+| `leer_archivo` | `leer_archivo(ruta)` | `texto` | Lee todo el archivo. Errores: `ArchivoNoEncontrado`, `PermisosDenegados`, `ErrorDeArchivo`. |
+| `escribir_archivo` | `escribir_archivo(ruta, contenido)` | `nulo` | Escribe contenido (texto). Errores: `PermisosDenegados`, `ErrorDeArchivo`. |
 
-> Nota: valida el comportamiento exacto en tu versión; la entrada interactiva depende del entorno donde ejecutes el programa.
+```bsk
+escribir_archivo("nota.txt", "hola")
+si existe_archivo("nota.txt") {
+  mostrar leer_archivo("nota.txt")
+}
+```
 
-## Archivos: API disponible en prototipo
+## Archivos por handle
 
-Nombres reales disponibles en 0.8.2 (prototipo):
-
-| Función | Uso típico | Notas |
-|---------|------------|-------|
-| `abrir(ruta, modo)` | `var f = abrir("a.txt", "escribir")` | Modos documentados: `"escribir"`, `"leer"`. |
-| `escribir_linea(archivo, texto)` | `escribir_linea(f, "hola")` | Escribe una línea. |
-| `leer_linea(archivo)` | `sea l = leer_linea(f)` | Lee una línea. |
-| `leer_todo(archivo)` | `sea t = leer_todo(f)` | Lee todo el contenido. |
-| `escribir(archivo, texto)` | `escribir(f, "hola")` | Escribe texto. |
-| `cerrar(archivo)` | `cerrar(f)` | Cierra el handle. |
-| `fin_de_archivo(archivo)` | `fin_de_archivo(f)` | Indica fin de archivo (EOF). |
-| `existe_archivo(ruta)` | `existe_archivo("a.txt")` | Comprueba existencia. |
-| `leer_archivo(ruta)` | `leer_archivo("a.txt")` | Lectura directa por ruta (atajo). |
-| `escribir_archivo(ruta, texto)` | `escribir_archivo("a.txt", "x")` | Escritura directa por ruta (atajo). |
-
-> **Importante:** esta API es experimental. Usa las funciones que tu versión soporta y confirma casos borde (EOF, rutas inexistentes, permisos) con pruebas pequeñas.
-
-## Ejemplo: escribir y leer por handle
+| Función | Firma | Retorna | Errores / notas |
+|---|---|---|---|
+| `abrir` | `abrir(ruta, modo)` | `archivo` (handle) | `modo`: `"leer"`, `"escribir"` (crea/trunca) o `"agregar"` (append). Modo inválido / archivo no encontrado / permisos / error de archivo. |
+| `leer_linea` | `leer_linea(archivo)` | `texto`/según estado | Lee una línea del handle abierto en modo lectura. Error si archivo cerrado o modo incompatible. |
+| `leer_todo` | `leer_todo(archivo)` | `texto` | Lee todo el contenido desde el handle. |
+| `escribir` | `escribir(archivo, texto)` | `nulo` | Escribe texto en handle abierto para escritura/agregar. |
+| `escribir_linea` | `escribir_linea(archivo, texto)` | `nulo` | Escribe una línea. |
+| `cerrar` | `cerrar(archivo)` | `nulo` | Cierra el handle. |
+| `fin_de_archivo` | `fin_de_archivo(archivo)` | `lógico` | Indica EOF en handle de lectura. |
 
 ```bsk
 var f = abrir("reporte.txt", "escribir")
@@ -62,32 +67,14 @@ mostrar leer_linea(g)
 cerrar(g)
 ```
 
-## Ejemplo: atajos por ruta
-
-```bsk
-escribir_archivo("nota.txt", "hola")
-si existe_archivo("nota.txt") {
-  mostrar leer_archivo("nota.txt")
-}
-```
-
-## Limitaciones
-
-- **Experimental:** puede cambiar en 0.8.x.
-- **No es parte del perfil v0.4 estable:** trátalo como extensión del prototipo.
-- **Manejo de errores/EOF:** el comportamiento de borde debe validarse en la versión instalada.
-- **Sin API avanzada documentada:** no asumas seek, modo binario, directorios o locks.
-
 ## Errores comunes
 
-- Usar modo incorrecto (`"read"/"write"` en vez de `"leer"/"escribir"`).
-- Olvidar `cerrar`.
-- Asumir que `leer_linea` se comporta igual en todos los casos de EOF sin probar.
-- Confundir funciones de ruta (`leer_archivo`) con funciones de handle (`leer_linea`).
+- Usar modo inválido (modos válidos: `"leer"`, `"escribir"`, `"agregar"`).
+- Olvidar `cerrar` un handle.
+- Leer con handle abierto en modo escritura (o escribir en modo lectura).
+- Asumir soporte de archivos en wasm32 (no disponible).
 
-## Notas prácticas
+## Notas
 
-```bash
-basilisco analizar io.bsk
-basilisco run io.bsk
-```
+- Las rutas se validan por seguridad (`validar_ruta_archivo`).
+- API de prototipo: valida casos borde (EOF, rutas inexistentes, permisos) en tu versión.

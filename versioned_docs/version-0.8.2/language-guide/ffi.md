@@ -6,6 +6,9 @@ description: 'FFI de BASILISCO 0.8.2: puente ABI C para llamar funciones nativas
 
 # FFI — Interoperabilidad con C
 
+> **Referencia canónica:** ver [FFI (referencia)](../ffi/index.md) y [FFI stdlib](../standard-library/ffi.md) para firmas, tipos y códigos de error.
+
+
 La FFI (Foreign Function Interface) permite llamar funciones de bibliotecas nativas desde BASILISCO mediante un **puente ABI C**.
 
 > ⚠️ **Experimental en 0.8.x.** La FFI actual es mínima: solo escalares y texto en el subconjunto soportado. No hay sandbox. Los backends nativo y WASM rechazan FFI.
