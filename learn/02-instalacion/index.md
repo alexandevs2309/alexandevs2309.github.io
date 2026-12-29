@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: 'Instalación'
-description: 'Instalar BASILISCO 0.8.1 en Linux, macOS o Windows y verificarlo con `doctor`.'
+description: 'Instalar BASILISCO 0.8.2 en Linux, macOS o Windows y verificarlo con `doctor`.'
 ---
 
 # Capítulo 2: Instalación
@@ -12,7 +12,7 @@ description: 'Instalar BASILISCO 0.8.1 en Linux, macOS o Windows y verificarlo c
 
 ## Objetivo
 
-Instalar BASILISCO 0.8.1 en Linux, macOS o Windows y verificarlo con `doctor`.
+Instalar BASILISCO 0.8.2 en Linux, macOS o Windows y verificarlo con `doctor`.
 
 ## Explicación
 

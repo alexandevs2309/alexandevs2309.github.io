@@ -1,13 +1,13 @@
 ---
 title: 'The BASILISCO language'
-description: 'Philosophy, Spanish syntax, type system, concurrency, FFI, and execution architecture of BASILISCO 0.8.1'
+description: 'Philosophy, Spanish syntax, type system, concurrency, FFI, and execution architecture of BASILISCO 0.8.2'
 ---
 
 # The BASILISCO language
 
 BASILISCO is an open-source programming language **in Spanish**: you write `funcion`, `sea`, `si`, `mientras`, and `mostrar`, and the program does what you read. This section describes the language piece by piece (syntax, types, variables, functions…); the technical execution map is in [Execution](/language/execution/).
 
-> **Documented version:** 0.8.1 · **Guaranteed profile:** v0.4 (bounded subset) · **Overall status:** 0.x in active development.
+> **Documented version:** 0.8.2 · **Guaranteed profile:** v0.4 (bounded subset) · **Overall status:** 0.x in active development.
 
 ## Section map
 
@@ -43,4 +43,4 @@ funcion promedio(notas) {
 mostrar promedio([8, 6, 10, 8])
 ```
 
-The output is `8` (verified on 0.8.1). It only uses stable v0.4-profile constructs: `mientras`, indexing, and `longitud`.
+The output is `8` (verified on 0.8.2). It only uses stable v0.4-profile constructs: `mientras`, indexing, and `longitud`.

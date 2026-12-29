@@ -34,7 +34,7 @@ Eso es todo por ahora: ya escribiste y ejecutaste un programa real.
 
 ## Y el resto del lenguaje (en una línea)
 
-BASILISCO es un lenguaje open source escrito en español, en desarrollo activo (0.8.1): hay una parte estable y bien probada (perfil v0.4) y partes experimentales que iremos marcando cuando aparezcan. No necesitas saber cómo funciona por dentro para programar; si te pica la curiosidad, está en [Estado del proyecto](/status).
+BASILISCO es un lenguaje open source escrito en español, en desarrollo activo (0.8.2): hay una parte estable y bien probada (perfil v0.4) y partes experimentales que iremos marcando cuando aparezcan. No necesitas saber cómo funciona por dentro para programar; si te pica la curiosidad, está en [Estado del proyecto](/status).
 
 ## Errores frecuentes
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: 'Installation'
-description: 'Install BASILISCO 0.8.1 on Linux, macOS, or Windows and verify it with `doctor`.'
+description: 'Install BASILISCO 0.8.2 on Linux, macOS, or Windows and verify it with `doctor`.'
 ---
 
 # Chapter 2: Installation
@@ -12,7 +12,7 @@ description: 'Install BASILISCO 0.8.1 on Linux, macOS, or Windows and verify it 
 
 ## Objective
 
-Install BASILISCO 0.8.1 on Linux, macOS, or Windows and verify it with `doctor`.
+Install BASILISCO 0.8.2 on Linux, macOS, or Windows and verify it with `doctor`.
 
 ## Explanation
 

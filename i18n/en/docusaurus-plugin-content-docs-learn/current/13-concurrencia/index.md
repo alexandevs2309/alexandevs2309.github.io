@@ -14,7 +14,7 @@ Coordinate tasks and FIFO channels with no cancellation or timeout.
 
 ## Explanation
 
-`iniciar_tarea` launches a function; `esperar_tarea` collects its result (and its errors). `crear_canal`/`enviar`/`recibir`/`cerrar_canal` make up the producer–consumer model. There is no `select` or cancellation in 0.8.1.
+`iniciar_tarea` launches a function; `esperar_tarea` collects its result (and its errors). `crear_canal`/`enviar`/`recibir`/`cerrar_canal` make up the producer–consumer model. There is no `select` or cancellation in 0.8.2.
 
 ## Example
 

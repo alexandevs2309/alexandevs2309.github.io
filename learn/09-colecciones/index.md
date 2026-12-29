@@ -40,6 +40,6 @@ mostrar suma
 ## Errores frecuentes
 
 - Índice fuera de rango (las listas son base 0)
-- Suponer métodos de lista que la 0.8.1 no garantiza en todos los motores
+- Suponer métodos de lista que la 0.8.2 no garantiza en todos los motores
 
 Siguiente capítulo: **Módulos** (usa la navegación inferior).

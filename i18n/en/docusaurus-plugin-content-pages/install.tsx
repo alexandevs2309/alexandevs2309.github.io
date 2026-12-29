@@ -44,7 +44,7 @@ git clone https://github.com/alexandevs2309/nexo
 cd nexo/prototipo && cargo build --release
 
 # Installation check
-basilisco --version   # BASILISCO 0.8.1
+basilisco --version   # BASILISCO 0.8.2
 basilisco doctor      # version, rustc, cc, node, wasm target`}</code></pre>
 
         <h2 className="font-editorial text-heading-lg text-basilisco-champagne mt-12 mb-4">Official downloads</h2>

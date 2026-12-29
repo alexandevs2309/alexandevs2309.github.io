@@ -34,7 +34,7 @@ That's all for now: you already wrote and ran a real program.
 
 ## And the rest of the language (in one line)
 
-BASILISCO is an open-source language written in Spanish, in active development (0.8.1): there is a stable, well-tested part (the v0.4 profile) and experimental parts that we will flag when they appear. You do not need to know how it works inside to program; if you are curious, see [Project status](/status).
+BASILISCO is an open-source language written in Spanish, in active development (0.8.2): there is a stable, well-tested part (the v0.4 profile) and experimental parts that we will flag when they appear. You do not need to know how it works inside to program; if you are curious, see [Project status](/status).
 
 ## Common mistakes
 

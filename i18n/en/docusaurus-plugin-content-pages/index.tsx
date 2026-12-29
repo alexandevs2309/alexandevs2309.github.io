@@ -116,7 +116,7 @@ const ROUTES = [
   {
     n: '02',
     title: 'Documentation',
-    text: 'Language guide, syntax reference, types, runtime, concurrency, FFI, CLI, and troubleshooting — versioned (0.8.1 / next).',
+    text: 'Language guide, syntax reference, types, runtime, concurrency, FFI, CLI, and troubleshooting — versioned (0.8.2 / next).',
     to: '/docs/intro',
     cta: 'Explore the documentation',
   },
@@ -133,11 +133,12 @@ export default function Home(): React.JSX.Element {
   const espiral = useBaseUrl('/img/mascota-espiral.webp');
   const docsLatest = useBaseUrl('/docs/intro');
   const docsNext = useBaseUrl('/docs/next/intro');
+  const docsV081 = useBaseUrl('/docs/0.8.1/intro');
   return (
     <MotionConfig reducedMotion="user">
       <Layout
         title="BASILISCO — A programming language in Spanish"
-        description="BASILISCO 0.8.1: an open-source programming language in Spanish, in active development. Write clear code, try it fast, and use real tools.">
+        description="BASILISCO 0.8.2: an open-source programming language in Spanish, in active development. Write clear code, try it fast, and use real tools.">
         <main>
           {/* ——— META RAIL ——— */}
           <div className="border-b border-basilisco-border">
@@ -155,7 +156,8 @@ export default function Home(): React.JSX.Element {
                     defaultValue={docsLatest}
                     onChange={(e) => { window.location.href = e.target.value; }}
                     aria-label="Select documentation version">
-                    <option value={docsLatest}>v0.8.1 (latest)</option>
+                    <option value={docsLatest}>v0.8.2 (latest)</option>
+                    <option value={docsV081}>v0.8.1</option>
                     <option value={docsNext}>Next</option>
                   </select>
                 </label>

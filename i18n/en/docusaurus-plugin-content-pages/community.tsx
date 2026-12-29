@@ -55,7 +55,7 @@ export default function Community(): React.JSX.Element {
             <h1 className="font-editorial text-display-md text-basilisco-champagne mt-3 mb-4">Participate without made-up intermediaries</h1>
             <p className="text-body-lg text-basilisco-muted max-w-2xl mb-0">
               BASILISCO is an independent project. Its community lives on GitHub: there is no Discord, forum, or
-              other official channel announced for 0.8.1, and this website does not invent any.
+              other official channel announced for 0.8.2, and this website does not invent any.
             </p>
           </div>
           <figure className="lg:col-span-4 m-0 justify-self-start lg:justify-self-end">

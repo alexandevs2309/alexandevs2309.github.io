@@ -25,7 +25,7 @@ const TERMINOS = [
   {
     termino: 'Prototype',
     categoria: 'project',
-    resumen: 'Evolution stage of the language and tools (0.x line, currently 0.8.1) where some capabilities are still experimental or have limited certification.',
+    resumen: 'Evolution stage of the language and tools (0.x line, currently 0.8.2) where some capabilities are still experimental or have limited certification.',
     cuerpo: 'A prototype includes features under development or experimental ones and should not be assumed to be a fully stable API.',
   },
   {

@@ -40,6 +40,6 @@ mostrar suma
 ## Common mistakes
 
 - Out-of-range index (lists are 0-based)
-- Assuming list methods that 0.8.1 does not guarantee across all engines
+- Assuming list methods that 0.8.2 does not guarantee across all engines
 
 Next chapter: **Modules** (use the navigation below).

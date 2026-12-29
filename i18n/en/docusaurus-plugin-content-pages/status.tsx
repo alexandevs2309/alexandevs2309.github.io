@@ -20,7 +20,7 @@ export default function Status(): React.JSX.Element {
   return (
     <Layout
       title="BASILISCO Project Status"
-      description="Technical transparency: version 0.8.1, v0.4 profile, implemented and experimental features, and known limitations of BASILISCO.">
+      description="Technical transparency: version 0.8.2, v0.4 profile, implemented and experimental features, and known limitations of BASILISCO.">
       <main className="container py-10 md:py-14">
         <p className="text-caption uppercase tracking-[0.2em] text-basilisco-primary font-semibold">Project status</p>
         <h1 className="font-editorial text-display-md text-basilisco-champagne mt-2 mb-4">Technical transparency</h1>
@@ -145,7 +145,7 @@ export default function Status(): React.JSX.Element {
           </div>
           <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3">
             <p className="m-0 text-body-sm text-basilisco-champagne">
-              <strong>Coherence finding:</strong> the prototype manifest declares <code>0.8.1</code> and crates.io now publishes <code>0.8.1</code> as the default version (verified via API). The repo README may lag in some places; for “what is published/certified”, use the release/tag and <code>DEVELOPMENT_STATE.md</code> as reference.
+              <strong>Coherence note:</strong> the prototype manifest and crates.io publish <code>0.8.2</code> as the current version (verified via API). For “what is published/certified”, use the release/tag and <code>DEVELOPMENT_STATE.md</code> as reference.
             </p>
           </div>
         </section>
@@ -156,7 +156,7 @@ export default function Status(): React.JSX.Element {
             {[
               ['Language repository', PROJECT.repoUrl],
               ['Crate on crates.io (basilisco)', PROJECT.cratesUrl],
-              ['Releases on GitHub (v0.8.1)', PROJECT.releasesUrl],
+              [`Releases on GitHub (v${PROJECT.version})`, PROJECT.releasesUrl],
               ['docs.rs/basilisco (from Cargo.toml)', PROJECT.docsRsUrl],
               ['Extension on VS Marketplace', PROJECT.marketplaceUrl],
               ['DEVELOPMENT_STATE.md', 'https://github.com/alexandevs2309/nexo/blob/main/DEVELOPMENT_STATE.md'],

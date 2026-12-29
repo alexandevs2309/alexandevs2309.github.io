@@ -14,7 +14,7 @@ Coordinar tareas y canales FIFO sin cancelación ni timeout.
 
 ## Explicación
 
-`iniciar_tarea` lanza una función; `esperar_tarea` recoge su resultado (y sus errores). `crear_canal`/`enviar`/`recibir`/`cerrar_canal` componen el modelo productor–consumidor. No hay `select` ni cancelación en 0.8.1.
+`iniciar_tarea` lanza una función; `esperar_tarea` recoge su resultado (y sus errores). `crear_canal`/`enviar`/`recibir`/`cerrar_canal` componen el modelo productor–consumidor. No hay `select` ni cancelación en 0.8.2.
 
 ## Ejemplo
 
