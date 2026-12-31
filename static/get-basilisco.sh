@@ -60,7 +60,7 @@ mkdir -p "$tmp/extract" "$BIN_DIR"
 tar -xzf "$tmp/$asset" -C "$tmp/extract"
 
 # find extracted dir
-root="$(find "$tmp/extract" -maxdepth 2 -type f \( -name bsk -o -name basilisco \) | head -n1)"
+root="$(find "$tmp/extract" -maxdepth 3 -type f \( -name bsk -o -name basilisco \) | head -n1)"
 if [ -z "$root" ]; then
   echo "No se encontró binario en el paquete" >&2
   exit 1
