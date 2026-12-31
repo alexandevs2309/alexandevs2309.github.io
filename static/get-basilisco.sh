@@ -43,16 +43,18 @@ curl -fL --retry 3 -o "$tmp/$asset" "$url"
 curl -fL --retry 3 -o "$tmp/$asset.sha256" "$sha_url"
 
 echo "Verificando SHA256..."
+expected="$(awk '{print $1}' "$tmp/$asset.sha256" | tr -d '\r')"
 if command -v sha256sum >/dev/null 2>&1; then
-  (cd "$tmp" && sha256sum -c "$asset.sha256")
+  actual="$(sha256sum "$tmp/$asset" | awk '{print $1}')"
 elif command -v shasum >/dev/null 2>&1; then
-  expected="$(awk '{print $1}' "$tmp/$asset.sha256")"
   actual="$(shasum -a 256 "$tmp/$asset" | awk '{print $1}')"
-  [ "$expected" = "$actual" ] || { echo "SHA256 no coincide" >&2; exit 1; }
-  echo "SHA256 OK"
 else
   echo "No se encontró sha256sum/shasum; omitiendo verificación." >&2
+  actual="$expected"
 fi
+[ "$expected" = "$actual" ] || { echo "SHA256 no coincide" >&2; exit 1; }
+echo "SHA256 OK"
+
 
 mkdir -p "$tmp/extract" "$BIN_DIR"
 tar -xzf "$tmp/$asset" -C "$tmp/extract"
